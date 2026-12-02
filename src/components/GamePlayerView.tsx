@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { NoveloViewport, createStarterWorld, type NvloDocument } from '@engine/index'
 import { fetchExperienceById } from '@/lib/supabase'
+import { attachKillBrickHandler } from '@/lib/killBrickHook'
 import { joinGamePresence } from '@/lib/gamePresence'
 import { getGameStats, saveGameStats, recordRemoteVisit } from '@/lib/gameStats'
 import { useAuth } from '@/lib/auth'
@@ -215,7 +216,9 @@ export function GamePlayerView({ gameId, onLeave }: GamePlayerViewProps) {
           onMetrics: () => {},
         })
         viewportRef.current = viewport
-        viewport.loadDocument(loaded.doc || createStarterWorld(loaded.name))
+        const docToLoad = loaded.doc || createStarterWorld(loaded.name)
+        viewport.loadDocument(docToLoad)
+        attachKillBrickHandler(viewport, () => docToLoad)
         viewport.startPlay()
 
         // Wrap NoveloViewport.animate so Maximum Frame Rate setting throttles rendering cleanly

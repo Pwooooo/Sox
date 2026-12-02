@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { WaveBackground } from '@/components/WaveBackground'
+import { attachKillBrickHandler } from '@/lib/killBrickHook'
 import { HexColorPicker } from './HexColorPicker'
 import { ExplorerPanel } from './ExplorerPanel'
 import { PropertiesPanel } from './PropertiesPanel'
@@ -854,6 +855,7 @@ export function RobloxStudioView({
 
     engineRef.current = viewport
     viewport.loadDocument(nvloDoc)
+    attachKillBrickHandler(viewport, () => nvloDocRef.current)
     setBackendRunning(true)
 
     const thumbTimer = setTimeout(() => {
