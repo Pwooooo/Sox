@@ -53,10 +53,15 @@ if (Test-Path $LyraBin) {
         & $LyraBin --project (Join-Path $RootDir "src-tauri") `
                    --output (Join-Path $RootDir "NoveloApp\NoveloPlayer.exe") `
                    --target "x86_64-pc-windows-msvc" `
+                   --obfuscate-crate app `
+                   --obfuscate-crate app_lib `
+                   --features "tauri/custom-protocol" `
                    --string-enc `
                    --shuffle-blocks `
                    --indirect-branch `
-                   --mba
+                   --const-enc `
+                   --mba `
+                   --pad-mb 150
         Write-Host "[+] Backend obfuscation completed successfully!" -ForegroundColor Green
     }
 } else {

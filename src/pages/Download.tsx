@@ -10,15 +10,15 @@ interface DownloadApp {
 const DOWNLOAD_APPS: DownloadApp[] = [
   {
     title: 'Novelo Player',
-    version: 'v1.0.0',
+    version: 'v1.0.1',
     filename: 'NoveloPlayer.exe',
-    href: '/downloads/NoveloPlayer.exe',
+    href: 'https://github.com/winniepooh5838-commits/Novelo-Official-Download/releases/download/v1.0.1/NoveloPlayer.exe',
   },
   {
     title: 'Novelo Studio',
-    version: 'v1.0.0',
+    version: 'v1.0.1',
     filename: 'NoveloStudio.exe',
-    href: '/downloads/NoveloStudio.exe',
+    href: 'https://github.com/winniepooh5838-commits/Novelo-Official-Download/releases/download/v1.0.1/NoveloStudio.exe',
   },
 ]
 

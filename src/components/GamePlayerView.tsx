@@ -16,7 +16,7 @@ import {
 } from 'lucide-react'
 import { NoveloViewport, createStarterWorld, type NvloDocument } from '@engine/index'
 import { fetchExperienceById } from '@/lib/supabase'
-import { attachKillBrickHandler } from '@/lib/killBrickHook'
+import { attachKillBrickHandler, PLAYER_HEALTH_EVENT } from '@/lib/killBrickHook'
 import { joinGamePresence } from '@/lib/gamePresence'
 import { getGameStats, saveGameStats, recordRemoteVisit } from '@/lib/gameStats'
 import { useAuth } from '@/lib/auth'
@@ -131,6 +131,16 @@ export function GamePlayerView({ gameId, onLeave }: GamePlayerViewProps) {
   const [playerListOpen, setPlayerListOpen] = useState(true)
   const [selectedPlayerCardOpen, setSelectedPlayerCardOpen] = useState(false)
   const [examineAvatarOpen, setExamineAvatarOpen] = useState(false)
+  const [health, setHealth] = useState(100)
+
+  useEffect(() => {
+    const onHealth = (e: Event) => {
+      const h = (e as CustomEvent<{ health?: number }>).detail?.health
+      if (typeof h === 'number') setHealth(h)
+    }
+    window.addEventListener(PLAYER_HEALTH_EVENT, onHealth)
+    return () => window.removeEventListener(PLAYER_HEALTH_EVENT, onHealth)
+  }, [])
   const [menuTab, setMenuTab] = useState<'people' | 'settings'>('people')
   const [peopleView, setPeopleView] = useState<'grid' | 'list'>('grid')
   const [volume, setVolume] = useState(8)
@@ -595,6 +605,23 @@ export function GamePlayerView({ gameId, onLeave }: GamePlayerViewProps) {
             )}
           </button>
         </div>
+
+        {/* Health Bar (only shown after taking damage, hides when full) */}
+        {health < 100 && (
+          <div
+            title={`Health: ${Math.round(health)} / 100`}
+            className="w-28 h-[18px] rounded-[7px] bg-[#5c6670] border-[3px] border-[#1e262e] overflow-hidden shadow-md"
+          >
+            <div
+              className="h-full rounded-[3px] transition-all duration-150 ease-out"
+              style={{
+                width: `${Math.max(0, Math.min(100, health))}%`,
+                backgroundColor:
+                  health > 50 ? '#1fe05b' : health > 25 ? '#facc15' : '#ef4444',
+              }}
+            />
+          </div>
+        )}
       </div>
 
       {/* Top-Left Translucent Chat Box */}

@@ -49,9 +49,31 @@ const CATEGORY_MAP: Record<string, CategoryName> = {
   TextColor: 'Appearance',
   BackgroundTransparency: 'Appearance',
   CornerRadius: 'Appearance',
+  BorderWidth: 'Appearance',
+  BorderColor: 'Appearance',
+  BorderTransparency: 'Appearance',
+  GradientColor: 'Appearance',
+  GradientAngle: 'Appearance',
+  BackdropBlur: 'Appearance',
+  DropShadow: 'Appearance',
   Text: 'Appearance',
+  PlaceholderText: 'Appearance',
   FontSize: 'Appearance',
+  FontFamily: 'Appearance',
+  FontWeight: 'Appearance',
+  TextAlignX: 'Appearance',
+  TextAlignY: 'Appearance',
+  TextWrapped: 'Appearance',
+  TextTransparency: 'Appearance',
+  TextStrokeWidth: 'Appearance',
+  TextStrokeColor: 'Appearance',
   ImageUrl: 'Appearance',
+  ImageScaleType: 'Appearance',
+  ImageTransparency: 'Appearance',
+  HoverBackgroundColor: 'Appearance',
+  HoverScale: 'Appearance',
+  ZIndex: 'Appearance',
+  DisplayOrder: 'Appearance',
   Material: 'Appearance',
   Transparency: 'Appearance',
   Locked: 'Data',
@@ -65,13 +87,23 @@ const CATEGORY_MAP: Record<string, CategoryName> = {
   Rotation: 'Transform',
   PositionX: 'Transform',
   PositionY: 'Transform',
+  ScaleX: 'Transform',
+  ScaleY: 'Transform',
   Width: 'Transform',
   Height: 'Transform',
+  ScaleW: 'Transform',
+  ScaleH: 'Transform',
+  AnchorPointX: 'Transform',
+  AnchorPointY: 'Transform',
+  LayoutDirection: 'Transform',
+  LayoutGap: 'Transform',
+  Padding: 'Transform',
   CanCollide: 'Collision',
   Anchored: 'Part',
   Shape: 'Part',
   IsSpawn: 'Part',
-  KillBrick: 'Part',
+  DamageOnTouch: 'Part',
+  Damage: 'Part',
   Disabled: 'Part',
   Visible: 'Behavior',
 }
@@ -390,14 +422,23 @@ export function PropertiesPanel({
       )
     }
 
-    if (key === 'Color' || key === 'BackgroundColor' || key === 'TextColor') {
-      const hex = String(val || '#a3a2a5')
+    if (
+      key === 'Color' ||
+      key === 'BackgroundColor' ||
+      key === 'TextColor' ||
+      key === 'BorderColor' ||
+      key === 'GradientColor' ||
+      key === 'TextStrokeColor' ||
+      key === 'HoverBackgroundColor'
+    ) {
+      const hex = String(val || '')
+      const pickerHex = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#ffffff'
       return (
         <div className="w-full h-full px-2 flex items-center gap-1.5">
-          <label className="relative size-3.5 rounded-[2px] border border-white/25 cursor-pointer shrink-0 overflow-hidden" style={{ backgroundColor: hex }}>
+          <label className="relative size-3.5 rounded-[2px] border border-white/25 cursor-pointer shrink-0 overflow-hidden" style={{ backgroundColor: hex || 'transparent' }}>
             <input
               type="color"
-              value={hex}
+              value={pickerHex}
               onChange={(e) => onUpdateProperty(key, e.target.value)}
               className="opacity-0 absolute inset-0 w-full h-full cursor-pointer"
             />
@@ -406,6 +447,7 @@ export function PropertiesPanel({
             type="text"
             key={`${activeNode.id}_${key}_${hex}`}
             defaultValue={hex}
+            placeholder={key === 'GradientColor' || key === 'HoverBackgroundColor' ? 'None' : '#ffffff'}
             onBlur={(e) => onUpdateProperty(key, e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
@@ -413,9 +455,27 @@ export function PropertiesPanel({
                 ;(e.target as HTMLInputElement).blur()
               }
             }}
-            className="flex-1 h-full bg-transparent border-none text-white/90 font-mono text-[11px] focus:outline-none focus:bg-white/[0.06] min-w-0"
+            className="flex-1 h-full bg-transparent border-none text-white/90 font-mono text-[11px] placeholder:text-white/30 focus:outline-none focus:bg-white/[0.06] min-w-0"
           />
         </div>
+      )
+    }
+
+    const UI_DROPDOWNS: Record<string, string[]> = {
+      FontFamily: ['Sans', 'Serif', 'Mono', 'Display'],
+      FontWeight: ['Normal', 'Medium', 'SemiBold', 'Bold'],
+      TextAlignX: ['Left', 'Center', 'Right'],
+      TextAlignY: ['Top', 'Center', 'Bottom'],
+      ImageScaleType: ['Fit', 'Fill', 'Stretch'],
+      LayoutDirection: ['None', 'Vertical', 'Horizontal'],
+    }
+    if (key in UI_DROPDOWNS) {
+      return (
+        <InlinePropertyDropdown
+          value={String(val)}
+          options={UI_DROPDOWNS[key]}
+          onChange={(next) => onUpdateProperty(key, next)}
+        />
       )
     }
 
@@ -561,7 +621,9 @@ export function PropertiesPanel({
                         className="h-[22px] flex items-center border-b border-white/[0.05] hover:bg-white/[0.03] transition-colors"
                       >
                         <div className="w-[46%] h-full pl-6 pr-2 flex items-center border-r border-white/[0.06] shrink-0">
-                          <span className="text-[11px] text-white/75 truncate">{key}</span>
+                          <span className="text-[11px] text-white/75 truncate">
+                            {key === 'DamageOnTouch' ? 'Damage On Touch' : key}
+                          </span>
                         </div>
                         <div className="flex-1 h-full flex items-center min-w-0">
                           {renderValueCell(key, val)}
@@ -595,19 +657,42 @@ export function PropertiesPanel({
                   {cat === 'Part' &&
                     (activeNode.className === 'Part' ||
                       activeNode.className === 'SpawnLocation' ||
-                      activeNode.className === 'MeshPart') &&
-                    !('KillBrick' in (activeNode.properties || {})) && (
-                      <div className="h-[22px] flex items-center border-b border-white/[0.05] hover:bg-white/[0.03] transition-colors">
-                        <div className="w-[46%] h-full pl-6 pr-2 flex items-center border-r border-white/[0.06] shrink-0">
-                          <span className="text-[11px] text-white/75 truncate">KillBrick</span>
-                        </div>
-                        <div className="flex-1 h-full px-2 flex items-center min-w-0">
-                          <StudioCheckbox
-                            checked={Boolean(activeNode.properties?.KillBrick)}
-                            onChange={(next) => onUpdateProperty('KillBrick', next)}
-                          />
-                        </div>
-                      </div>
+                      activeNode.className === 'MeshPart') && (
+                      <>
+                        {!('DamageOnTouch' in (activeNode.properties || {})) && (
+                          <div className="h-[22px] flex items-center border-b border-white/[0.05] hover:bg-white/[0.03] transition-colors">
+                            <div className="w-[46%] h-full pl-6 pr-2 flex items-center border-r border-white/[0.06] shrink-0">
+                              <span className="text-[11px] text-white/75 truncate">Damage On Touch</span>
+                            </div>
+                            <div className="flex-1 h-full px-2 flex items-center min-w-0">
+                              <StudioCheckbox
+                                checked={Boolean(activeNode.properties?.DamageOnTouch)}
+                                onChange={(next) => onUpdateProperty('DamageOnTouch', next)}
+                              />
+                            </div>
+                          </div>
+                        )}
+                        {!('Damage' in (activeNode.properties || {})) && (
+                          <div className="h-[22px] flex items-center border-b border-white/[0.05] hover:bg-white/[0.03] transition-colors">
+                            <div className="w-[46%] h-full pl-6 pr-2 flex items-center border-r border-white/[0.06] shrink-0">
+                              <span className="text-[11px] text-white/75 truncate">Damage</span>
+                            </div>
+                            <div className="flex-1 h-full px-2 flex items-center min-w-0">
+                              <input
+                                type="number"
+                                min={0}
+                                step={1}
+                                value={Number(activeNode.properties?.Damage ?? 0)}
+                                onChange={(e) => {
+                                  const val = Math.max(0, Number(e.target.value) || 0)
+                                  onUpdateProperty('Damage', val)
+                                }}
+                                className="w-full h-full bg-transparent border-none text-white/90 font-mono text-[11px] focus:outline-none focus:bg-white/[0.06]"
+                              />
+                            </div>
+                          </div>
+                        )}
+                      </>
                     )}
 
                   {cat === 'Data' && showClassName && (

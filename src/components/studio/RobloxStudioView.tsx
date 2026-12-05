@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { WaveBackground } from '@/components/WaveBackground'
+import { InGameHud } from '@/components/InGameHud'
 import { attachKillBrickHandler } from '@/lib/killBrickHook'
 import { HexColorPicker } from './HexColorPicker'
 import { ExplorerPanel } from './ExplorerPanel'
@@ -519,6 +520,8 @@ export function RobloxStudioView({
   // Simulation / playtest state
   const [isPlaying, setIsPlaying] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
+  const [, setUiRenderTick] = useState(0)
+  const prePlayDocRef = useRef<NvloDocument | null>(null)
   const [roundTimer, setRoundTimer] = useState(15)
   const [coinCount, setCoinCount] = useState(80)
   const [dummyHealth, setDummyHealth] = useState(100)
@@ -777,7 +780,23 @@ export function RobloxStudioView({
   )
   const nvloDocRef = useRef(nvloDoc)
   nvloDocRef.current = nvloDoc
+  const undoStackRef = useRef<NvloDocument[]>([])
+  const isUndoingRef = useRef(false)
+  const lastCommittedDocRef = useRef<NvloDocument>(nvloDoc)
   const onSaveDocRef = useRef(onSaveDoc)
+
+  useEffect(() => {
+    if (isUndoingRef.current) {
+      isUndoingRef.current = false
+      lastCommittedDocRef.current = nvloDoc
+      return
+    }
+    if (nvloDoc !== lastCommittedDocRef.current && !isPlaying) {
+      undoStackRef.current.push(lastCommittedDocRef.current)
+      if (undoStackRef.current.length > 40) undoStackRef.current.shift()
+      lastCommittedDocRef.current = nvloDoc
+    }
+  }, [nvloDoc, isPlaying])
   onSaveDocRef.current = onSaveDoc
   const [backendRunning, setBackendRunning] = useState(true)
   const [backendFps, setBackendFps] = useState<number>(60)
@@ -792,10 +811,18 @@ export function RobloxStudioView({
     if (!engine) return null
     switch (action) {
       case 'play':
+        prePlayDocRef.current = { ...nvloDocRef.current, root: cloneInstanceTree(nvloDocRef.current.root) }
         engine.startPlay()
         break
       case 'stop':
         engine.stopPlay()
+        if (prePlayDocRef.current) {
+          const restored = prePlayDocRef.current
+          prePlayDocRef.current = null
+          isUndoingRef.current = true
+          setNvloDoc(restored)
+          engine.loadDocument(restored)
+        }
         break
       case 'spawn_part':
         handleSpawnPart((payload.shape as PartShape) || 'Brick')
@@ -848,6 +875,9 @@ export function RobloxStudioView({
       onTerrainRegionChange: (newSize: any, newPos: any) => {
         setTerrainRegionSize(newSize)
         setTerrainRegionPos(newPos)
+      },
+      onUiChange: () => {
+        setUiRenderTick((t) => t + 1)
       },
     }
 
@@ -923,7 +953,17 @@ export function RobloxStudioView({
   const handleCopySelected = () => {
     if (isPlaying || !selectedNodeId) return
     const target = findInstanceById(nvloDoc.root, selectedNodeId)
-    if (!target || (target.className !== 'Part' && target.className !== 'SpawnLocation')) return
+    if (
+      !target ||
+      target.className === 'World' ||
+      target.className === 'Workspace' ||
+      target.className === 'Lighting' ||
+      target.className === 'ServerScriptService' ||
+      target.className === 'ReplicatedStorage' ||
+      target.className === 'StarterGui'
+    ) {
+      return
+    }
     setClipboardPart(cloneInstanceTree(target))
   }
 
@@ -932,18 +972,32 @@ export function RobloxStudioView({
     handleDeleteSelected()
   }
 
-  const spawnClonedPart = (source: NvloInstanceData, offset: Vec3 = [2, 0, 2]) => {
+  const spawnClonedPart = (source: NvloInstanceData, offset: Vec3 = [0, 0, 0]) => {
     const cloned = cloneInstanceTree(source)
-    cloned.id = generateId('part')
-    const pos = (cloned.properties.Position as Vec3) || [0, 2, 0]
-    cloned.properties.Position = [pos[0] + offset[0], pos[1] + offset[1], pos[2] + offset[2]]
+    const reassignIds = (node: NvloInstanceData) => {
+      node.id = generateId(node.className.toLowerCase())
+      for (const child of node.children) reassignIds(child)
+    }
+    reassignIds(cloned)
+    if (cloned.properties.Position && (offset[0] !== 0 || offset[1] !== 0 || offset[2] !== 0)) {
+      const pos = (cloned.properties.Position as Vec3) || [0, 2, 0]
+      cloned.properties.Position = [pos[0] + offset[0], pos[1] + offset[1], pos[2] + offset[2]]
+    }
     setNvloDoc((prev) => {
       const next = { ...prev, root: cloneInstanceTree(prev.root) }
       const ws = findInstanceById(next.root, 'workspace')
       ws?.children.push(cloned)
       return next
     })
-    engineRef.current?.syncPart(cloned)
+    if (cloned.className === 'Model' && cloned.properties?.RigModelUrl) {
+      engineRef.current?.syncRigModel(cloned)
+    } else if (
+      cloned.className === 'Part' ||
+      cloned.className === 'SpawnLocation' ||
+      cloned.className === 'MeshPart'
+    ) {
+      engineRef.current?.syncPart(cloned)
+    }
     engineRef.current?.selectInstance(cloned.id)
     setSelectedNodeId(cloned.id)
     setExpandedNodes((prev) => ({ ...prev, workspace: true }))
@@ -951,14 +1005,33 @@ export function RobloxStudioView({
 
   const handlePastePart = () => {
     if (isPlaying || !clipboardPart) return
-    spawnClonedPart(clipboardPart, [2, 0, 2])
+    spawnClonedPart(clipboardPart, [0, 0, 0])
   }
 
   const handleDuplicateSelected = () => {
     if (isPlaying || !selectedNodeId) return
     const target = findInstanceById(nvloDoc.root, selectedNodeId)
-    if (!target || (target.className !== 'Part' && target.className !== 'SpawnLocation')) return
-    spawnClonedPart(target, [2, 0, 2])
+    if (
+      !target ||
+      target.className === 'World' ||
+      target.className === 'Workspace' ||
+      target.className === 'Lighting' ||
+      target.className === 'ServerScriptService' ||
+      target.className === 'ReplicatedStorage' ||
+      target.className === 'StarterGui'
+    ) {
+      return
+    }
+    spawnClonedPart(target, [0, 0, 0])
+  }
+
+  const handleUndo = () => {
+    const prevDoc = undoStackRef.current.pop()
+    if (!prevDoc) return
+    isUndoingRef.current = true
+    setNvloDoc(prevDoc)
+    engineRef.current?.loadDocument(prevDoc)
+    addDiagnostic('Reverted previous change')
   }
 
   useEffect(() => {
@@ -968,7 +1041,13 @@ export function RobloxStudioView({
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || activeEl?.isContentEditable) return
       if (isPlaying) return
 
-      if (e.key === 'Delete' || e.key === 'Backspace') {
+      if (
+        (e.shiftKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'z') ||
+        ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z')
+      ) {
+        e.preventDefault()
+        handleUndo()
+      } else if (e.key === 'Delete' || e.key === 'Backspace') {
         e.preventDefault()
         handleDeleteSelected()
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
@@ -2756,11 +2835,27 @@ export function RobloxStudioView({
                 isPlaying={isPlaying}
                 onSelect={(id) => setSelectedNodeId(id)}
                 onUpdateLayout={handleUpdateUiLayout}
+                onGuiClick={(id) => engineRef.current?.triggerGuiClick(id)}
+                onGuiHover={(id, entered) => engineRef.current?.triggerGuiHover(id, entered)}
+                onTextBoxFocusLost={(id, enterPressed) => engineRef.current?.triggerTextBoxFocusLost(id, enterPressed)}
               />
               {isPlaying && (
-                <div className="absolute top-3 left-3 z-20 px-3 py-1.5 rounded-[6px] bg-black/70 border border-white/15 text-[11px] text-white/90 font-mono pointer-events-none">
-                  Play Test Active — WASD to Move · Space to Jump · Drag Mouse to Orbit
-                </div>
+                <InGameHud
+                  gameName={gameName}
+                  onRespawn={() => {
+                    try {
+                      engineRef.current?.stopPlay()
+                      engineRef.current?.startPlay()
+                    } catch {
+                      // ignore
+                    }
+                  }}
+                  onLeave={() => {
+                    setIsPlaying(false)
+                    setIsPaused(false)
+                    dispatchEngineAction('stop')
+                  }}
+                />
               )}
             </div>
           ) : (() => {

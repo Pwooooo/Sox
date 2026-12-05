@@ -1,3 +1,5 @@
+mod antitamper;
+
 use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
 use std::sync::Mutex;
 use tauri::{Emitter, Manager, State};
@@ -70,6 +72,7 @@ fn register_novelo_protocol() {
 #[cfg(target_os = "windows")]
 mod win32 {
     use std::ffi::c_void;
+
     use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
 
     #[repr(C)]
@@ -299,6 +302,7 @@ mod win32 {
 
 #[tauri::command]
 fn begin_cursor_lock(state: State<'_, CursorLockState>) -> Result<bool, String> {
+    antitamper::verify_heartbeat();
     #[cfg(target_os = "windows")]
     {
         let mut init = state.init_once.lock().map_err(|e| e.to_string())?;
@@ -337,6 +341,7 @@ fn end_cursor_lock(state: State<'_, CursorLockState>) -> Result<(), String> {
 
 #[tauri::command]
 fn open_external_url(url: String) -> Result<(), String> {
+    antitamper::verify_heartbeat();
     #[cfg(target_os = "windows")]
     {
         std::process::Command::new("rundll32")
@@ -360,6 +365,7 @@ fn studio_projects_path() -> std::path::PathBuf {
 
 #[tauri::command]
 fn save_studio_projects(json: String) -> Result<(), String> {
+    antitamper::verify_heartbeat();
     let path = studio_projects_path();
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
@@ -369,6 +375,7 @@ fn save_studio_projects(json: String) -> Result<(), String> {
 
 #[tauri::command]
 fn load_studio_projects() -> Result<String, String> {
+    antitamper::verify_heartbeat();
     let path = studio_projects_path();
     if !path.exists() {
         return Ok("[]".to_string());
@@ -385,6 +392,7 @@ fn shared_avatar_path() -> std::path::PathBuf {
 
 #[tauri::command]
 fn save_shared_avatar(json: String) -> Result<(), String> {
+    antitamper::verify_heartbeat();
     let path = shared_avatar_path();
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
@@ -394,6 +402,7 @@ fn save_shared_avatar(json: String) -> Result<(), String> {
 
 #[tauri::command]
 fn load_shared_avatar() -> Result<String, String> {
+    antitamper::verify_heartbeat();
     let path = shared_avatar_path();
     if !path.exists() {
         return Ok("{}".to_string());
@@ -403,6 +412,7 @@ fn load_shared_avatar() -> Result<String, String> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    antitamper::init();
     let initial_deep_link = std::env::args()
         .skip(1)
         .find(|a| a.starts_with("novelo://"));
