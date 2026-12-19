@@ -10,11 +10,6 @@ import {
   ZoomOut,
   Wifi,
   Volume2,
-  Folder,
-  Terminal,
-  Sparkles,
-  MessageSquare,
-  Settings,
 } from 'lucide-react'
 import { useAuth, validateUsername } from '@/lib/auth'
 import { NovelianDeskScene } from '@/components/NovelianDeskScene'
@@ -226,63 +221,24 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
           </div>
         </div>
 
-        {/* Desktop Area */}
-        <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center p-2 sm:p-3 overflow-hidden">
-          {/* Desktop Icons (left edge) */}
-          <div className="hidden sm:flex flex-col gap-2.5 absolute left-3 top-3 text-[9px] text-white/70 pointer-events-none">
-            <div className="flex flex-col items-center gap-0.5 w-11">
-              <div className="size-7 rounded-[5px] bg-white/[0.06] flex items-center justify-center">
-                <img src="/logo.png" alt="" className="size-4 object-contain" />
-              </div>
-              <span className="truncate">Novelo</span>
-            </div>
-            <div className="flex flex-col items-center gap-0.5 w-11">
-              <div className="size-7 rounded-[5px] bg-white/[0.06] flex items-center justify-center">
-                <Folder className="size-3.5 text-sky-300/80" />
-              </div>
-              <span className="truncate">Files</span>
-            </div>
-            <div className="flex flex-col items-center gap-0.5 w-11">
-              <div className="size-7 rounded-[5px] bg-white/[0.06] flex items-center justify-center">
-                <Terminal className="size-3.5 text-emerald-300/80" />
-              </div>
-              <span className="truncate">Shell</span>
-            </div>
-          </div>
-
-          {/* Native Nov OS Signup / Login Window */}
-          <div
-            className={`w-full max-w-[540px] max-h-full flex flex-col rounded-[6px] bg-[#141414]/96 shadow-[0_18px_48px_rgba(0,0,0,0.75)] overflow-hidden transition-transform duration-300 ${
-              monitorZoomed ? 'scale-100' : 'scale-[0.9] sm:scale-[0.94]'
-            }`}
-          >
-            {/* OS Window Title Bar */}
-            <div className="h-6 px-3 bg-[#1c1c1c] flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-[#ff5f57]" />
-                <span className="size-2 rounded-full bg-[#febc2e]" />
-                <span className="size-2 rounded-full bg-[#28c840]" />
-              </div>
-              <span className="text-[10px] font-semibold text-white/60 truncate">
-                {activeTab === 'register' ? 'Novelo — Create Account' : 'Novelo — Sign In'}
+        {/* Desktop Area — Nov OS Lock / Setup Screen directly on the monitor panel */}
+        <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center p-3 sm:p-5 overflow-hidden">
+          <div className="w-full max-w-[500px] max-h-full overflow-y-auto no-scrollbar flex flex-col justify-center">
+            <div className="flex flex-col items-center gap-1 mb-3">
+              <img src="/logo.png" alt="Novelo" className="size-8 object-contain" />
+              <h1 className="text-base sm:text-lg font-black tracking-tight text-white m-0">
+                {activeTab === 'register'
+                  ? 'Set up your Novelo account'
+                  : mode === 'login-only'
+                    ? 'Sign in to Novelo Studio'
+                    : 'Sign in to Novelo'}
+              </h1>
+              <span className="text-[10px] text-white/45">
+                {activeTab === 'register' ? 'Nov OS · New User Setup' : 'Nov OS · User Session'}
               </span>
-              <div className="w-8" />
             </div>
 
-            {/* OS Window Content */}
-            <div className="px-4 py-3 sm:px-5 sm:py-3.5 overflow-y-auto no-scrollbar">
-              <div className="flex items-center justify-center gap-2 mb-2.5">
-                <img src="/logo.png" alt="Novelo" className="size-6 object-contain" />
-                <h1 className="text-sm sm:text-base font-black tracking-tight text-white m-0">
-                  {activeTab === 'register'
-                    ? 'Create a Novelo account'
-                    : mode === 'login-only'
-                      ? 'Log in to Novelo Studio'
-                      : 'Log in to Novelo'}
-                </h1>
-              </div>
-
-        <form onSubmit={handleSubmit} className="relative z-10 flex flex-col gap-2">
+            <form onSubmit={handleSubmit} className="relative z-10 flex flex-col gap-2">
           {(error || authUrlError) && (
             <div className="text-xs text-rose-300 text-center leading-snug flex flex-col items-center gap-1">
               <span>{error || authUrlError}</span>
@@ -538,28 +494,20 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
               Registration is only available on playnovelo.vercel.app or Novelo Player.
             </p>
           )}
-        </form>
-            </div>
+            </form>
           </div>
         </div>
 
-        {/* Nov OS Bottom Dock */}
-        <div className="relative z-20 h-9 flex items-center justify-center pb-1.5 shrink-0 pointer-events-none">
-          <div className="px-2.5 py-1 rounded-[6px] bg-black/55 backdrop-blur-md flex items-center gap-2.5">
-            <div className="size-5 rounded-[4px] bg-white/[0.12] flex items-center justify-center">
-              <img src="/logo.png" alt="" className="size-3.5 object-contain" />
-            </div>
-            <div className="size-5 rounded-[4px] bg-white/[0.06] flex items-center justify-center text-white/65">
-              <Sparkles className="size-3" />
-            </div>
-            <div className="size-5 rounded-[4px] bg-white/[0.06] flex items-center justify-center text-white/65">
-              <MessageSquare className="size-3" />
-            </div>
-            <div className="size-5 rounded-[4px] bg-white/[0.06] flex items-center justify-center text-white/65">
-              <Settings className="size-3" />
-            </div>
-          </div>
-        </div>
+        {/* Subtle LCD scanlines + recessed inner-bezel shadow so UI feels physically inside the monitor */}
+        <div
+          className="absolute inset-0 pointer-events-none z-30"
+          style={{
+            backgroundImage:
+              'repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 3px)',
+            boxShadow:
+              'inset 0 0 0 1px rgba(255,255,255,0.04), inset 0 8px 28px rgba(0,0,0,0.72), inset 0 -6px 20px rgba(0,0,0,0.6)',
+          }}
+        />
 
         {/* Subtle monitor glass reflection & zoom hint */}
         <div

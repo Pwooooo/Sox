@@ -335,13 +335,13 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
       typingBoostRef.current = Math.max(0, typingBoostRef.current - dt * 2.4)
       const speed = 10.5 + typingBoostRef.current * 8
 
-      // Smooth camera zoom when user clicks the monitor
+      // Smooth camera zoom with locked X-center so the screen stays 100% flush inside the bezel
       const targetZ = zoomedRef.current ? 1.56 : 2.95
-      const targetY = zoomedRef.current ? 1.24 : 1.48
+      const targetY = zoomedRef.current ? 1.22 : 1.48
       const targetLookY = zoomedRef.current ? 1.22 : 1.04
       camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 6.5)
       camera.position.y += (targetY - camera.position.y) * Math.min(1, dt * 6.5)
-      camera.position.x = Math.sin(t * 0.45) * (zoomedRef.current ? 0.004 : 0.022)
+      camera.position.x = 0
       camera.lookAt(0, targetLookY, monitorZ)
       camera.updateMatrixWorld()
 
@@ -375,7 +375,7 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
 
       renderer.render(scene, camera)
 
-      // Project exact 3D monitor screen bounds onto the HTML signup overlay
+      // Project exact 3D monitor screen bounds onto the HTML overlay (locked flush to inner bezel)
       const screenEl = screenRef.current
       if (screenEl) {
         const vw = container.clientWidth
@@ -394,10 +394,10 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
         const top = (-Math.max(topLeft.y, topRight.y) * 0.5 + 0.5) * vh
         const bottom = (-Math.min(bottomLeft.y, bottomRight.y) * 0.5 + 0.5) * vh
 
-        screenEl.style.left = `${left}px`
-        screenEl.style.top = `${top}px`
-        screenEl.style.width = `${Math.max(120, right - left)}px`
-        screenEl.style.height = `${Math.max(100, bottom - top)}px`
+        screenEl.style.left = `${left.toFixed(2)}px`
+        screenEl.style.top = `${top.toFixed(2)}px`
+        screenEl.style.width = `${Math.max(120, right - left).toFixed(2)}px`
+        screenEl.style.height = `${Math.max(100, bottom - top).toFixed(2)}px`
       }
     }
     animate()
