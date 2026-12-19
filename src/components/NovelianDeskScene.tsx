@@ -129,36 +129,43 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
     led.position.set(monitorW * 0.46, monitorCenterY - monitorH * 0.5 - bezelThickness * 0.5, monitorZ + 0.004)
     scene.add(led)
 
-    // Desk Lamp (left)
-    const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.04, 24), bezelMat)
-    lampBase.position.set(-1.75, 0.09, -0.15)
-    scene.add(lampBase)
-    const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.94, 12), bezelMat)
-    lampStem.position.set(-1.75, 0.56, -0.2)
-    lampStem.rotation.z = -0.14
-    scene.add(lampStem)
-    const lampShade = new THREE.Mesh(
-      new THREE.ConeGeometry(0.2, 0.26, 20, 1, true),
-      new THREE.MeshStandardMaterial({ color: '#1f2228', side: THREE.DoubleSide, roughness: 0.5 })
-    )
-    lampShade.position.set(-1.6, 1.02, -0.1)
-    lampShade.rotation.z = 0.45
-    scene.add(lampShade)
-    const bulb = new THREE.Mesh(
-      new THREE.SphereGeometry(0.062, 16, 16),
-      new THREE.MeshBasicMaterial({ color: '#ffd091' })
-    )
-    bulb.position.set(-1.55, 0.96, -0.1)
-    scene.add(bulb)
+    const loader = new GLTFLoader()
 
-    // Coffee mug (right)
-    const mug = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.075, 0.068, 0.17, 20),
-      new THREE.MeshStandardMaterial({ color: '#e6e8ed', roughness: 0.3 })
-    )
-    mug.position.set(1.52, 0.155, 0.05)
-    mug.castShadow = true
-    scene.add(mug)
+    // Helper to load an online GLB prop, auto-normalize its height, and ground it on the desk (y = 0.07)
+    const loadDeskProp = (
+      url: string,
+      targetHeight: number,
+      x: number,
+      z: number,
+      rotY = 0
+    ) => {
+      loader.load(url, (gltf) => {
+        if (disposed) return
+        const root = gltf.scene
+        root.updateMatrixWorld(true)
+        const box = new THREE.Box3().setFromObject(root)
+        const size = new THREE.Vector3()
+        const center = new THREE.Vector3()
+        box.getSize(size)
+        box.getCenter(center)
+        const scale = targetHeight / Math.max(size.y, 0.001)
+        root.scale.setScalar(scale)
+        root.position.set(x - center.x * scale, 0.07 - box.min.y * scale, z - center.z * scale)
+        root.rotation.y = rotY
+        root.traverse((o) => {
+          if (o instanceof THREE.Mesh) {
+            o.castShadow = true
+            o.receiveShadow = true
+          }
+        })
+        scene.add(root)
+      })
+    }
+
+    // Load real online PBR room/desk props downloaded from Khronos glTF-Sample-Assets
+    loadDeskProp('/models/desk/lamp.glb', 1.15, -1.78, -0.05, 0.35)
+    loadDeskProp('/models/desk/plant.glb', 0.92, 1.82, -0.18, -0.4)
+    loadDeskProp('/models/desk/duck.glb', 0.24, 1.38, 0.45, -0.65)
 
     // Mechanical Keyboard
     const kbGroup = new THREE.Group()
@@ -231,7 +238,6 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
       flatShading: true,
     })
 
-    const loader = new GLTFLoader()
     loader.load(
       '/models/Novelo_Player.glb',
       (gltf) => {
@@ -300,34 +306,7 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
       }
     )
 
-    // Wall Shelf + tiny books + succulent plant (cozy room props)
-    const shelf = new THREE.Mesh(
-      new THREE.BoxGeometry(1.65, 0.05, 0.28),
-      new THREE.MeshStandardMaterial({ color: '#241b15', roughness: 0.82 })
-    )
-    shelf.position.set(-1.65, 2.08, -1.42)
-    scene.add(shelf)
-    const bookColors = ['#3b4a62', '#6b423a', '#354f45', '#524963']
-    bookColors.forEach((col, i) => {
-      const book = new THREE.Mesh(
-        new THREE.BoxGeometry(0.065, 0.28 + (i % 2) * 0.05, 0.2),
-        new THREE.MeshStandardMaterial({ color: col, roughness: 0.75 })
-      )
-      book.position.set(-2.22 + i * 0.075, 2.24, -1.42)
-      scene.add(book)
-    })
-    const pot = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.08, 0.065, 0.14, 16),
-      new THREE.MeshStandardMaterial({ color: '#b56e54', roughness: 0.85 })
-    )
-    pot.position.set(-1.08, 2.18, -1.42)
-    scene.add(pot)
-    const plant = new THREE.Mesh(
-      new THREE.DodecahedronGeometry(0.11, 0),
-      new THREE.MeshStandardMaterial({ color: '#3b6b47', roughness: 0.9, flatShading: true })
-    )
-    plant.position.set(-1.08, 2.31, -1.42)
-    scene.add(plant)
+    // (Wall props removed in favor of real online GLB props loaded via loadDeskProp)
 
     // Preallocated vectors for projecting the 3D monitor screen rectangle to viewport pixels
     const topLeft = new THREE.Vector3()

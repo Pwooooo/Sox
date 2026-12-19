@@ -252,12 +252,12 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
 
           {/* Native Nov OS Signup / Login Window */}
           <div
-            className={`w-full max-w-[390px] max-h-full flex flex-col rounded-[6px] bg-[#141414]/96 shadow-[0_18px_48px_rgba(0,0,0,0.75)] overflow-hidden transition-transform duration-300 ${
-              monitorZoomed ? 'scale-100' : 'scale-[0.88] sm:scale-[0.92]'
+            className={`w-full max-w-[540px] max-h-full flex flex-col rounded-[6px] bg-[#141414]/96 shadow-[0_18px_48px_rgba(0,0,0,0.75)] overflow-hidden transition-transform duration-300 ${
+              monitorZoomed ? 'scale-100' : 'scale-[0.9] sm:scale-[0.94]'
             }`}
           >
             {/* OS Window Title Bar */}
-            <div className="h-7 px-3 bg-[#1c1c1c] flex items-center justify-between shrink-0">
+            <div className="h-6 px-3 bg-[#1c1c1c] flex items-center justify-between shrink-0">
               <div className="flex items-center gap-1.5">
                 <span className="size-2 rounded-full bg-[#ff5f57]" />
                 <span className="size-2 rounded-full bg-[#febc2e]" />
@@ -270,10 +270,10 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
             </div>
 
             {/* OS Window Content */}
-            <div className="p-4 sm:p-5 overflow-y-auto no-scrollbar">
-              <div className="flex items-center justify-center gap-2 mb-3">
-                <img src="/logo.png" alt="Novelo" className="size-8 object-contain" />
-                <h1 className="text-base sm:text-lg font-black tracking-tight text-white m-0">
+            <div className="px-4 py-3 sm:px-5 sm:py-3.5 overflow-y-auto no-scrollbar">
+              <div className="flex items-center justify-center gap-2 mb-2.5">
+                <img src="/logo.png" alt="Novelo" className="size-6 object-contain" />
+                <h1 className="text-sm sm:text-base font-black tracking-tight text-white m-0">
                   {activeTab === 'register'
                     ? 'Create a Novelo account'
                     : mode === 'login-only'
@@ -282,7 +282,7 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
                 </h1>
               </div>
 
-        <form onSubmit={handleSubmit} className="relative z-10 flex flex-col gap-3.5">
+        <form onSubmit={handleSubmit} className="relative z-10 flex flex-col gap-2">
           {(error || authUrlError) && (
             <div className="text-xs text-rose-300 text-center leading-snug flex flex-col items-center gap-1">
               <span>{error || authUrlError}</span>
@@ -317,29 +317,26 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
 
           {activeTab === 'register' ? (
             <>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-white/90">Birthday</label>
-                <div className="relative">
-                  <Calendar className="size-3.5 text-white/55 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="date"
-                    required
-                    value={birthday}
-                    max={new Date().toISOString().split('T')[0]}
-                    onChange={(e) => setBirthday(e.target.value)}
-                    className="w-full h-10 pl-9 pr-3.5 rounded-[7px] bg-[#2e221b]/55 backdrop-blur-md hover:bg-[#382a21]/65 border border-[#f2c394]/[0.22] text-xs text-white focus:outline-none focus:border-[#ffe4b8]/50 focus:bg-[#36281f]/75 transition-all [color-scheme:dark]"
-                  />
-                </div>
-                <span className="text-[11px] text-white/65">
-                  You must be at least 13 years old.
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-semibold text-white/90">Username</label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="flex flex-col gap-1">
+                  <label className="text-[11px] font-semibold text-white/80">Birthday</label>
                   <div className="relative">
-                    <User className="size-3.5 text-white/55 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Calendar className="size-3.5 text-white/45 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="date"
+                      required
+                      value={birthday}
+                      max={new Date().toISOString().split('T')[0]}
+                      onChange={(e) => setBirthday(e.target.value)}
+                      className="w-full h-8 pl-8 pr-2.5 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-[11px] text-white focus:outline-none transition-colors [color-scheme:dark]"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label className="text-[11px] font-semibold text-white/80">Username</label>
+                  <div className="relative">
+                    <User className="size-3.5 text-white/45 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
                       required
@@ -348,165 +345,165 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
                       placeholder="Preferred username"
-                      className="w-full h-10 pl-9 pr-3.5 rounded-[7px] bg-[#233423]/55 backdrop-blur-md hover:bg-[#2a3f2a]/65 border border-[#a8cf98]/[0.20] text-xs text-white placeholder:text-white/50 focus:outline-none focus:border-[#ffe4b8]/45 focus:bg-[#283c28]/75 transition-all"
+                      className="w-full h-8 pl-8 pr-2.5 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-[11px] text-white placeholder:text-white/45 focus:outline-none transition-colors"
                     />
                   </div>
                   {username.length > 0 && validateUsername(username) && (
-                    <span className="text-[10.5px] text-rose-300 leading-tight">
+                    <span className="text-[10px] text-rose-300 leading-tight">
                       {validateUsername(username)}
                     </span>
                   )}
                 </div>
+              </div>
 
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-semibold text-white/90">Email</label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="flex flex-col gap-1">
+                  <label className="text-[11px] font-semibold text-white/80">Email</label>
                   <div className="relative">
-                    <Mail className="size-3.5 text-white/55 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Mail className="size-3.5 text-white/45 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full h-10 pl-9 pr-3.5 rounded-[7px] bg-[#233423]/55 backdrop-blur-md hover:bg-[#2a3f2a]/65 border border-[#a8cf98]/[0.20] text-xs text-white placeholder:text-white/50 focus:outline-none focus:border-[#ffe4b8]/45 focus:bg-[#283c28]/75 transition-all"
+                      className="w-full h-8 pl-8 pr-2.5 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-[11px] text-white placeholder:text-white/45 focus:outline-none transition-colors"
                     />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label className="text-[11px] font-semibold text-white/80">Password</label>
+                  <div className="relative">
+                    <Lock className="size-3.5 text-white/45 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      minLength={8}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Min 8 characters"
+                      className="w-full h-8 pl-8 pr-8 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-[11px] text-white placeholder:text-white/45 focus:outline-none transition-colors"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((v) => !v)}
+                      className="size-6 rounded flex items-center justify-center text-white/45 hover:text-white bg-transparent border-none cursor-pointer absolute right-1 top-1/2 -translate-y-1/2 transition-colors"
+                      title={showPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showPassword ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+                    </button>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-white/90">Password</label>
-                <div className="relative">
-                  <Lock className="size-3.5 text-white/55 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    required
-                    minLength={8}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your password"
-                    className="w-full h-10 pl-9 pr-10 rounded-[7px] bg-[#152216]/60 backdrop-blur-md hover:bg-[#1a2a1b]/70 border border-[#88b37c]/[0.18] text-xs text-white placeholder:text-white/50 focus:outline-none focus:border-[#ffe4b8]/45 focus:bg-[#19281a]/78 transition-all"
+              <div className="grid grid-cols-4 gap-1">
+                {[1, 2, 3, 4].map((seg) => (
+                  <div
+                    key={seg}
+                    className={`h-[2px] rounded-full transition-colors duration-200 ${
+                      strength >= seg ? strengthColors[strength] : 'bg-white/[0.12]'
+                    }`}
                   />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((v) => !v)}
-                    className="size-8 rounded-lg flex items-center justify-center text-white/55 hover:text-white bg-transparent border-none cursor-pointer absolute right-1.5 top-1/2 -translate-y-1/2 transition-colors"
-                    title={showPassword ? 'Hide password' : 'Show password'}
-                  >
-                    {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-4 gap-1.5 pt-1">
-                  {[1, 2, 3, 4].map((seg) => (
-                    <div
-                      key={seg}
-                      className={`h-[3px] rounded-full transition-colors duration-200 ${
-                        strength >= seg ? strengthColors[strength] : 'bg-white/[0.12]'
-                      }`}
-                    />
-                  ))}
-                </div>
-                <span className="text-[11px] text-white/65">
-                  Must be at least 8 characters long
-                </span>
+                ))}
               </div>
 
-              <label className="flex items-start gap-2.5 cursor-pointer pt-0.5">
-                <button
-                  type="button"
-                  role="checkbox"
-                  aria-checked={agreedTerms}
-                  onClick={() => setAgreedTerms((v) => !v)}
-                  className={`size-4 rounded-[6px] mt-0.5 shrink-0 flex items-center justify-center border transition-all cursor-pointer ${
-                    agreedTerms
-                      ? 'bg-white border-white text-[#0c0d10]'
-                      : 'bg-white/[0.04] border-white/15 hover:border-white/35 text-transparent'
-                  }`}
-                >
-                  <Check className="size-3 stroke-[3]" />
-                </button>
-                <span className="text-[11px] text-white/55 leading-relaxed">
-                  I agree to the{' '}
-                  <span className="text-white/85 underline">Terms of Service</span>,{' '}
-                  <span className="text-white/85 underline">Privacy Policy</span>,{' '}
-                  <span className="text-white/85 underline">Community Guidelines</span>, and{' '}
-                  <span className="text-white/85 underline">Creator Guidelines</span>.
-                </span>
-              </label>
+              <div className="flex flex-col gap-1.5 pt-0.5">
+                <label className="flex items-start gap-2 cursor-pointer">
+                  <button
+                    type="button"
+                    role="checkbox"
+                    aria-checked={agreedTerms}
+                    onClick={() => setAgreedTerms((v) => !v)}
+                    className={`size-3.5 rounded-[4px] mt-0.5 shrink-0 flex items-center justify-center border transition-all cursor-pointer ${
+                      agreedTerms
+                        ? 'bg-white border-white text-[#0c0d10]'
+                        : 'bg-white/[0.04] border-white/20 hover:border-white/40 text-transparent'
+                    }`}
+                  >
+                    <Check className="size-2.5 stroke-[3]" />
+                  </button>
+                  <span className="text-[10px] text-white/55 leading-snug">
+                    I agree to the{' '}
+                    <span className="text-white/85 underline">Terms</span>,{' '}
+                    <span className="text-white/85 underline">Privacy Policy</span>, and{' '}
+                    <span className="text-white/85 underline">Guidelines</span>. (13+)
+                  </span>
+                </label>
 
-              <label className="flex items-center gap-2.5 cursor-pointer">
-                <button
-                  type="button"
-                  role="checkbox"
-                  aria-checked={keepLoggedIn}
-                  onClick={() => setKeepLoggedIn((v) => !v)}
-                  className={`size-4 rounded-[6px] shrink-0 flex items-center justify-center border transition-all cursor-pointer ${
-                    keepLoggedIn
-                      ? 'bg-white border-white text-[#0c0d10]'
-                      : 'bg-white/[0.04] border-white/15 hover:border-white/35 text-transparent'
-                  }`}
-                >
-                  <Check className="size-3 stroke-[3]" />
-                </button>
-                <span className="text-[11px] text-white/70">Keep me logged in</span>
-              </label>
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <button
+                    type="button"
+                    role="checkbox"
+                    aria-checked={keepLoggedIn}
+                    onClick={() => setKeepLoggedIn((v) => !v)}
+                    className={`size-3.5 rounded-[4px] shrink-0 flex items-center justify-center border transition-all cursor-pointer ${
+                      keepLoggedIn
+                        ? 'bg-white border-white text-[#0c0d10]'
+                        : 'bg-white/[0.04] border-white/20 hover:border-white/40 text-transparent'
+                    }`}
+                  >
+                    <Check className="size-2.5 stroke-[3]" />
+                  </button>
+                  <span className="text-[10px] text-white/70">Keep me logged in</span>
+                </label>
+              </div>
             </>
           ) : (
             <>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-white/90">Username or Email</label>
+              <div className="flex flex-col gap-1">
+                <label className="text-[11px] font-semibold text-white/80">Username or Email</label>
                 <div className="relative">
-                  <User className="size-3.5 text-white/55 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <User className="size-3.5 text-white/45 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     required
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                     placeholder="Enter your username or email"
-                    className="w-full h-10 pl-9 pr-3.5 rounded-[7px] bg-[#2e221b]/55 backdrop-blur-md hover:bg-[#382a21]/65 border border-[#f2c394]/[0.22] text-xs text-white placeholder:text-white/50 focus:outline-none focus:border-[#ffe4b8]/50 focus:bg-[#36281f]/75 transition-all"
+                    className="w-full h-8 pl-8 pr-2.5 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-[11px] text-white placeholder:text-white/45 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-white/90">Password</label>
+              <div className="flex flex-col gap-1">
+                <label className="text-[11px] font-semibold text-white/80">Password</label>
                 <div className="relative">
-                  <Lock className="size-3.5 text-white/55 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Lock className="size-3.5 text-white/45 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="w-full h-10 pl-9 pr-10 rounded-[7px] bg-[#152216]/60 backdrop-blur-md hover:bg-[#1a2a1b]/70 border border-[#88b37c]/[0.18] text-xs text-white placeholder:text-white/50 focus:outline-none focus:border-[#ffe4b8]/45 focus:bg-[#19281a]/78 transition-all"
+                    className="w-full h-8 pl-8 pr-8 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-[11px] text-white placeholder:text-white/45 focus:outline-none transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    className="size-8 rounded-lg flex items-center justify-center text-white/55 hover:text-white bg-transparent border-none cursor-pointer absolute right-1.5 top-1/2 -translate-y-1/2 transition-colors"
+                    className="size-6 rounded flex items-center justify-center text-white/45 hover:text-white bg-transparent border-none cursor-pointer absolute right-1 top-1/2 -translate-y-1/2 transition-colors"
                     title={showPassword ? 'Hide password' : 'Show password'}
                   >
-                    {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                    {showPassword ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
                   </button>
                 </div>
               </div>
 
-              <label className="flex items-center gap-2.5 cursor-pointer pt-0.5">
+              <label className="flex items-center gap-2 cursor-pointer pt-0.5">
                 <button
                   type="button"
                   role="checkbox"
                   aria-checked={keepLoggedIn}
                   onClick={() => setKeepLoggedIn((v) => !v)}
-                  className={`size-4 rounded-[6px] shrink-0 flex items-center justify-center border transition-all cursor-pointer ${
+                  className={`size-3.5 rounded-[4px] shrink-0 flex items-center justify-center border transition-all cursor-pointer ${
                     keepLoggedIn
                       ? 'bg-white border-white text-[#0c0d10]'
-                      : 'bg-white/[0.04] border-white/15 hover:border-white/35 text-transparent'
+                      : 'bg-white/[0.04] border-white/20 hover:border-white/40 text-transparent'
                   }`}
                 >
-                  <Check className="size-3 stroke-[3]" />
+                  <Check className="size-2.5 stroke-[3]" />
                 </button>
-                <span className="text-[11px] text-white/70">Keep me logged in</span>
+                <span className="text-[10px] text-white/70">Keep me logged in</span>
               </label>
             </>
           )}
@@ -514,7 +511,7 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="novelo-btn-white mt-2 h-10 w-full disabled:opacity-50 font-semibold text-xs cursor-pointer transition-all active:scale-[0.99]"
+            className="novelo-btn-white mt-1 h-8 w-full disabled:opacity-50 font-semibold text-xs cursor-pointer transition-all active:scale-[0.99]"
           >
             {submitting
               ? 'Please wait...'
@@ -524,7 +521,7 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
           </button>
 
           {mode === 'both' && (
-            <p className="text-xs text-white/50 text-center m-0 pt-2">
+            <p className="text-[11px] text-white/50 text-center m-0 pt-0.5">
               {activeTab === 'register' ? 'Already have an account? ' : "Don't have an account? "}
               <button
                 type="button"
