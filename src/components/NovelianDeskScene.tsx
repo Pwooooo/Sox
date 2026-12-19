@@ -397,15 +397,16 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
         const w = Math.max(120, right - left)
         const h = Math.max(100, bottom - top)
         const virtualW = 820
-        const virtualH = (virtualW * monitorH) / monitorW
-        const scale = Math.min(w / virtualW, h / virtualH)
+        const virtualH = Math.round((virtualW * monitorH) / monitorW)
+        const scaleX = w / virtualW
+        const scaleY = h / virtualH
 
-        screenEl.style.left = `${(left + (w - virtualW * scale) * 0.5).toFixed(2)}px`
-        screenEl.style.top = `${(top + (h - virtualH * scale) * 0.5).toFixed(2)}px`
+        screenEl.style.left = `${left.toFixed(2)}px`
+        screenEl.style.top = `${top.toFixed(2)}px`
         screenEl.style.width = `${virtualW}px`
-        screenEl.style.height = `${virtualH.toFixed(2)}px`
+        screenEl.style.height = `${virtualH}px`
         screenEl.style.transformOrigin = 'top left'
-        screenEl.style.transform = `scale(${scale.toFixed(4)})`
+        screenEl.style.transform = `scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)})`
       }
     }
     animate()

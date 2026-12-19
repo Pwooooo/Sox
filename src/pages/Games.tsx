@@ -129,11 +129,20 @@ export function Games() {
     return total > 0 ? Math.round((s.likes / total) * 100) : 0
   }
 
-  const featuredGames = useMemo(() => allGames.slice(0, 6), [allGames])
+  const featuredGames = useMemo(() => allGames.slice(0, 5), [allGames])
   const safeFeaturedIndex = featuredGames.length > 0 ? featuredIndex % featuredGames.length : 0
   const featuredGame = featuredGames[safeFeaturedIndex] || null
   const featuredLikePct = featuredGame ? getLikePercent(featuredGame.id) : 0
   const featuredCcu = featuredGame ? ccuMap[featuredGame.id] || 0 : 0
+
+  // Slowly cycle through highlighted experiences (1 -> 5)
+  useEffect(() => {
+    if (featuredGames.length <= 1) return
+    const timer = window.setInterval(() => {
+      setFeaturedIndex((i) => (i + 1) % featuredGames.length)
+    }, 6500)
+    return () => window.clearInterval(timer)
+  }, [featuredGames.length])
 
   const filteredGames = useMemo(() => {
     const q = searchQuery.toLowerCase()
@@ -168,10 +177,24 @@ export function Games() {
   }, [allGames, ccuMap])
 
   return (
-    <div className="p-4 md:p-6 lg:p-7 flex flex-col gap-5 max-w-[1640px]">
+    <div className="relative p-4 md:p-6 lg:p-7 flex flex-col gap-5 max-w-[1640px] min-h-full">
+      {/* Full-page blurred background synced to currently highlighted experience */}
+      {featuredGame?.thumbnail && (
+        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+          <img
+            key={featuredGame.id}
+            src={featuredGame.thumbnail}
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover blur-3xl scale-110 opacity-[0.22] transition-opacity duration-1000"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/60 via-[#0a0a0a]/75 to-[#0a0a0a]/95" />
+        </div>
+      )}
+
       {/* 1. Cinematic Top Spotlight Banner */}
       {featuredGame && (
-        <section className="relative w-full h-[260px] sm:h-[310px] md:h-[350px] rounded-[6px] overflow-hidden bg-[#141414]">
+        <section className="relative z-10 w-full h-[260px] sm:h-[310px] md:h-[350px] rounded-[6px] overflow-hidden bg-[#141414]">
           {/* Ambient blurred backdrop + right-side hero image */}
           {featuredGame.thumbnail ? (
             <>
@@ -288,7 +311,7 @@ export function Games() {
 
       {/* 2. Scrollable Genre Strip */}
       <div
-        className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"
+        className="relative z-10 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"
         style={{ scrollbarWidth: 'none' }}
       >
         {GENRES.map((genre) => {
@@ -312,7 +335,7 @@ export function Games() {
       </div>
 
       {/* 3. Main 2-Column Discovery Area (Grid Left + Ranked Sidebar Right) */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+      <div className="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         {/* Left: Segmented Sort Bar + Games Grid */}
         <div className="xl:col-span-9 flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
