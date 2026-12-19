@@ -102,10 +102,22 @@ function loadEntropyModel(variant: EntropyVariant): Promise<THREE.Group> {
           (obj) => {
             tuneMaterials(obj, variant)
 
-            // Center & normalize scale to fit comfortably in camera view
-            const box = new THREE.Box3().setFromObject(obj)
-            const center = box.getCenter(new THREE.Vector3())
-            const size = box.getSize(new THREE.Vector3())
+            // Center & normalize scale strictly by body/head/paws (exclude tail mesh "Plane")
+            obj.updateMatrixWorld(true)
+            const bodyBox = new THREE.Box3()
+            let hasBody = false
+            obj.traverse((child) => {
+              if (!(child instanceof THREE.Mesh)) return
+              const nm = (child.name || '').toLowerCase()
+              if (nm === 'plane' || nm.includes('tail')) return
+              bodyBox.expandByObject(child)
+              hasBody = true
+            })
+            if (!hasBody) {
+              bodyBox.setFromObject(obj)
+            }
+            const center = bodyBox.getCenter(new THREE.Vector3())
+            const size = bodyBox.getSize(new THREE.Vector3())
             const maxDim = Math.max(size.x, size.y, size.z) || 1
             const scale = 2.0 / maxDim
 
@@ -301,16 +313,7 @@ export function Entropy3DViewer({
       />
       {!loaded && !failed && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <img
-            src="/novelo-plus.png"
-            alt="Entropy"
-            className="w-1/2 h-1/2 object-contain opacity-45 animate-pulse"
-          />
-        </div>
-      )}
-      {failed && (
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <img src="/novelo-plus.png" alt="Entropy" className="w-1/2 h-1/2 object-contain" />
+          <div className="size-6 rounded-full border-2 border-white/15 border-t-white/60 animate-spin" />
         </div>
       )}
     </div>

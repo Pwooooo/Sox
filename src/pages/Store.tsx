@@ -13,7 +13,7 @@ import {
 import { useAuth } from '@/lib/auth'
 import { loadNovluxBalance, NOVLUX_BALANCE_EVENT } from '@/data/clothingStore'
 import { WHOP_PACKAGE_URLS, openWhopCheckout } from '@/lib/whop'
-import { Entropy3DViewer, type EntropyVariant } from '@/components/Entropy3DViewer'
+import { Entropy3DViewer } from '@/components/Entropy3DViewer'
 
 interface PackageItem {
   id: string
@@ -49,7 +49,6 @@ export function Store() {
   const [purchasingId, setPurchasingId] = useState<string | null>(null)
   const [promoCode, setPromoCode] = useState('')
   const [promoApplied, setPromoApplied] = useState(false)
-  const [entropyVariant, setEntropyVariant] = useState<EntropyVariant>('vip')
 
   useEffect(() => {
     const sync = () => setBalance(loadNovluxBalance())
@@ -86,8 +85,6 @@ export function Store() {
       setPromoApplied(false)
     }, 800)
   }
-
-  const isVip = entropyVariant === 'vip'
 
   return (
     <div className="p-4 md:p-6 lg:p-8 flex flex-col gap-7 max-w-[920px] mx-auto select-none">
@@ -195,59 +192,20 @@ export function Store() {
       {/* 3. Novelo Plus Membership Card with Interactive 3D Entropy */}
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between px-0.5">
-          <h2 className="text-[15px] md:text-base font-bold text-white tracking-tight flex items-center gap-2">
-            <img src="/novelo-plus.png" alt="Novelo Plus" className="size-5 object-contain" />
-            <span>Novelo Plus Membership</span>
+          <h2 className="text-[15px] md:text-base font-bold text-white tracking-tight">
+            Novelo Plus Membership
           </h2>
-
-          {/* Normal / VIP 3D toggle */}
-          <div className="inline-flex items-center p-0.5 rounded-[6px] bg-white/[0.04] border border-white/[0.07]">
-            <button
-              type="button"
-              onClick={() => setEntropyVariant('normal')}
-              className={`h-6 px-2.5 rounded-[4px] text-[11px] font-semibold transition-colors cursor-pointer border-none ${
-                !isVip ? 'bg-white/[0.12] text-white' : 'bg-transparent text-white/50 hover:text-white/80'
-              }`}
-            >
-              Normal
-            </button>
-            <button
-              type="button"
-              onClick={() => setEntropyVariant('vip')}
-              className={`h-6 px-2.5 rounded-[4px] text-[11px] font-semibold transition-colors cursor-pointer border-none ${
-                isVip
-                  ? 'bg-amber-400/20 text-amber-200'
-                  : 'bg-transparent text-white/50 hover:text-white/80'
-              }`}
-            >
-              VIP
-            </button>
-          </div>
         </div>
 
         <div className="rounded-xl bg-[#141414]/90 backdrop-blur-md border border-white/[0.07] p-5 sm:p-6 shadow-2xl relative overflow-hidden">
-          {/* Ambient Glow responding to selected 3D variant */}
-          <div
-            className={`absolute -top-20 -left-16 w-72 h-72 rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${
-              isVip ? 'bg-amber-400/[0.09]' : 'bg-white/[0.05]'
-            }`}
-          />
-
           <div className="relative z-10 flex flex-col md:flex-row gap-6 items-stretch">
-            {/* Left: Interactive 3D Entropy Showcase */}
-            <div className="md:w-[210px] shrink-0 flex flex-col items-center justify-center rounded-[10px] bg-black/40 border border-white/[0.06] relative overflow-hidden min-h-[190px]">
-              <div
-                className={`absolute inset-0 pointer-events-none transition-opacity duration-500 ${
-                  isVip
-                    ? 'bg-[radial-gradient(circle_at_50%_45%,rgba(251,191,36,0.14),transparent_70%)]'
-                    : 'bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.08),transparent_70%)]'
-                }`}
-              />
+            {/* Left: Interactive 3D Entropy (transparent background) */}
+            <div className="md:w-[210px] shrink-0 flex flex-col items-center justify-center relative min-h-[190px]">
               <Entropy3DViewer
-                variant={entropyVariant}
+                variant="normal"
                 className="w-full h-[185px] md:h-[210px]"
               />
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2 py-0.5 rounded-[5px] bg-black/60 border border-white/[0.08] text-[10px] text-white/55 pointer-events-none whitespace-nowrap">
+              <div className="flex items-center gap-1 mt-1 px-2 py-0.5 rounded-[5px] bg-[#1c1c1c] border border-white/[0.08] text-[10px] text-white/55 pointer-events-none whitespace-nowrap">
                 <Rotate3d className="size-2.5" />
                 <span>Drag to rotate</span>
               </div>
@@ -266,9 +224,7 @@ export function Store() {
                     </span>
                   </div>
                   <p className="text-xs text-white/50 mt-1">
-                    {isVip
-                      ? 'Includes the exclusive golden VIP Entropy companion'
-                      : 'Preview the classic Entropy companion in 3D'}
+                    Membership launching soon
                   </p>
                 </div>
 
