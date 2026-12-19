@@ -171,10 +171,10 @@ export function Sidebar({
               key={item.label}
               onClick={() => onSelect?.(item.label)}
               className={cn(
-                "w-full flex items-center gap-3.5 px-2.5 h-9 rounded-[5px] text-[13.5px] font-medium transition-all cursor-pointer border text-left",
+                "w-full flex items-center gap-3.5 px-2.5 h-9 rounded-[5px] text-[13.5px] font-medium transition-all cursor-pointer border-none text-left",
                 isActive
-                  ? "bg-white/[0.05] border-white/[0.06] text-white font-semibold"
-                  : "bg-transparent border-transparent text-white/70 hover:text-white hover:bg-white/[0.04]"
+                  ? "bg-white/[0.05] text-white font-semibold"
+                  : "bg-transparent text-white/70 hover:text-white hover:bg-white/[0.04]"
               )}
             >
               {/* Outlined icon */}
@@ -209,10 +209,10 @@ export function Sidebar({
               <button
                 onClick={() => onSelect?.('Download')}
                 className={cn(
-                  "w-full flex items-center gap-3.5 px-2.5 h-9 rounded-[5px] text-[13.5px] font-medium transition-all cursor-pointer border text-left",
+                  "w-full flex items-center gap-3.5 px-2.5 h-9 rounded-[5px] text-[13.5px] font-medium transition-all cursor-pointer border-none text-left",
                   isActive
-                    ? "bg-white/[0.05] border-white/[0.06] text-white font-semibold"
-                    : "bg-transparent border-transparent text-white/70 hover:text-white hover:bg-white/[0.04]"
+                    ? "bg-white/[0.05] text-white font-semibold"
+                    : "bg-transparent text-white/70 hover:text-white hover:bg-white/[0.04]"
                 )}
               >
                 <Download
