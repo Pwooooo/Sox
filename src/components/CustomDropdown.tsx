@@ -62,7 +62,7 @@ export function CustomDropdown<T extends string = string>({
           setAlignRight(false)
           setIsOpen((prev) => !prev)
         }}
-        className={`h-8.5 pl-3 pr-2.5 rounded-[6px] bg-[#141414] hover:bg-[#1c1c1c] border border-white/[0.1] flex items-center justify-between gap-2.5 text-xs font-semibold text-white cursor-pointer select-none transition-colors ${buttonClassName}`}
+        className={`h-8.5 pl-3 pr-2.5 rounded-[6px] bg-[#141414] hover:bg-[#1c1c1c] border-none flex items-center justify-between gap-2.5 text-xs font-semibold text-white cursor-pointer select-none transition-colors focus:outline-none ${buttonClassName}`}
       >
         <span className="truncate">{selectedOption?.label || placeholder}</span>
         <ChevronsUpDown className="size-3 text-white/50 shrink-0" />
@@ -72,7 +72,7 @@ export function CustomDropdown<T extends string = string>({
       {isOpen && (
         <div
           ref={menuRef}
-          className={`absolute ${alignRight ? 'right-0' : 'left-0'} top-full mt-1.5 z-50 min-w-full w-max max-w-[calc(100vw-24px)] rounded-[6px] bg-[#141414] border border-white/[0.1] p-1 shadow-2xl flex flex-col gap-0.5 animate-in fade-in-50 zoom-in-95 duration-100 ${menuClassName}`}
+          className={`absolute ${alignRight ? 'right-0' : 'left-0'} top-full mt-1.5 z-50 min-w-full w-max max-w-[calc(100vw-24px)] rounded-[6px] bg-[#141414] border-none p-1 shadow-2xl flex flex-col gap-0.5 animate-in fade-in-50 zoom-in-95 duration-100 ${menuClassName}`}
         >
           {options.map((option) => {
             const isSelected = option.value === value
