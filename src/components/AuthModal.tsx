@@ -175,21 +175,21 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
         </button>
       )}
 
-      {/* HTML Screen Overlay — locked to the exact projected 3D PC monitor face (Nov OS) */}
+      {/* HTML Screen Overlay — fixed virtual Nov OS resolution scaled 1:1 with the 3D monitor */}
       <div
         ref={screenRef}
         onClick={() => {
           if (!monitorZoomed) setMonitorZoomed(true)
         }}
-        className={`fixed z-10 overflow-hidden rounded-[2px] bg-[#0b0e14] flex flex-col ${
+        className={`fixed z-10 overflow-hidden bg-[#0c0f14] flex flex-col ${
           monitorZoomed ? 'cursor-default' : 'cursor-pointer'
         }`}
         style={{
           left: '25%',
           top: '12%',
-          width: '50%',
-          height: '55%',
-          boxShadow: 'inset 0 0 28px rgba(0,0,0,0.65)',
+          width: '820px',
+          height: '502px',
+          transformOrigin: 'top left',
         }}
       >
         {/* Nov OS Wallpaper */}
@@ -498,23 +498,12 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
           </div>
         </div>
 
-        {/* Subtle LCD scanlines + recessed inner-bezel shadow so UI feels physically inside the monitor */}
+        {/* Clean subtle glass sheen (no harsh side vignetting) */}
         <div
           className="absolute inset-0 pointer-events-none z-30"
           style={{
-            backgroundImage:
-              'repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 3px)',
-            boxShadow:
-              'inset 0 0 0 1px rgba(255,255,255,0.04), inset 0 8px 28px rgba(0,0,0,0.72), inset 0 -6px 20px rgba(0,0,0,0.6)',
-          }}
-        />
-
-        {/* Subtle monitor glass reflection & zoom hint */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
             background:
-              'linear-gradient(125deg, rgba(255,255,255,0.03) 0%, transparent 32%, transparent 100%)',
+              'linear-gradient(125deg, rgba(255,255,255,0.025) 0%, transparent 30%, transparent 100%)',
           }}
         />
         {!monitorZoomed && (

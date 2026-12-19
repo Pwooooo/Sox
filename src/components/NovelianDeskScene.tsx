@@ -375,7 +375,7 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
 
       renderer.render(scene, camera)
 
-      // Project exact 3D monitor screen bounds onto the HTML overlay (locked flush to inner bezel)
+      // Project exact 3D monitor screen bounds and scale the fixed virtual 820x502 Nov OS canvas proportionally
       const screenEl = screenRef.current
       if (screenEl) {
         const vw = container.clientWidth
@@ -394,10 +394,18 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
         const top = (-Math.max(topLeft.y, topRight.y) * 0.5 + 0.5) * vh
         const bottom = (-Math.min(bottomLeft.y, bottomRight.y) * 0.5 + 0.5) * vh
 
-        screenEl.style.left = `${left.toFixed(2)}px`
-        screenEl.style.top = `${top.toFixed(2)}px`
-        screenEl.style.width = `${Math.max(120, right - left).toFixed(2)}px`
-        screenEl.style.height = `${Math.max(100, bottom - top).toFixed(2)}px`
+        const w = Math.max(120, right - left)
+        const h = Math.max(100, bottom - top)
+        const virtualW = 820
+        const virtualH = (virtualW * monitorH) / monitorW
+        const scale = Math.min(w / virtualW, h / virtualH)
+
+        screenEl.style.left = `${(left + (w - virtualW * scale) * 0.5).toFixed(2)}px`
+        screenEl.style.top = `${(top + (h - virtualH * scale) * 0.5).toFixed(2)}px`
+        screenEl.style.width = `${virtualW}px`
+        screenEl.style.height = `${virtualH.toFixed(2)}px`
+        screenEl.style.transformOrigin = 'top left'
+        screenEl.style.transform = `scale(${scale.toFixed(4)})`
       }
     }
     animate()
