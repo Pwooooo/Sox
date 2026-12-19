@@ -121,7 +121,7 @@ export function MaterialPickerPopup({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search Materials"
-            className="w-full h-6.5 pl-6.5 pr-6 rounded-[4px] bg-[#0a0a0c] border border-white/10 text-white text-[11px] placeholder:text-white/35 focus:outline-none focus:border-white/30"
+            className="w-full h-6.5 pl-6.5 pr-6 rounded-[6px] bg-[#1c1c1c] border-none text-white text-[11px] placeholder:text-white/50 focus:outline-none"
           />
           {search && (
             <button

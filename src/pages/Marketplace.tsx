@@ -211,7 +211,7 @@ export function Marketplace({ initialItemId }: { initialItemId?: string | null }
             placeholder="Search items, creators, or tags"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full h-9 pl-10 pr-4 rounded-[10px] bg-[#141414] border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-white/25 transition-all"
+            className="w-full h-9 pl-10 pr-4 rounded-[6px] bg-[#141414] hover:bg-[#1c1c1c] border-none text-xs text-white placeholder:text-white/50 focus:outline-none transition-colors"
           />
         </div>
 

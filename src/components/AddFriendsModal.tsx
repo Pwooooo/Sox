@@ -146,7 +146,7 @@ export function AddFriendsModal({ open, onClose }: AddFriendsModalProps) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search players by username..."
-              className="w-full h-10 pl-10 pr-4 rounded-xl bg-black/40 border border-white/10 focus:border-white/30 text-sm text-white placeholder:text-white/40 focus:outline-none transition-colors"
+              className="w-full h-10 pl-10 pr-4 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-sm text-white placeholder:text-white/50 focus:outline-none transition-colors"
             />
           </div>
         </div>

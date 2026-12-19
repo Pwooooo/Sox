@@ -312,7 +312,7 @@ export function StudioStartView({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search"
-                className="w-full h-8 pl-8 pr-3 rounded-full bg-white/[0.05] border border-white/[0.1] focus:border-white/30 text-white text-[12px] placeholder:text-white/40 focus:outline-none"
+                className="w-full h-8 pl-8 pr-3 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-white text-[12px] placeholder:text-white/50 focus:outline-none transition-colors"
               />
             </div>
 

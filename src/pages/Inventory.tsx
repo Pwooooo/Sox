@@ -143,7 +143,7 @@ export function Inventory() {
           placeholder="Search inventory by item or creator"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full h-10 pl-10 pr-4 rounded-xl bg-[#141414] border border-white/5 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-white/20 transition-all"
+          className="w-full h-10 pl-10 pr-4 rounded-[6px] bg-[#141414] hover:bg-[#1c1c1c] border-none text-xs text-white placeholder:text-white/50 focus:outline-none transition-colors"
         />
       </div>
 

@@ -1128,7 +1128,7 @@ export function Create({ onClose }: CreateProps) {
           <input
             type="text"
             placeholder="Search experiences, items, or creators"
-            className="w-full h-8 pl-9 pr-3 rounded-[8px] bg-[#1c1c1c] border border-white/5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-white/20"
+            className="w-full h-8 pl-9 pr-3 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-xs text-white placeholder:text-white/50 focus:outline-none transition-colors"
           />
         </div>
 

@@ -219,7 +219,7 @@ export function Friends() {
                 placeholder="Search Friends"
                 value={searchFriendsQuery}
                 onChange={(e) => setSearchFriendsQuery(e.target.value)}
-                className="w-full h-9 pl-8 pr-3 rounded-[8px] bg-[#1c1c1c] border border-white/[0.12] focus:border-white/30 text-xs text-white placeholder:text-white/40 focus:outline-none transition-colors"
+                className="w-full h-9 pl-8 pr-3 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-xs text-white placeholder:text-white/50 focus:outline-none transition-colors"
               />
             </div>
           </div>
@@ -365,7 +365,7 @@ export function Friends() {
                 placeholder="Search players by username..."
                 value={playerQuery}
                 onChange={(e) => setPlayerQuery(e.target.value)}
-                className="w-full h-9 pl-8 pr-3 rounded-[8px] bg-[#1c1c1c] border border-white/[0.12] focus:border-white/30 text-xs text-white placeholder:text-white/40 focus:outline-none transition-colors"
+                className="w-full h-9 pl-8 pr-3 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-xs text-white placeholder:text-white/50 focus:outline-none transition-colors"
               />
             </div>
           </div>

@@ -801,7 +801,7 @@ export function Trade() {
                       }
                     }}
                     placeholder="Search player username..."
-                    className="w-full h-9 pl-9 pr-3 rounded-[10px] bg-[#1c1c1c] border border-white/[0.08] text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25"
+                    className="w-full h-9 pl-9 pr-3 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-xs text-white placeholder:text-white/50 focus:outline-none transition-colors"
                   />
                 </div>
                 {partnerQuery.trim().length > 0 && (
@@ -952,7 +952,7 @@ export function Trade() {
                           placeholder="Search your inventory..."
                           value={dropdownSearch}
                           onChange={(e) => setDropdownSearch(e.target.value)}
-                          className="w-full h-8 pl-8 pr-3 rounded-lg bg-[#1c1c1c] text-xs text-white placeholder:text-white/30 focus:outline-none border-none"
+                          className="w-full h-8 pl-8 pr-3 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] text-xs text-white placeholder:text-white/50 focus:outline-none border-none transition-colors"
                           autoFocus
                         />
                       </div>
@@ -1080,7 +1080,7 @@ export function Trade() {
                           placeholder={`Search ${selectedPartnerName || 'Partner'}'s items...`}
                           value={dropdownSearch}
                           onChange={(e) => setDropdownSearch(e.target.value)}
-                          className="w-full h-8 pl-8 pr-3 rounded-lg bg-[#1c1c1c] text-xs text-white placeholder:text-white/30 focus:outline-none border-none"
+                          className="w-full h-8 pl-8 pr-3 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] text-xs text-white placeholder:text-white/50 focus:outline-none border-none transition-colors"
                           autoFocus
                         />
                       </div>

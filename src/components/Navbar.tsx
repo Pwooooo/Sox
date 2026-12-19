@@ -199,14 +199,14 @@ export function Navbar({
         {/* Center: Roblox-Style Search Bar */}
         <div className="flex items-center flex-1 max-w-xl mx-2 md:mx-4">
           <div className="relative w-full">
-            <div className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#8892a0]">
+            <div className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/50">
               <Search className="size-4 stroke-[1.75]" />
             </div>
 
             <input
               type="text"
               placeholder="Search experiences, items, or players"
-              className="w-full h-9 pl-9 pr-4 rounded-lg bg-[#141414]/70 hover:bg-[#1c1c1c]/80 border border-white/15 focus:border-white/35 text-sm text-white placeholder:text-[#78849b] focus:outline-none transition-all shadow-inner backdrop-blur-sm"
+              className="w-full h-9 pl-9 pr-4 rounded-[6px] bg-[#141414] hover:bg-[#1c1c1c] border-none text-sm text-white placeholder:text-white/50 focus:outline-none transition-colors"
             />
           </div>
         </div>
