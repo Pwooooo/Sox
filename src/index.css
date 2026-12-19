@@ -253,3 +253,22 @@ div[class*="overflow-"]::-webkit-scrollbar,
 .novelo-btn-destructive:active:not(:disabled) {
   transform: scale(0.98);
 }
+
+.novelo-btn-green {
+  background-image: linear-gradient(to bottom, #19ca88, #02b070);
+  background-color: #02b070;
+  background-origin: border-box;
+  border: 1px solid #0fb87a;
+  border-radius: 4px;
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.36);
+  transition: background-image 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+.novelo-btn-green:hover:not(:disabled) {
+  background-image: linear-gradient(to bottom, #22d692, #04ba77);
+  border-color: #19ca88;
+}
+.novelo-btn-green:active:not(:disabled) {
+  transform: scale(0.98);
+}

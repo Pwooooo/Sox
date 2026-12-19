@@ -215,20 +215,16 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
 
   return (
     <div className="fixed inset-0 z-30 pt-14 md:pl-[230px] bg-[#0b0b0e] overflow-y-auto no-scrollbar animate-in fade-in select-none">
-      <div className="relative w-full max-w-[1380px] mx-auto px-5 py-5 md:px-7 md:py-6 flex flex-col gap-4 text-white">
+      <div className="relative w-full max-w-[780px] mx-auto px-5 py-6 md:px-7 md:py-7 flex flex-col gap-5 text-white">
         {/* Close Button */}
         <button
           onClick={onClose}
           aria-label="Close"
-          className="self-end size-8 rounded-[6px] bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer border-none"
+          className="self-end size-8 bg-transparent hover:bg-transparent flex items-center justify-center text-white/60 hover:text-white transition-colors cursor-pointer border-none"
         >
-          <X className="size-4" />
+          <X className="size-4.5" />
         </button>
 
-        {/* Two-Column Layout: Game Details Left + Servers/Store/Recommended Right */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
-          {/* Left Column: Media, Actions, Description, Specs */}
-          <div className="xl:col-span-7 flex flex-col gap-5 min-w-0">
         {/* Top Showcase: Media Left + Title & Actions Right */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
           {/* Left: Large Thumbnail */}
@@ -283,7 +279,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
               {/* Action Button Row */}
               <button
                 onClick={() => handlePlay(currentGame.id)}
-                className="w-full h-11 rounded-md bg-[#02b070] hover:bg-[#009b62] active:scale-[0.98] transition-all flex items-center justify-center text-white font-extrabold shadow-lg cursor-pointer border-none"
+                className="novelo-btn-green w-full h-10 flex items-center justify-center cursor-pointer"
               >
                 <Play className="size-5 fill-white text-white ml-0.5" />
               </button>
@@ -419,19 +415,18 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
             </button>
           </div>
         </div>
-          </div>
 
-        {/* Right Column: Servers | Store | Recommended Tabs with Sliding Highlight */}
-        <div className="xl:col-span-5 flex flex-col gap-4 min-w-0">
-          <div className="p-1.5 rounded-xl bg-white/[0.04]">
-            <div className="relative grid grid-cols-3 gap-2">
+        {/* Servers | Store | Recommended Tabs with Sliding Highlight */}
+        <div className="flex flex-col gap-4 pt-2">
+          <div className="p-1 rounded-[6px] bg-white/[0.04]">
+            <div className="relative grid grid-cols-3 gap-1">
               <div
-                className={`absolute inset-y-0 w-[calc(33.333%-5.33px)] rounded-[8px] bg-white/[0.14] transition-[left] duration-200 ease-out pointer-events-none ${
+                className={`absolute inset-y-0 w-[calc(33.333%-2.67px)] rounded-[4px] bg-white/[0.14] transition-[left] duration-200 ease-out pointer-events-none ${
                   activeTab === 'Servers'
                     ? 'left-0'
                     : activeTab === 'Store'
-                    ? 'left-[calc(33.333%+2.67px)]'
-                    : 'left-[calc(66.666%+5.33px)]'
+                    ? 'left-[calc(33.333%+1.33px)]'
+                    : 'left-[calc(66.666%+2.67px)]'
                 }`}
               />
               {(['Servers', 'Store', 'Recommended'] as DetailTab[]).map((tab) => {
@@ -441,7 +436,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
                     key={tab}
                     type="button"
                     onClick={() => setActiveTab(tab)}
-                    className={`relative z-10 h-10 rounded-[8px] text-xs md:text-sm font-bold transition-colors duration-150 cursor-pointer border-none bg-transparent outline-none ${
+                    className={`relative z-10 h-9.5 rounded-[4px] text-xs md:text-sm font-bold transition-colors duration-150 cursor-pointer border-none bg-transparent outline-none ${
                       isActive ? 'text-white' : 'text-white/55 hover:text-white/90'
                     }`}
                   >
@@ -583,7 +578,6 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
               )}
             </div>
           )}
-        </div>
         </div>
       </div>
     </div>
