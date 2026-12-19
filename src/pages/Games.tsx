@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Info,
-  TrendingUp,
 } from 'lucide-react'
 import { GameCard } from '@/components/GameCard'
 import { GameDetailModal } from '@/components/GameDetailModal'
@@ -185,7 +184,11 @@ export function Games() {
               <img
                 src={featuredGame.thumbnail}
                 alt={featuredGame.name}
-                className="absolute right-0 top-0 h-full w-full md:w-[68%] object-cover object-center opacity-85"
+                style={{
+                  maskImage: 'linear-gradient(to right, transparent 0%, black 32%, black 100%)',
+                  WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 32%, black 100%)',
+                }}
+                className="absolute right-0 top-0 h-full w-full md:w-[75%] object-cover object-center opacity-85"
               />
             </>
           ) : (
@@ -200,8 +203,7 @@ export function Games() {
 
           {/* Top Bar inside Hero */}
           <div className="relative z-10 flex items-center justify-between p-4 md:p-5">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] bg-black/55 backdrop-blur-xs text-[11px] font-semibold text-white/90">
-              <User className="size-3 text-[#02b070]" />
+            <div className="inline-flex items-center px-2.5 py-1 rounded-[5px] bg-black/55 backdrop-blur-xs text-[11px] font-semibold text-white/90">
               <span>{featuredCcu.toLocaleString()} Playing Now</span>
             </div>
 
@@ -378,9 +380,8 @@ export function Games() {
 
         {/* Right: TOP PLAYING Sidebar */}
         <aside className="xl:col-span-3 rounded-[6px] bg-[#141414] p-4 flex flex-col gap-3">
-          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white">
-            <TrendingUp className="size-3.5 text-[#02b070]" />
-            <span>Top Playing</span>
+          <div className="text-xs font-black uppercase tracking-wider text-white">
+            Top Playing
           </div>
 
           <div className="flex flex-col gap-2">
@@ -392,24 +393,29 @@ export function Games() {
                   key={g.id}
                   type="button"
                   onClick={() => setSelectedGame(g)}
-                  className="flex items-center gap-3 p-2 rounded-[6px] bg-[#1c1c1c]/65 hover:bg-[#222222] text-left border-none cursor-pointer transition-colors group"
+                  className="relative overflow-hidden flex items-center px-3 py-3 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] text-left border-none cursor-pointer transition-all group"
                 >
-                  <div className="w-16 aspect-[16/9] rounded-[4px] overflow-hidden bg-[#141414] shrink-0">
-                    {g.thumbnail ? (
-                      <img src={g.thumbnail} alt={g.name} className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <Sparkles className="size-3.5 text-white/20" />
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex flex-col min-w-0 flex-1 gap-0.5">
-                    <span className="text-xs font-bold text-white truncate">
+                  {g.thumbnail && (
+                    <img
+                      src={g.thumbnail}
+                      alt=""
+                      aria-hidden="true"
+                      style={{
+                        maskImage: 'linear-gradient(to left, black 10%, transparent 92%)',
+                        WebkitMaskImage: 'linear-gradient(to left, black 10%, transparent 92%)',
+                      }}
+                      className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-70 group-hover:scale-[1.03] transition-all duration-300 pointer-events-none"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#141414]/92 via-[#141414]/65 to-transparent pointer-events-none" />
+
+                  <div className="relative z-10 flex flex-col min-w-0 flex-1 gap-0.5">
+                    <span className="text-xs font-bold text-white truncate drop-shadow-sm">
                       {idx + 1}. {g.name}
                     </span>
-                    <div className="flex items-center gap-2 text-[11px] text-white/50 tabular-numbers">
+                    <div className="flex items-center gap-2 text-[11px] text-white/65 tabular-numbers">
                       <span className="truncate">{g.genre || 'All'}</span>
-                      <span className="flex items-center gap-0.5 text-white/70 shrink-0">
+                      <span className="flex items-center gap-0.5 text-white/80 shrink-0">
                         <User className="size-2.5" />
                         {ccu}
                       </span>
