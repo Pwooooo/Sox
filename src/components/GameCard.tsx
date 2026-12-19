@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react'
-import { ThumbsUp, User, Sparkles } from 'lucide-react'
+import { ThumbsUp, User, Sparkles, Star } from 'lucide-react'
 import { GameDetailData } from '@/data/homeGames'
 import { cn } from '@/lib/utils'
 import { subscribeGamePresence } from '@/lib/gamePresence'
 import { getGameStats, GAME_STATS_EVENT } from '@/lib/gameStats'
 
-function getStoredLikePercent(gameId: string): number {
-  const { likes, dislikes } = getGameStats(gameId)
+function getStoredCardStats(gameId: string): { likePercent: number; favorites: number } {
+  const { likes, dislikes, favorites } = getGameStats(gameId)
   const total = likes + dislikes
-  return total > 0 ? Math.round((likes / total) * 100) : 0
+  return {
+    likePercent: total > 0 ? Math.round((likes / total) * 100) : 0,
+    favorites,
+  }
 }
 
 interface GameCardProps {
@@ -21,19 +24,19 @@ interface GameCardProps {
 export function GameCard({ game, aspect, className, onClick }: GameCardProps) {
   const [imageError, setImageError] = useState(false)
   const [activePlayers, setActivePlayers] = useState(0)
-  const [likePercent, setLikePercent] = useState(() => getStoredLikePercent(game.id))
+  const [cardStats, setCardStats] = useState(() => getStoredCardStats(game.id))
   const cardAspect = aspect || game.aspect || '16/9'
 
   useEffect(() => {
-    setLikePercent(getStoredLikePercent(game.id))
+    setCardStats(getStoredCardStats(game.id))
     const onStorage = (e: StorageEvent) => {
       if (!e.key || e.key === 'novelo_game_stats_v1') {
-        setLikePercent(getStoredLikePercent(game.id))
+        setCardStats(getStoredCardStats(game.id))
       }
     }
     const onStatsEvent = (e: Event) => {
       const gid = (e as CustomEvent<{ gameId?: string }>).detail?.gameId
-      if (!gid || gid === game.id) setLikePercent(getStoredLikePercent(game.id))
+      if (!gid || gid === game.id) setCardStats(getStoredCardStats(game.id))
     }
     window.addEventListener('storage', onStorage)
     window.addEventListener(GAME_STATS_EVENT, onStatsEvent)
@@ -95,9 +98,19 @@ export function GameCard({ game, aspect, className, onClick }: GameCardProps) {
               </div>
             )}
 
-            <div className="flex items-center gap-1 text-[#02b070]">
+            <div className="flex items-center gap-1 text-white/60">
+              <Star className="size-3 shrink-0" />
+              <span>{cardStats.favorites.toLocaleString()}</span>
+            </div>
+
+            <div
+              className={cn(
+                "flex items-center gap-1",
+                cardStats.likePercent < 60 ? "text-[#ef4444]" : "text-[#02b070]"
+              )}
+            >
               <ThumbsUp className="size-3 fill-current shrink-0" />
-              <span>{likePercent}%</span>
+              <span>{cardStats.likePercent}%</span>
             </div>
           </div>
         </div>
