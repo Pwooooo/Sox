@@ -8,7 +8,6 @@ import {
   Coins,
   Ticket,
   ExternalLink,
-  Rotate3d,
 } from 'lucide-react'
 import { useAuth } from '@/lib/auth'
 import { loadNovluxBalance, NOVLUX_BALANCE_EVENT } from '@/data/clothingStore'
@@ -89,7 +88,7 @@ export function Store() {
   return (
     <div className="p-4 md:p-6 lg:p-8 flex flex-col gap-7 max-w-[920px] mx-auto select-none">
       {/* 1. Header with Current Balance */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-white/[0.06]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
         <div>
           <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight">
             Novelo Store
@@ -100,9 +99,8 @@ export function Store() {
         </div>
 
         {/* Balance Badge */}
-        <div className="flex items-center gap-2.5 px-3.5 h-9 rounded-[8px] bg-[#141414]/90 backdrop-blur-md border border-white/[0.07] self-start sm:self-auto shrink-0">
+        <div className="flex items-center gap-2.5 px-3.5 h-9 rounded-[5px] bg-[#141414] self-start sm:self-auto shrink-0">
           <span className="text-[11px] font-medium text-white/45">Balance</span>
-          <span className="w-px h-3.5 bg-white/[0.08]" />
           <img src="/novelo-currency.png" alt="Currency" className="size-4 object-contain" />
           <span className="text-sm font-bold text-white font-mono tabular-numbers">
             {balance.toLocaleString()}
@@ -120,17 +118,17 @@ export function Store() {
           <span className="text-[11px] text-white/40">Instant digital delivery</span>
         </div>
 
-        <div className="rounded-xl bg-[#141414]/90 backdrop-blur-md border border-white/[0.07] p-2 sm:p-2.5 flex flex-col gap-1 shadow-2xl">
+        <div className="rounded-[6px] bg-[#141414] p-2 sm:p-2.5 flex flex-col gap-1">
           {NOVELO_PACKAGES.map((pkg) => {
             const whopUrl = WHOP_PACKAGE_URLS[pkg.id]
             const available = Boolean(whopUrl)
             return (
               <div
                 key={pkg.id}
-                className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-[8px] border transition-colors duration-150 ${
+                className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-[5px] transition-colors duration-150 ${
                   pkg.popular
-                    ? 'bg-white/[0.05] border-white/[0.08] hover:bg-white/[0.07]'
-                    : 'bg-transparent border-transparent hover:bg-white/[0.035] hover:border-white/[0.05]'
+                    ? 'bg-[#1c1c1c] hover:bg-[#222222]'
+                    : 'bg-transparent hover:bg-[#1c1c1c]'
                 }`}
               >
                 {/* Left Side: Currency Icon + Amount + Bonus */}
@@ -146,13 +144,13 @@ export function Store() {
                   </span>
 
                   {pkg.bonus && (
-                    <span className="text-[10px] sm:text-[11px] font-semibold text-white/80 bg-white/[0.06] border border-white/[0.07] px-2 py-0.5 rounded-[5px] shrink-0">
+                    <span className="text-[10px] sm:text-[11px] font-semibold text-white/80 bg-[#222222] px-2 py-0.5 rounded-[4px] shrink-0">
                       {pkg.bonus}
                     </span>
                   )}
 
                   {pkg.popular && (
-                    <span className="hidden sm:inline-flex text-[10px] font-bold text-black bg-white px-2 py-0.5 rounded-[5px] shrink-0">
+                    <span className="hidden sm:inline-flex text-[10px] font-bold text-black bg-white px-2 py-0.5 rounded-[4px] shrink-0">
                       Most Popular
                     </span>
                   )}
@@ -164,12 +162,12 @@ export function Store() {
                   disabled={!available}
                   onClick={() => handleBuy(pkg)}
                   title={available ? 'Buy with Whop' : 'Whop checkout not linked yet'}
-                  className={`h-8.5 px-4 rounded-[6px] font-semibold text-xs transition-all duration-150 border outline-none select-none shrink-0 flex items-center gap-1.5 ${
+                  className={`h-8.5 px-4 rounded-[5px] font-semibold text-xs transition-all duration-150 border-none outline-none select-none shrink-0 flex items-center gap-1.5 ${
                     !available
-                      ? 'bg-white/[0.03] border-white/[0.05] text-white/35 cursor-not-allowed'
+                      ? 'bg-[#1c1c1c] text-white/35 cursor-not-allowed'
                       : pkg.popular
-                        ? 'bg-white border-white hover:bg-neutral-200 text-black shadow-sm cursor-pointer active:scale-[0.98]'
-                        : 'bg-white/[0.06] border-white/[0.08] hover:bg-white/[0.12] text-white cursor-pointer active:scale-[0.98]'
+                        ? 'bg-white hover:bg-neutral-200 text-black cursor-pointer active:scale-[0.98]'
+                        : 'bg-[#1c1c1c] hover:bg-[#222222] text-white cursor-pointer active:scale-[0.98]'
                   }`}
                 >
                   <span className="tabular-numbers">
@@ -197,29 +195,25 @@ export function Store() {
           </h2>
         </div>
 
-        <div className="rounded-xl bg-[#141414]/90 backdrop-blur-md border border-white/[0.07] p-5 sm:p-6 shadow-2xl relative overflow-hidden">
-          <div className="relative z-10 flex flex-col md:flex-row gap-6 items-stretch">
+        <div className="rounded-[6px] bg-[#141414] p-5 sm:p-6">
+          <div className="flex flex-col md:flex-row gap-6 items-center">
             {/* Left: Interactive 3D Entropy (transparent background) */}
-            <div className="md:w-[210px] shrink-0 flex flex-col items-center justify-center relative min-h-[190px]">
+            <div className="md:w-[210px] shrink-0 flex items-center justify-center">
               <Entropy3DViewer
                 variant="normal"
-                className="w-full h-[185px] md:h-[210px]"
+                className="w-[210px] h-[200px]"
               />
-              <div className="flex items-center gap-1 mt-1 px-2 py-0.5 rounded-[5px] bg-[#1c1c1c] border border-white/[0.08] text-[10px] text-white/55 pointer-events-none whitespace-nowrap">
-                <Rotate3d className="size-2.5" />
-                <span>Drag to rotate</span>
-              </div>
             </div>
 
             {/* Right: Membership Details & Perks */}
-            <div className="flex-1 flex flex-col justify-between gap-5 min-w-0">
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-white/[0.06]">
+            <div className="flex-1 w-full flex flex-col justify-between gap-5 min-w-0">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="text-lg font-extrabold text-white tracking-tight">
                       Get Novelo Plus
                     </h3>
-                    <span className="text-[10px] font-semibold text-white/80 bg-white/[0.06] border border-white/[0.08] px-2 py-0.5 rounded-[5px]">
+                    <span className="text-[10px] font-semibold text-white/80 bg-[#1c1c1c] px-2 py-0.5 rounded-[4px]">
                       Coming Soon
                     </span>
                   </div>
@@ -240,7 +234,7 @@ export function Store() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-white/75">
                 {PLUS_PERKS.map(({ icon: Icon, label }) => (
                   <div key={label} className="flex items-center gap-2.5">
-                    <div className="size-7 rounded-[6px] bg-white/[0.04] border border-white/[0.06] flex items-center justify-center shrink-0">
+                    <div className="size-7 rounded-[5px] bg-[#1c1c1c] flex items-center justify-center shrink-0">
                       <Icon className="size-3.5 text-white/60" />
                     </div>
                     <span className="leading-snug">{label}</span>
@@ -252,7 +246,7 @@ export function Store() {
               <button
                 type="button"
                 disabled
-                className="w-full h-9.5 rounded-[6px] bg-white/[0.04] border border-white/[0.07] text-white/45 font-semibold text-xs cursor-not-allowed"
+                className="w-full h-9.5 rounded-[5px] bg-[#1c1c1c] text-white/45 font-semibold text-xs border-none cursor-not-allowed"
               >
                 Coming Soon
               </button>
@@ -262,9 +256,9 @@ export function Store() {
       </section>
 
       {/* 4. Redeem Gift Card / Promo Code Box */}
-      <section className="rounded-xl bg-[#141414]/90 backdrop-blur-md border border-white/[0.07] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+      <section className="rounded-[6px] bg-[#141414] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="size-9 rounded-[8px] bg-white/[0.05] border border-white/[0.07] flex items-center justify-center shrink-0">
+          <div className="size-9 rounded-[5px] bg-[#1c1c1c] flex items-center justify-center shrink-0">
             <Ticket className="size-4 text-white/65" />
           </div>
           <div>
@@ -281,11 +275,11 @@ export function Store() {
             placeholder="ENTER CODE"
             value={promoCode}
             onChange={(e) => setPromoCode(e.target.value)}
-            className="h-9 px-3 rounded-[6px] bg-black/50 border border-white/[0.09] text-xs font-mono font-semibold text-white placeholder:text-white/30 focus:outline-none focus:border-white/25 tracking-wider uppercase w-full sm:w-44 transition-colors"
+            className="h-9 px-3 rounded-[5px] bg-[#1c1c1c] border-none text-xs font-mono font-semibold text-white placeholder:text-white/30 focus:outline-none tracking-wider uppercase w-full sm:w-44"
           />
           <button
             type="submit"
-            className="h-9 px-4 rounded-[6px] bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.09] text-white font-semibold text-xs transition-all cursor-pointer shrink-0 active:scale-[0.98]"
+            className="h-9 px-4 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] text-white font-semibold text-xs transition-all cursor-pointer border-none shrink-0 active:scale-[0.98]"
           >
             {promoApplied ? 'Applied!' : 'Redeem'}
           </button>
