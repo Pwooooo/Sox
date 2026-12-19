@@ -130,15 +130,12 @@ export function Home() {
             No recently played experiences.
           </div>
         ) : (
-          <div
-            className="flex items-start gap-3 md:gap-3.5 overflow-x-auto no-scrollbar pb-2 scroll-smooth"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
             {games.map((game) => (
               <GameCard
                 key={game.id}
                 game={game}
-                aspect="1/1"
+                aspect="16/9"
                 onClick={() => setSelectedGame(game)}
               />
             ))}
