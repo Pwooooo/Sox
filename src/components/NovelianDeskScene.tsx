@@ -1,11 +1,14 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type RefObject } from 'react'
 import * as THREE from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { loadSavedBodyColors } from '@/components/PlayerModel3D'
 
 interface NovelianDeskSceneProps {
   zoomed: boolean
+  screenRef: RefObject<HTMLDivElement | null>
 }
 
-export function NovelianDeskScene({ zoomed }: NovelianDeskSceneProps) {
+export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const zoomedRef = useRef(zoomed)
   const typingBoostRef = useRef(0)
@@ -16,7 +19,7 @@ export function NovelianDeskScene({ zoomed }: NovelianDeskSceneProps) {
 
   useEffect(() => {
     const onKeyDown = () => {
-      typingBoostRef.current = Math.min(2.2, typingBoostRef.current + 0.9)
+      typingBoostRef.current = Math.min(2.4, typingBoostRef.current + 0.95)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
@@ -26,9 +29,10 @@ export function NovelianDeskScene({ zoomed }: NovelianDeskSceneProps) {
     const container = containerRef.current
     if (!container) return
 
+    let disposed = false
     const scene = new THREE.Scene()
     scene.background = new THREE.Color('#090b0f')
-    scene.fog = new THREE.Fog('#090b0f', 4.5, 11)
+    scene.fog = new THREE.Fog('#090b0f', 5.2, 12)
 
     const camera = new THREE.PerspectiveCamera(
       46,
@@ -36,8 +40,8 @@ export function NovelianDeskScene({ zoomed }: NovelianDeskSceneProps) {
       0.1,
       30
     )
-    camera.position.set(0, 1.55, 2.55)
-    camera.lookAt(0, 0.98, -0.35)
+    camera.position.set(0, 1.48, 2.95)
+    camera.lookAt(0, 1.04, -0.35)
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
@@ -46,103 +50,123 @@ export function NovelianDeskScene({ zoomed }: NovelianDeskSceneProps) {
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
     container.appendChild(renderer.domElement)
 
-    // Lighting — cozy dark room lit by the monitor + warm desk lamp
-    const ambient = new THREE.AmbientLight('#9fb4d6', 0.32)
+    // Cozy dark room lighting
+    const ambient = new THREE.AmbientLight('#a6badb', 0.42)
     scene.add(ambient)
 
-    const screenLight = new THREE.PointLight('#dcecff', 2.4, 6.5, 1.5)
-    screenLight.position.set(0, 1.18, 0.15)
+    const screenLight = new THREE.PointLight('#d8eaff', 2.6, 6.5, 1.4)
+    screenLight.position.set(0, 1.24, 0.25)
     scene.add(screenLight)
 
-    const lampLight = new THREE.PointLight('#ffbd7a', 1.8, 5.5, 1.6)
-    lampLight.position.set(-1.55, 1.65, -0.15)
+    const lampLight = new THREE.PointLight('#ffbd7a', 2.0, 6, 1.5)
+    lampLight.position.set(-1.75, 1.72, -0.1)
     lampLight.castShadow = true
     scene.add(lampLight)
 
-    const rimLight = new THREE.DirectionalLight('#6b7fa6', 0.45)
-    rimLight.position.set(2.2, 2.4, -1.8)
+    const rimLight = new THREE.DirectionalLight('#7a8fb8', 0.55)
+    rimLight.position.set(2.4, 2.5, -1.6)
     scene.add(rimLight)
 
-    // Desk & Room Back Wall
-    const wallMat = new THREE.MeshStandardMaterial({ color: '#111318', roughness: 0.95 })
-    const backWall = new THREE.Mesh(new THREE.PlaneGeometry(12, 7), wallMat)
-    backWall.position.set(0, 2.2, -1.55)
+    // Back wall
+    const wallMat = new THREE.MeshStandardMaterial({ color: '#101217', roughness: 0.96 })
+    const backWall = new THREE.Mesh(new THREE.PlaneGeometry(14, 8), wallMat)
+    backWall.position.set(0, 2.2, -1.6)
     scene.add(backWall)
 
+    // Wooden Desk
     const deskMat = new THREE.MeshStandardMaterial({ color: '#2b2019', roughness: 0.78, metalness: 0.05 })
-    const desk = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.14, 2.6), deskMat)
-    desk.position.set(0, 0.0, 0.1)
+    const desk = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.14, 2.8), deskMat)
+    desk.position.set(0, 0, 0.15)
     desk.receiveShadow = true
     scene.add(desk)
 
-    // Dark desk pad
-    const padMat = new THREE.MeshStandardMaterial({ color: '#141519', roughness: 0.92 })
-    const deskPad = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.015, 1.05), padMat)
-    deskPad.position.set(0.08, 0.078, 0.62)
+    // Desk Pad
+    const padMat = new THREE.MeshStandardMaterial({ color: '#131418', roughness: 0.92 })
+    const deskPad = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.015, 1.08), padMat)
+    deskPad.position.set(0.08, 0.078, 0.65)
     deskPad.receiveShadow = true
     scene.add(deskPad)
 
-    // Monitor Stand & Bezel (matches HTML overlay behind/around)
-    const bezelMat = new THREE.MeshStandardMaterial({ color: '#141518', roughness: 0.42, metalness: 0.35 })
-    const standBase = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.035, 0.42), bezelMat)
+    // Monitor (16:10 widescreen bezel centered at y=1.22, z=-0.35)
+    const monitorW = 2.48
+    const monitorH = 1.52
+    const monitorCenterY = 1.22
+    const monitorZ = -0.35
+    const bezelThickness = 0.065
+
+    const bezelMat = new THREE.MeshStandardMaterial({ color: '#15171c', roughness: 0.4, metalness: 0.35 })
+    const standBase = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.036, 0.44), bezelMat)
     standBase.position.set(0, 0.09, -0.25)
     standBase.castShadow = true
     standBase.receiveShadow = true
     scene.add(standBase)
 
-    const standNeck = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.52, 0.08), bezelMat)
-    standNeck.position.set(0, 0.35, -0.36)
+    const standNeck = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.56, 0.08), bezelMat)
+    standNeck.position.set(0, 0.36, -0.38)
     standNeck.castShadow = true
     scene.add(standNeck)
 
-    const monitorBody = new THREE.Mesh(new THREE.BoxGeometry(2.35, 1.48, 0.11), bezelMat)
-    monitorBody.position.set(0, 1.18, -0.35)
+    const monitorBody = new THREE.Mesh(
+      new THREE.BoxGeometry(monitorW + bezelThickness * 2, monitorH + bezelThickness * 2, 0.12),
+      bezelMat
+    )
+    monitorBody.position.set(0, monitorCenterY, monitorZ - 0.06)
     monitorBody.castShadow = true
     scene.add(monitorBody)
 
-    const monitorGlow = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.22, 1.35),
-      new THREE.MeshBasicMaterial({ color: '#11161e' })
+    const screenSurface = new THREE.Mesh(
+      new THREE.PlaneGeometry(monitorW, monitorH),
+      new THREE.MeshBasicMaterial({ color: '#0d1015' })
     )
-    monitorGlow.position.set(0, 1.18, -0.292)
-    scene.add(monitorGlow)
+    screenSurface.position.set(0, monitorCenterY, monitorZ + 0.002)
+    scene.add(screenSurface)
 
-    // Desk lamp (left)
-    const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.04, 24), bezelMat)
-    lampBase.position.set(-1.55, 0.09, -0.15)
+    // Small glowing power LED on bottom-right bezel chin
+    const led = new THREE.Mesh(
+      new THREE.BoxGeometry(0.038, 0.012, 0.01),
+      new THREE.MeshBasicMaterial({ color: '#02b070' })
+    )
+    led.position.set(monitorW * 0.46, monitorCenterY - monitorH * 0.5 - bezelThickness * 0.5, monitorZ + 0.004)
+    scene.add(led)
+
+    // Desk Lamp (left)
+    const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.04, 24), bezelMat)
+    lampBase.position.set(-1.75, 0.09, -0.15)
     scene.add(lampBase)
-    const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.9, 12), bezelMat)
-    lampStem.position.set(-1.55, 0.54, -0.2)
-    lampStem.rotation.z = -0.12
+    const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.94, 12), bezelMat)
+    lampStem.position.set(-1.75, 0.56, -0.2)
+    lampStem.rotation.z = -0.14
     scene.add(lampStem)
     const lampShade = new THREE.Mesh(
-      new THREE.ConeGeometry(0.18, 0.24, 20, 1, true),
+      new THREE.ConeGeometry(0.2, 0.26, 20, 1, true),
       new THREE.MeshStandardMaterial({ color: '#1f2228', side: THREE.DoubleSide, roughness: 0.5 })
     )
-    lampShade.position.set(-1.42, 0.98, -0.12)
+    lampShade.position.set(-1.6, 1.02, -0.1)
     lampShade.rotation.z = 0.45
     scene.add(lampShade)
     const bulb = new THREE.Mesh(
-      new THREE.SphereGeometry(0.06, 16, 16),
-      new THREE.MeshBasicMaterial({ color: '#ffcf8f' })
+      new THREE.SphereGeometry(0.062, 16, 16),
+      new THREE.MeshBasicMaterial({ color: '#ffd091' })
     )
-    bulb.position.set(-1.38, 0.93, -0.12)
+    bulb.position.set(-1.55, 0.96, -0.1)
     scene.add(bulb)
 
-    // Coffee mug (right side back)
-    const mugMat = new THREE.MeshStandardMaterial({ color: '#e6e8ed', roughness: 0.3 })
-    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.068, 0.17, 20), mugMat)
-    mug.position.set(1.25, 0.155, 0.05)
+    // Coffee mug (right)
+    const mug = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.075, 0.068, 0.17, 20),
+      new THREE.MeshStandardMaterial({ color: '#e6e8ed', roughness: 0.3 })
+    )
+    mug.position.set(1.52, 0.155, 0.05)
     mug.castShadow = true
     scene.add(mug)
 
     // Mechanical Keyboard
     const kbGroup = new THREE.Group()
-    kbGroup.position.set(0, 0.09, 0.62)
+    kbGroup.position.set(0, 0.09, 0.66)
     scene.add(kbGroup)
 
     const kbBase = new THREE.Mesh(
-      new THREE.BoxGeometry(1.18, 0.055, 0.44),
+      new THREE.BoxGeometry(1.22, 0.055, 0.44),
       new THREE.MeshStandardMaterial({ color: '#181a20', roughness: 0.48, metalness: 0.2 })
     )
     kbBase.castShadow = true
@@ -150,32 +174,28 @@ export function NovelianDeskScene({ zoomed }: NovelianDeskSceneProps) {
     kbGroup.add(kbBase)
 
     const keycapMeshes: { mesh: THREE.Mesh; baseY: number; phase: number }[] = []
-    const rows = 4
-    const cols = 12
     const keyGeo = new THREE.BoxGeometry(0.072, 0.036, 0.072)
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const isAccent = (r === 2 && c === cols - 1) || (r === 0 && c === 0)
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 12; c++) {
+        const isAccent = (r === 2 && c === 11) || (r === 0 && c === 0)
         const keyMat = new THREE.MeshStandardMaterial({
           color: isAccent ? '#2d3748' : '#252830',
           emissive: new THREE.Color('#000000'),
           roughness: 0.4,
         })
         const key = new THREE.Mesh(keyGeo, keyMat)
-        const x = -0.495 + c * 0.09
-        const z = -0.135 + r * 0.09
         const y = 0.042
-        key.position.set(x, y, z)
+        key.position.set(-0.495 + c * 0.09, y, -0.135 + r * 0.09)
         key.castShadow = true
         kbGroup.add(key)
         keycapMeshes.push({ mesh: key, baseY: y, phase: (r * 7 + c * 13) * 0.6 })
       }
     }
 
-    // Spacebar
-    const spaceGeo = new THREE.BoxGeometry(0.42, 0.036, 0.072)
-    const spaceMat = new THREE.MeshStandardMaterial({ color: '#2b2f38', roughness: 0.4 })
-    const spacebar = new THREE.Mesh(spaceGeo, spaceMat)
+    const spacebar = new THREE.Mesh(
+      new THREE.BoxGeometry(0.42, 0.036, 0.072),
+      new THREE.MeshStandardMaterial({ color: '#2b2f38', roughness: 0.4 })
+    )
     spacebar.position.set(-0.04, 0.042, 0.165)
     spacebar.scale.set(1, 1, 0.72)
     kbGroup.add(spacebar)
@@ -186,36 +206,100 @@ export function NovelianDeskScene({ zoomed }: NovelianDeskSceneProps) {
       new THREE.BoxGeometry(0.16, 0.065, 0.25),
       new THREE.MeshStandardMaterial({ color: '#1b1d23', roughness: 0.35 })
     )
-    mouse.position.set(0.88, 0.11, 0.64)
+    mouse.position.set(0.92, 0.11, 0.68)
     mouse.castShadow = true
     scene.add(mouse)
 
-    // First-person POV Blocky Novelian Arms + Hands mashing keyboard!
-    const skinMat = new THREE.MeshStandardMaterial({ color: '#f3d2b3', roughness: 0.55 })
-    const sleeveMat = new THREE.MeshStandardMaterial({ color: '#2a2f3a', roughness: 0.75 })
+    // Load actual Novelo Player Model arms (/models/Novelo_Player.glb)
+    const leftArmPivot = new THREE.Group()
+    const rightArmPivot = new THREE.Group()
+    leftArmPivot.position.set(-0.42, 0.32, 1.38)
+    rightArmPivot.position.set(0.42, 0.32, 1.38)
+    scene.add(leftArmPivot, rightArmPivot)
 
-    const makeArm = (side: -1 | 1) => {
-      const pivot = new THREE.Group()
-      pivot.position.set(side * 0.52, 0.34, 1.32)
+    const colors = loadSavedBodyColors()
+    const armMatL = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(colors?.leftArm || '#d9d9d9'),
+      roughness: 0.55,
+      metalness: 0.05,
+    })
+    const armMatR = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(colors?.rightArm || '#d9d9d9'),
+      roughness: 0.55,
+      metalness: 0.05,
+    })
 
-      const sleeve = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 0.62), sleeveMat)
-      sleeve.position.set(0, 0, -0.26)
-      sleeve.castShadow = true
-      pivot.add(sleeve)
+    const loader = new GLTFLoader()
+    loader.load(
+      '/models/Novelo_Player.glb',
+      (gltf) => {
+        if (disposed) return
+        gltf.scene.updateMatrixWorld(true)
 
-      const hand = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.2, 0.24), skinMat)
-      hand.position.set(0, -0.01, -0.68)
-      hand.castShadow = true
-      pivot.add(hand)
+        const attachClonedArm = (
+          matchName: string,
+          pivot: THREE.Group,
+          mat: THREE.MeshStandardMaterial
+        ) => {
+          let found: THREE.Mesh | null = null
+          gltf.scene.traverse((obj) => {
+            if (found || !(obj instanceof THREE.Mesh)) return
+            const clean = obj.name.toLowerCase().replace(/[^a-z]/g, '')
+            if (clean.includes(matchName)) found = obj
+          })
+          if (!found) return
 
-      pivot.rotation.y = side * 0.26
-      pivot.rotation.x = 0.2
-      scene.add(pivot)
-      return pivot
-    }
+          const source = found as THREE.Mesh
+          const geom = source.geometry.clone()
+          geom.computeBoundingBox()
+          const box = geom.boundingBox!
+          const size = new THREE.Vector3()
+          const center = new THREE.Vector3()
+          box.getSize(size)
+          box.getCenter(center)
 
-    const leftArm = makeArm(-1)
-    const rightArm = makeArm(1)
+          // Center geometry, then scale so the player arm fits cleanly on the keyboard
+          geom.translate(-center.x, -center.y, -center.z)
+          const targetLen = 0.88
+          const maxDim = Math.max(size.x, size.y, size.z, 0.001)
+          const scale = targetLen / maxDim
+
+          const mesh = new THREE.Mesh(geom, mat)
+          mesh.castShadow = true
+          mesh.receiveShadow = true
+          mesh.scale.setScalar(scale)
+
+          // Orient the arm lengthwise forward (-Z) reaching from shoulder toward keyboard
+          if (size.y >= size.z && size.y >= size.x) {
+            mesh.rotation.x = Math.PI / 2
+          } else if (size.x >= size.z && size.x >= size.y) {
+            mesh.rotation.y = Math.PI / 2
+          }
+          mesh.position.set(0, -0.02, -targetLen * 0.48)
+          pivot.add(mesh)
+        }
+
+        attachClonedArm('leftarm', leftArmPivot, armMatL)
+        attachClonedArm('rightarm', rightArmPivot, armMatR)
+      },
+      undefined,
+      () => {
+        // Fallback if GLB fails to load
+        const fallbackGeo = new THREE.BoxGeometry(0.24, 0.22, 0.84)
+        const lMesh = new THREE.Mesh(fallbackGeo, armMatL)
+        lMesh.position.set(0, -0.02, -0.42)
+        const rMesh = new THREE.Mesh(fallbackGeo, armMatR)
+        rMesh.position.set(0, -0.02, -0.42)
+        leftArmPivot.add(lMesh)
+        rightArmPivot.add(rMesh)
+      }
+    )
+
+    // Preallocated vectors for projecting the 3D monitor screen rectangle to viewport pixels
+    const topLeft = new THREE.Vector3()
+    const bottomRight = new THREE.Vector3()
+    const topRight = new THREE.Vector3()
+    const bottomLeft = new THREE.Vector3()
 
     const onResize = () => {
       if (!container) return
@@ -238,32 +322,35 @@ export function NovelianDeskScene({ zoomed }: NovelianDeskSceneProps) {
       typingBoostRef.current = Math.max(0, typingBoostRef.current - dt * 2.4)
       const speed = 10.5 + typingBoostRef.current * 8
 
-      // Smooth camera zoom when clicking the monitor
-      const targetZ = zoomedRef.current ? 1.52 : 2.55
-      const targetY = zoomedRef.current ? 1.24 : 1.55
-      const targetLookY = zoomedRef.current ? 1.16 : 0.98
-      camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 6)
-      camera.position.y += (targetY - camera.position.y) * Math.min(1, dt * 6)
-      camera.position.x = Math.sin(t * 0.45) * (zoomedRef.current ? 0.008 : 0.03)
-      camera.lookAt(0, targetLookY, -0.35)
+      // Smooth camera zoom when user clicks the monitor
+      const targetZ = zoomedRef.current ? 1.56 : 2.95
+      const targetY = zoomedRef.current ? 1.24 : 1.48
+      const targetLookY = zoomedRef.current ? 1.22 : 1.04
+      camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 6.5)
+      camera.position.y += (targetY - camera.position.y) * Math.min(1, dt * 6.5)
+      camera.position.x = Math.sin(t * 0.45) * (zoomedRef.current ? 0.004 : 0.022)
+      camera.lookAt(0, targetLookY, monitorZ)
+      camera.updateMatrixWorld()
 
-      // Energetic hand mashing animation on keyboard
+      // Energetic player-model hand mashing on keyboard
       const leftMash = Math.max(0, Math.sin(t * speed))
       const rightMash = Math.max(0, Math.sin(t * speed + Math.PI * 0.85))
-      const wobbleL = Math.sin(t * 4.3) * 0.08
-      const wobbleR = Math.cos(t * 4.7) * 0.08
+      const wobbleL = Math.sin(t * 4.3) * 0.07
+      const wobbleR = Math.cos(t * 4.7) * 0.07
 
-      leftArm.position.x = -0.34 + wobbleL
-      leftArm.position.y = 0.28 + leftMash * 0.08
-      leftArm.rotation.x = 0.14 + leftMash * 0.22
-      leftArm.rotation.z = -0.05 + Math.sin(t * speed * 0.5) * 0.06
+      leftArmPivot.position.x = -0.36 + wobbleL
+      leftArmPivot.position.y = 0.28 + leftMash * 0.08
+      leftArmPivot.rotation.y = -0.22
+      leftArmPivot.rotation.x = 0.14 + leftMash * 0.22
+      leftArmPivot.rotation.z = -0.04 + Math.sin(t * speed * 0.5) * 0.05
 
-      rightArm.position.x = 0.34 + wobbleR
-      rightArm.position.y = 0.28 + rightMash * 0.08
-      rightArm.rotation.x = 0.14 + rightMash * 0.22
-      rightArm.rotation.z = 0.05 - Math.cos(t * speed * 0.5) * 0.06
+      rightArmPivot.position.x = 0.36 + wobbleR
+      rightArmPivot.position.y = 0.28 + rightMash * 0.08
+      rightArmPivot.rotation.y = 0.22
+      rightArmPivot.rotation.x = 0.14 + rightMash * 0.22
+      rightArmPivot.rotation.z = 0.04 - Math.cos(t * speed * 0.5) * 0.05
 
-      // Randomly press keys + flash tiny backlit glow
+      // Depress & flash keys as hands mash
       for (let i = 0; i < keycapMeshes.length; i++) {
         const k = keycapMeshes[i]
         const wave = Math.sin(t * speed * 0.9 + k.phase)
@@ -274,10 +361,36 @@ export function NovelianDeskScene({ zoomed }: NovelianDeskSceneProps) {
       }
 
       renderer.render(scene, camera)
+
+      // Project exact 3D monitor screen bounds onto the HTML signup overlay
+      const screenEl = screenRef.current
+      if (screenEl) {
+        const vw = container.clientWidth
+        const vh = Math.max(container.clientHeight, 1)
+        const halfW = monitorW * 0.5
+        const halfH = monitorH * 0.5
+        const z = monitorZ + 0.004
+
+        topLeft.set(-halfW, monitorCenterY + halfH, z).project(camera)
+        topRight.set(halfW, monitorCenterY + halfH, z).project(camera)
+        bottomLeft.set(-halfW, monitorCenterY - halfH, z).project(camera)
+        bottomRight.set(halfW, monitorCenterY - halfH, z).project(camera)
+
+        const left = (Math.min(topLeft.x, bottomLeft.x) * 0.5 + 0.5) * vw
+        const right = (Math.max(topRight.x, bottomRight.x) * 0.5 + 0.5) * vw
+        const top = (-Math.max(topLeft.y, topRight.y) * 0.5 + 0.5) * vh
+        const bottom = (-Math.min(bottomLeft.y, bottomRight.y) * 0.5 + 0.5) * vh
+
+        screenEl.style.left = `${left}px`
+        screenEl.style.top = `${top}px`
+        screenEl.style.width = `${Math.max(120, right - left)}px`
+        screenEl.style.height = `${Math.max(100, bottom - top)}px`
+      }
     }
     animate()
 
     return () => {
+      disposed = true
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', onResize)
       renderer.dispose()
@@ -285,7 +398,7 @@ export function NovelianDeskScene({ zoomed }: NovelianDeskSceneProps) {
         container.removeChild(renderer.domElement)
       }
     }
-  }, [])
+  }, [screenRef])
 
   return <div ref={containerRef} className="fixed inset-0 z-0 pointer-events-none" />
 }

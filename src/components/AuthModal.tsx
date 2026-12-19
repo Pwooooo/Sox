@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useMemo, useRef, useState, type FormEvent } from 'react'
 import { Eye, EyeOff, Check, User, Mail, Lock, Calendar, ZoomOut } from 'lucide-react'
 import { useAuth, validateUsername } from '@/lib/auth'
 import { NovelianDeskScene } from '@/components/NovelianDeskScene'
@@ -47,6 +47,7 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
   const [error, setError] = useState<string | null>(null)
   const [info, setInfo] = useState<string | null>(null)
   const [monitorZoomed, setMonitorZoomed] = useState(false)
+  const screenRef = useRef<HTMLDivElement>(null)
 
   const resendEmailTarget = email.trim() || (identifier.includes('@') ? identifier.trim() : '')
   const handleResend = async () => {
@@ -139,8 +140,8 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
       }}
       className="min-h-screen w-full bg-[#090b0f] text-white select-none flex items-center justify-center p-4 md:p-6 relative overflow-hidden isolate"
     >
-      {/* Live 3D POV Novelian Desk & Keyboard-Mashing Scene */}
-      <NovelianDeskScene zoomed={monitorZoomed} />
+      {/* Live 3D POV Novelian Desk & Player-Model Keyboard-Mashing Scene */}
+      <NovelianDeskScene zoomed={monitorZoomed} screenRef={screenRef} />
 
       {/* Soft Room Vignette */}
       <div
@@ -163,20 +164,39 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
         </button>
       )}
 
-      {/* PC Monitor Frame containing the Signup/Login Window */}
+      {/* HTML Screen Overlay — locked to the exact projected 3D PC monitor face */}
       <div
+        ref={screenRef}
         onClick={() => {
           if (!monitorZoomed) setMonitorZoomed(true)
         }}
-        className={`relative z-10 w-full max-w-[460px] transition-all duration-500 ease-out ${
-          monitorZoomed
-            ? 'scale-[1.03] -translate-y-1 cursor-default'
-            : 'scale-[0.82] -translate-y-[8vh] sm:-translate-y-[9vh] cursor-pointer hover:scale-[0.84]'
+        className={`fixed z-10 overflow-hidden rounded-[2px] bg-[#0d1015] flex items-center justify-center ${
+          monitorZoomed ? 'cursor-default' : 'cursor-pointer'
         }`}
+        style={{
+          left: '25%',
+          top: '12%',
+          width: '50%',
+          height: '55%',
+          boxShadow: 'inset 0 0 28px rgba(0,0,0,0.65)',
+        }}
       >
-        <div className="p-2.5 pb-4 rounded-[10px] bg-[#121418] shadow-[0_32px_90px_rgba(0,0,0,0.85),0_0_55px_rgba(148,185,255,0.08)]">
-          {/* Monitor Screen */}
-          <div className="w-full relative rounded-[6px] bg-[#141414]/95 p-6 md:p-7 overflow-hidden">
+        {/* Subtle desktop wallpaper inside the PC monitor */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(circle at 75% 20%, rgba(255,214,158,0.12), transparent 45%), linear-gradient(180deg, #10141b 0%, #090c11 100%)',
+          }}
+        />
+
+        {/* Signup / Login Window centered inside the monitor screen */}
+        <div className="relative z-10 w-full h-full overflow-y-auto no-scrollbar flex items-center justify-center p-2.5 sm:p-4">
+          <div
+            className={`w-full max-w-[410px] relative rounded-[6px] bg-[#141c15]/88 backdrop-blur-md shadow-[0_14px_40px_rgba(0,0,0,0.7)] px-5 py-4 sm:px-6 sm:py-5 overflow-hidden transition-transform duration-300 ${
+              monitorZoomed ? 'scale-100' : 'scale-[0.86] sm:scale-[0.9]'
+            }`}
+          >
         {/* Firewatch-Style Layered Paper-Cut Sunset Forest Backdrop */}
         <div
           className="absolute inset-0 pointer-events-none overflow-hidden"
@@ -603,20 +623,21 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
           )}
         </form>
           </div>
-
-          {/* Monitor bottom chin + power LED */}
-          <div className="mt-2.5 flex items-center justify-between px-1.5">
-            <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-white/25">
-              NOVELO
-            </span>
-            <div className="flex items-center gap-2">
-              {!monitorZoomed && (
-                <span className="text-[10px] text-white/40">Click monitor to zoom in</span>
-              )}
-              <span className="size-1.5 rounded-full bg-[#02b070] shadow-[0_0_6px_rgba(2,176,112,0.85)]" />
-            </div>
-          </div>
         </div>
+
+        {/* Subtle monitor glass reflection & zoom hint */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(125deg, rgba(255,255,255,0.035) 0%, transparent 32%, transparent 100%)',
+          }}
+        />
+        {!monitorZoomed && (
+          <div className="absolute bottom-2 right-2.5 pointer-events-none px-2 py-0.5 rounded-[4px] bg-black/55 text-[10px] font-medium text-white/65">
+            Click screen to zoom in
+          </div>
+        )}
       </div>
     </div>
   )
