@@ -279,7 +279,7 @@ export function Friends() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('add')}
-                  className="mt-1 h-9 px-4 rounded-[10px] bg-white text-black hover:bg-neutral-200 text-xs font-bold cursor-pointer border-none transition-colors"
+                  className="mt-1 h-9 px-4 rounded-[5px] bg-white text-black hover:bg-neutral-200 text-xs font-semibold cursor-pointer border-none transition-colors"
                 >
                   Add Friends
                 </button>
@@ -328,7 +328,7 @@ export function Friends() {
                     <button
                       type="button"
                       onClick={() => setRequests((prev) => prev.filter((r) => r.id !== req.id))}
-                      className="size-8 rounded-lg bg-white text-black hover:bg-neutral-200 flex items-center justify-center cursor-pointer border-none"
+                      className="size-8 rounded-[5px] bg-white text-black hover:bg-neutral-200 flex items-center justify-center cursor-pointer border-none"
                     >
                       <Check className="size-4" />
                     </button>

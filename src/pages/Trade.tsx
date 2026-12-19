@@ -406,7 +406,7 @@ export function Trade() {
               {/* Send Trade Request Button */}
               <button
                 onClick={openNewTradeModal}
-                className="h-8 px-3 rounded-[10px] bg-white hover:bg-neutral-200 text-black font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-sm shrink-0 border-none"
+                className="h-8 px-3 rounded-[5px] bg-white hover:bg-neutral-200 text-black font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-sm shrink-0 border-none"
               >
                 <Plus className="size-3.5" />
                 <span>New Trade</span>
@@ -691,7 +691,7 @@ export function Trade() {
                   <>
                     <button
                       onClick={handleAccept}
-                      className="px-6 h-9 rounded-[10px] bg-white hover:bg-neutral-200 text-black font-bold text-xs transition-all cursor-pointer border-none shadow-md"
+                      className="px-6 h-9 rounded-[5px] bg-white hover:bg-neutral-200 text-black font-semibold text-xs transition-all cursor-pointer border-none shadow-md"
                     >
                       Accept
                     </button>
@@ -743,7 +743,7 @@ export function Trade() {
               </p>
               <button
                 onClick={openNewTradeModal}
-                className="mt-2 h-9 px-4 rounded-[10px] bg-white text-black font-bold text-xs hover:bg-neutral-200 transition-all cursor-pointer shadow-md border-none"
+                className="mt-2 h-9 px-4 rounded-[5px] bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-all cursor-pointer shadow-md border-none"
               >
                 Propose New Trade
               </button>
@@ -1170,7 +1170,7 @@ export function Trade() {
               <button
                 onClick={handleSendTradeProposal}
                 disabled={selectedGiveItems.length === 0 && selectedReceiveItems.length === 0}
-                className="px-5 h-9 rounded-[10px] bg-white hover:bg-neutral-200 text-black text-xs font-bold transition-all cursor-pointer border-none disabled:opacity-40 disabled:cursor-not-allowed shadow-md flex items-center gap-1.5"
+                className="px-5 h-9 rounded-[5px] bg-white hover:bg-neutral-200 text-black text-xs font-semibold transition-all cursor-pointer border-none disabled:opacity-40 disabled:cursor-not-allowed shadow-md flex items-center gap-1.5"
               >
                 <span>
                   {modalMode === 'counter' ? 'Send Counter Offer' : 'Send Trade Request'}
@@ -1228,7 +1228,7 @@ export function Trade() {
 
             <button
               onClick={() => setShowHowToTrade(false)}
-              className="mt-2 w-full h-9 rounded-[10px] bg-white text-black font-bold text-xs hover:bg-neutral-200 transition-all cursor-pointer border-none"
+              className="mt-2 w-full h-9 rounded-[5px] bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-all cursor-pointer border-none"
             >
               Got it
             </button>

@@ -204,7 +204,7 @@ export function Messages() {
                 <button
                   type="submit"
                   disabled={!inputText.trim()}
-                  className="size-10 rounded-xl bg-white text-black disabled:bg-white/10 disabled:text-white/30 hover:bg-neutral-200 transition-all flex items-center justify-center cursor-pointer border-none shrink-0 shadow-md"
+                  className="size-10 rounded-[5px] bg-white text-black disabled:bg-white/10 disabled:text-white/30 hover:bg-neutral-200 transition-all flex items-center justify-center cursor-pointer border-none shrink-0 shadow-md"
                 >
                   <Send className="size-4" />
                 </button>

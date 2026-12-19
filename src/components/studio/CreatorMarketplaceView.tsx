@@ -164,7 +164,7 @@ export function CreatorMarketplaceView({ title = 'Marketplace' }: CreatorMarketp
             </div>
             <button
               onClick={() => setIsCreateOpen(true)}
-              className="mt-2 h-9 px-4 rounded-[10px] bg-white text-black hover:bg-neutral-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer border-none transition-all active:scale-95"
+              className="mt-2 h-9 px-4 rounded-[5px] bg-white text-black hover:bg-neutral-200 font-semibold text-xs flex items-center gap-1.5 cursor-pointer border-none transition-all active:scale-95"
             >
               <Plus className="size-4" />
               <span>Create an item</span>
@@ -350,7 +350,7 @@ export function CreatorMarketplaceView({ title = 'Marketplace' }: CreatorMarketp
                   type="button"
                   disabled={!name.trim() || !textureDataUrl}
                   onClick={handleCreate}
-                  className="h-9 px-4 rounded-[8px] bg-white text-black hover:bg-neutral-200 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold cursor-pointer border-none transition-all active:scale-95"
+                  className="h-9 px-4 rounded-[5px] bg-white text-black hover:bg-neutral-200 disabled:opacity-40 disabled:pointer-events-none text-xs font-semibold cursor-pointer border-none transition-all active:scale-95"
                 >
                   Create item
                 </button>

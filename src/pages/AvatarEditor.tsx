@@ -335,7 +335,7 @@ export function AvatarEditor() {
 
         <button
           onClick={handleSave}
-          className="h-9 px-4 rounded-[10px] bg-white text-black hover:bg-neutral-200 transition-all font-bold text-xs flex items-center gap-1.5 cursor-pointer border-none shadow-md active:scale-95"
+          className="h-9 px-4 rounded-[5px] bg-white text-black hover:bg-neutral-200 transition-all font-semibold text-xs flex items-center gap-1.5 cursor-pointer border-none shadow-md active:scale-95"
         >
           {savedNotification ? <Check className="size-4" /> : <Save className="size-4" />}
           <span>{savedNotification ? 'Outfit Saved!' : 'Save Outfit'}</span>
@@ -387,7 +387,7 @@ export function AvatarEditor() {
               <button
                 onClick={handleRedraw}
                 title="Redraw Avatar"
-                className="px-2.5 py-1 rounded-[8px] bg-white hover:bg-neutral-200 text-black font-bold text-xs flex items-center gap-1 transition-all cursor-pointer border-none shadow-sm active:scale-95"
+                className="px-2.5 py-1 rounded-[5px] bg-white hover:bg-neutral-200 text-black font-semibold text-xs flex items-center gap-1 transition-all cursor-pointer border-none shadow-sm active:scale-95"
               >
                 <RotateCw className={`size-3 ${isSpinning ? 'animate-spin' : ''}`} />
                 <span>Redraw</span>

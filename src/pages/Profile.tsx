@@ -680,7 +680,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
                   setSavingProfile(false)
                   setEditOpen(false)
                 }}
-                className="h-9 px-4 rounded-[8px] bg-white text-black hover:bg-neutral-200 disabled:opacity-50 text-xs font-bold cursor-pointer border-none transition-colors"
+                className="h-9 px-4 rounded-[5px] bg-white text-black hover:bg-neutral-200 disabled:opacity-50 text-xs font-semibold cursor-pointer border-none transition-colors"
               >
                 {savingProfile ? 'Saving...' : 'Save Changes'}
               </button>
