@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react'
-import { ThumbsUp, User, Sparkles, Star } from 'lucide-react'
+import { ThumbsUp, User, Sparkles, Play } from 'lucide-react'
 import { GameDetailData } from '@/data/homeGames'
 import { cn } from '@/lib/utils'
 import { subscribeGamePresence } from '@/lib/gamePresence'
 import { getGameStats, GAME_STATS_EVENT } from '@/lib/gameStats'
 
-function getStoredCardStats(gameId: string): { likePercent: number; favorites: number } {
-  const { likes, dislikes, favorites } = getGameStats(gameId)
+function getStoredCardStats(gameId: string): { likePercent: number; visits: number } {
+  const { likes, dislikes, visits } = getGameStats(gameId)
   const total = likes + dislikes
   return {
     likePercent: total > 0 ? Math.round((likes / total) * 100) : 0,
-    favorites,
+    visits,
   }
 }
 
@@ -99,8 +99,8 @@ export function GameCard({ game, aspect, className, onClick }: GameCardProps) {
             )}
 
             <div className="flex items-center gap-1 text-white/60">
-              <Star className="size-3 shrink-0" />
-              <span>{cardStats.favorites.toLocaleString()}</span>
+              <Play className="size-3 fill-current shrink-0" />
+              <span>{cardStats.visits.toLocaleString()}</span>
             </div>
 
             <div

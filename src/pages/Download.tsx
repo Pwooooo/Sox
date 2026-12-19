@@ -29,11 +29,11 @@ export function Download() {
         <section id="all-platforms" className="w-full">
           <h2 className="text-lg font-bold tracking-tight text-white mb-3.5">All platforms</h2>
 
-          <div className="rounded-xl border border-white/[0.12] bg-black/40 divide-y divide-white/[0.08] overflow-hidden backdrop-blur-md shadow-2xl">
+          <div className="rounded-[6px] bg-[#141414]/90 overflow-hidden backdrop-blur-md shadow-2xl">
             {DOWNLOAD_APPS.map((app) => (
               <div
                 key={app.filename}
-                className="px-5 py-4 flex items-center justify-between gap-4 hover:bg-white/[0.04] transition-colors"
+                className="px-5 py-4 flex items-center justify-between gap-4 hover:bg-[#1c1c1c] transition-colors"
               >
                 <div className="min-w-0">
                   <div className="text-sm font-semibold text-white leading-tight">
@@ -47,12 +47,7 @@ export function Download() {
                 <a
                   href={app.href}
                   download={app.filename}
-                  style={{
-                    background: 'linear-gradient(180deg, #ffffff 0%, #e4effa 55%, #c9dff3 100%)',
-                    boxShadow:
-                      'inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 16px rgba(186, 220, 255, 0.18)',
-                  }}
-                  className="shrink-0 h-8 px-3.5 rounded-lg border border-white/80 text-[#0f172a] hover:brightness-105 text-xs font-semibold inline-flex items-center gap-1.5 transition-all no-underline cursor-pointer"
+                  className="novelo-btn-white shrink-0 h-8 px-3.5 text-xs font-semibold inline-flex items-center gap-1.5 transition-all no-underline cursor-pointer"
                 >
                   <DownloadIcon className="size-3.5" />
                   <span>Download for Windows</span>

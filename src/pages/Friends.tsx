@@ -161,19 +161,19 @@ export function Friends() {
       </h1>
 
       {/* Sliding Highlight Tab Bar */}
-      <div className="p-1.5 rounded-xl bg-white/[0.04]">
+      <div className="p-1 rounded-[6px] bg-white/[0.04]">
         <div
-          className="relative grid grid-cols-5 gap-2"
+          className="relative grid grid-cols-5 gap-1"
           onMouseLeave={() => setHoveredTab(null)}
         >
           <div
-            className="absolute inset-y-0 rounded-[8px] bg-white/[0.14] transition-[left] duration-200 ease-out pointer-events-none"
+            className="absolute inset-y-0 rounded-[4px] bg-white/[0.14] transition-[left] duration-200 ease-out pointer-events-none"
             style={{
-              width: 'calc(20% - 6.4px)',
+              width: 'calc(20% - 3.2px)',
               left: `calc(${Math.max(
                 0,
                 tabs.findIndex((t) => t.id === (hoveredTab ?? activeTab)),
-              )} * (20% + 1.6px))`,
+              )} * (20% + 0.8px))`,
             }}
           />
           {tabs.map((tab) => {
@@ -184,7 +184,7 @@ export function Friends() {
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 onMouseEnter={() => setHoveredTab(tab.id)}
-                className={`relative z-10 h-10 rounded-[8px] text-xs md:text-sm font-bold transition-colors duration-150 cursor-pointer border-none bg-transparent outline-none ${
+                className={`relative z-10 h-9 rounded-[4px] text-xs md:text-sm font-bold transition-colors duration-150 cursor-pointer border-none bg-transparent outline-none ${
                   isActive ? 'text-white' : 'text-white/55 hover:text-white/90'
                 }`}
               >
@@ -236,10 +236,10 @@ export function Friends() {
                       window.dispatchEvent(new PopStateEvent('popstate'))
                     }
                   }}
-                  className="p-3.5 rounded-xl bg-[#141414]/90 hover:bg-[#1c1c1c] border border-white/[0.08] transition-colors flex items-center justify-between gap-3 cursor-pointer group"
+                  className="p-3.5 rounded-[6px] bg-[#141414]/90 hover:bg-[#1c1c1c] transition-colors flex items-center justify-between gap-3 cursor-pointer group"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="size-16 rounded-full bg-[#1c1c1c] border border-white/[0.08] overflow-hidden shrink-0">
+                    <div className="size-16 rounded-full bg-[#1c1c1c] overflow-hidden shrink-0">
                       <PlayerModel3D mode="headshot" className="w-full h-full" />
                     </div>
                     <div className="min-w-0">
@@ -268,7 +268,7 @@ export function Friends() {
               ))}
             </div>
           ) : (
-            <div className="py-14 rounded-xl bg-[#141414]/90 border border-white/[0.08] flex flex-col items-center justify-center gap-2.5 text-center">
+            <div className="py-14 rounded-[6px] bg-[#141414]/90 flex flex-col items-center justify-center gap-2.5 text-center">
               <Users className="size-6 text-white/30" />
               <p className="text-xs text-white/55 m-0">
                 {searchFriendsQuery.trim()
@@ -291,7 +291,7 @@ export function Friends() {
 
       {/* Tab 2: Following */}
       {activeTab === 'following' && (
-        <div className="py-14 rounded-xl bg-[#141414]/90 border border-white/[0.08] flex flex-col items-center justify-center gap-2 text-center">
+        <div className="py-14 rounded-[6px] bg-[#141414]/90 flex flex-col items-center justify-center gap-2 text-center">
           <Users className="size-6 text-white/30" />
           <p className="text-xs text-white/55 m-0">You are not following anyone yet.</p>
         </div>
@@ -299,7 +299,7 @@ export function Friends() {
 
       {/* Tab 3: Followers */}
       {activeTab === 'followers' && (
-        <div className="py-14 rounded-xl bg-[#141414]/90 border border-white/[0.08] flex flex-col items-center justify-center gap-2 text-center">
+        <div className="py-14 rounded-[6px] bg-[#141414]/90 flex flex-col items-center justify-center gap-2 text-center">
           <Users className="size-6 text-white/30" />
           <p className="text-xs text-white/55 m-0">No followers yet.</p>
         </div>
@@ -313,10 +313,10 @@ export function Friends() {
               {requests.map((req) => (
                 <div
                   key={req.id}
-                  className="p-3.5 rounded-xl bg-[#141414]/90 border border-white/[0.08] flex items-center justify-between gap-3"
+                  className="p-3.5 rounded-[6px] bg-[#141414]/90 flex items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="size-12 rounded-full bg-[#1c1c1c] border border-white/[0.08] overflow-hidden shrink-0">
+                    <div className="size-12 rounded-full bg-[#1c1c1c] overflow-hidden shrink-0">
                       <PlayerModel3D mode="headshot" className="w-full h-full" />
                     </div>
                     <div className="min-w-0">
@@ -344,7 +344,7 @@ export function Friends() {
               ))}
             </div>
           ) : (
-            <div className="py-14 rounded-xl bg-[#141414]/90 border border-white/[0.08] flex flex-col items-center justify-center gap-2 text-center">
+            <div className="py-14 rounded-[6px] bg-[#141414]/90 flex flex-col items-center justify-center gap-2 text-center">
               <Users className="size-6 text-white/30" />
               <p className="text-xs text-white/55 m-0">No pending friend requests.</p>
             </div>
@@ -371,19 +371,19 @@ export function Friends() {
           </div>
 
           {searchingPlayers ? (
-            <div className="py-14 rounded-xl bg-[#141414]/90 border border-white/[0.08] flex items-center justify-center gap-2 text-xs text-white/55">
+            <div className="py-14 rounded-[6px] bg-[#141414]/90 flex items-center justify-center gap-2 text-xs text-white/55">
               <Loader2 className="size-4 animate-spin" />
               <span>Searching players...</span>
             </div>
           ) : !playerQuery.trim() ? (
-            <div className="py-14 rounded-xl bg-[#141414]/90 border border-white/[0.08] flex flex-col items-center justify-center gap-2 text-center">
+            <div className="py-14 rounded-[6px] bg-[#141414]/90 flex flex-col items-center justify-center gap-2 text-center">
               <Search className="size-6 text-white/30" />
               <p className="text-xs text-white/55 m-0">
                 Type a username above to find and add players.
               </p>
             </div>
           ) : playerResults.length === 0 ? (
-            <div className="py-14 rounded-xl bg-[#141414]/90 border border-white/[0.08] flex flex-col items-center justify-center gap-2 text-center">
+            <div className="py-14 rounded-[6px] bg-[#141414]/90 flex flex-col items-center justify-center gap-2 text-center">
               <Users className="size-6 text-white/30" />
               <p className="text-xs text-white/55 m-0">
                 No players found matching "{playerQuery.trim()}".
@@ -397,10 +397,10 @@ export function Friends() {
                 return (
                   <div
                     key={p.auth_uid || p.id}
-                    className="p-3.5 rounded-xl bg-[#141414]/90 border border-white/[0.08] flex items-center justify-between gap-3"
+                    className="p-3.5 rounded-[6px] bg-[#141414]/90 flex items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="size-14 rounded-full bg-[#1c1c1c] border border-white/[0.08] overflow-hidden shrink-0">
+                      <div className="size-14 rounded-full bg-[#1c1c1c] overflow-hidden shrink-0">
                         <PlayerModel3D mode="headshot" className="w-full h-full" />
                       </div>
                       <div className="min-w-0">

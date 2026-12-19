@@ -454,7 +454,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
                 <button
                   type="button"
                   onClick={() => handlePlay(currentGame.id)}
-                  className="h-8 px-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-xs font-semibold text-white/85 flex items-center gap-1.5 cursor-pointer border-none transition-colors"
+                  className="h-8 px-3 rounded-[5px] bg-white/[0.06] hover:bg-white/[0.12] text-xs font-semibold text-white/85 flex items-center gap-1.5 cursor-pointer border-none transition-colors"
                 >
                   <RefreshCw className="size-3.5" />
                   <span>Join Server</span>
@@ -462,7 +462,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
               </div>
               {activePlayers > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                  <div className="rounded-xl bg-[#1c1c1c] border border-white/[0.06] p-4 flex flex-col gap-3">
+                  <div className="rounded-[6px] bg-[#1c1c1c] p-4 flex flex-col gap-3">
                     <div className="grid grid-cols-3 gap-2.5">
                       {activeSessions.slice(0, 5).map((player) => (
                         <div
@@ -486,7 +486,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
                       <button
                         type="button"
                         onClick={() => handlePlay(currentGame.id)}
-                        className="flex-1 h-8 rounded-lg bg-[#02b070] hover:bg-[#009b62] text-xs font-bold text-white cursor-pointer border-none transition-colors"
+                        className="flex-1 h-8 rounded-[4px] novelo-btn-green text-xs font-bold text-white cursor-pointer transition-all"
                       >
                         Join
                       </button>
@@ -498,7 +498,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
                           setCopiedServerId(true)
                           window.setTimeout(() => setCopiedServerId(false), 1800)
                         }}
-                        className="h-8 px-3.5 rounded-lg bg-white/[0.08] hover:bg-white/[0.14] text-xs font-semibold text-white/90 cursor-pointer border-none transition-colors"
+                        className="h-8 px-3.5 rounded-[5px] bg-white/[0.08] hover:bg-white/[0.14] text-xs font-semibold text-white/90 cursor-pointer border-none transition-colors"
                       >
                         {copiedServerId ? 'Copied' : 'Share'}
                       </button>
@@ -509,7 +509,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
                   </div>
                 </div>
               ) : (
-                <div className="py-10 rounded-xl bg-[#1c1c1c]/60 border border-white/[0.05] flex flex-col items-center justify-center gap-2 text-center">
+                <div className="py-10 rounded-[6px] bg-[#1c1c1c]/60 flex flex-col items-center justify-center gap-2 text-center">
                   <Users className="size-6 text-white/30" />
                   <p className="text-xs font-medium text-white/55 m-0">
                     No active servers right now. Press Play above to start a server.
@@ -522,7 +522,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
           {activeTab === 'Store' && (
             <div className="flex flex-col gap-3">
               <h3 className="text-sm font-bold text-white m-0">Store</h3>
-              <div className="py-10 rounded-xl bg-[#1c1c1c]/60 border border-white/[0.05] flex flex-col items-center justify-center gap-2 text-center">
+              <div className="py-10 rounded-[6px] bg-[#1c1c1c]/60 flex flex-col items-center justify-center gap-2 text-center">
                 <ShoppingBag className="size-6 text-white/30" />
                 <p className="text-xs font-medium text-white/55 m-0">
                   This experience does not have any passes or store items yet.
@@ -539,14 +539,14 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
                   Loading recommended experiences...
                 </div>
               ) : recommended.length === 0 ? (
-                <div className="py-10 rounded-xl bg-[#1c1c1c]/60 border border-white/[0.05] flex flex-col items-center justify-center gap-2 text-center">
+                <div className="py-10 rounded-[6px] bg-[#1c1c1c]/60 flex flex-col items-center justify-center gap-2 text-center">
                   <Gamepad2 className="size-6 text-white/30" />
                   <p className="text-xs font-medium text-white/55 m-0">
                     No other public experiences available yet.
                   </p>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                   {recommended.map((rec) => (
                     <button
                       key={rec.id}
@@ -555,22 +555,22 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
                         setCurrentGame(rec)
                         setActiveTab('Servers')
                       }}
-                      className="rounded-xl overflow-hidden bg-[#1c1c1c] border border-white/[0.06] hover:border-white/20 transition-all flex flex-col text-left cursor-pointer p-0 group"
+                      className="flex flex-col text-left cursor-pointer p-0 bg-transparent border-none outline-none focus:outline-none group"
                     >
-                      <div className="aspect-[16/9] w-full bg-black/50 flex items-center justify-center overflow-hidden">
+                      <div className="aspect-[16/9] w-full rounded-[6px] bg-[#1c1c1c] flex items-center justify-center overflow-hidden">
                         {rec.thumbnail ? (
                           <img
                             src={rec.thumbnail}
                             alt={rec.name}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                           />
                         ) : (
                           <Gamepad2 className="size-7 text-white/30" />
                         )}
                       </div>
-                      <div className="p-2.5 flex flex-col gap-1">
-                        <span className="text-xs font-bold text-white truncate">{rec.name}</span>
-                        <span className="text-[10px] text-white/45 truncate">by {rec.creator}</span>
+                      <div className="mt-2 px-0.5 flex flex-col gap-0.5 w-full">
+                        <span className="text-[13px] font-semibold text-white truncate leading-snug">{rec.name}</span>
+                        <span className="text-[11.5px] font-medium text-white/50 truncate">{rec.creator}</span>
                       </div>
                     </button>
                   ))}

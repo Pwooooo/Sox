@@ -299,7 +299,7 @@ export function Forum() {
         </button>
 
         {/* Thread Title Header Card */}
-        <div className="rounded-xl bg-[#141414] border border-white/[0.07] px-5 py-4 flex flex-col gap-2">
+        <div className="rounded-[6px] bg-[#141414] px-5 py-4 flex flex-col gap-2">
           <h1 className="text-lg md:text-xl font-bold text-white tracking-tight">
             {activeThread.title}
           </h1>
@@ -546,7 +546,7 @@ export function Forum() {
                     {childReplies.map((child) => (
                       <div
                         key={child.id}
-                        className="p-3 rounded-xl bg-[#141414] border border-white/[0.06] flex gap-3"
+                        className="p-3 rounded-[6px] bg-[#141414] flex gap-3"
                       >
                         {renderAvatar(child.author, 'size-8')}
                         <div className="flex-1 min-w-0 flex flex-col gap-1">
@@ -571,7 +571,7 @@ export function Forum() {
           {/* Bottom Reply Composer */}
           <form
             onSubmit={handlePostReply}
-            className="mt-4 rounded-xl bg-[#141414] border border-white/[0.08] p-3 flex flex-col gap-2.5"
+            className="mt-4 rounded-[6px] bg-[#141414] p-3 flex flex-col gap-2.5"
           >
             {replyTarget && (
               <div className="flex items-center justify-between text-[11px] text-white/60 px-1">
@@ -643,7 +643,7 @@ export function Forum() {
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
                 className={cn(
-                  'px-3.5 h-9 rounded-[10px] text-xs font-semibold shrink-0 transition-all duration-150 cursor-pointer border-none outline-none select-none active:scale-[0.97]',
+                  'px-3.5 h-8 rounded-[5px] text-xs font-semibold shrink-0 transition-all duration-150 cursor-pointer border-none outline-none select-none active:scale-[0.97]',
                   isActive
                     ? 'bg-white/[0.08] backdrop-blur-sm text-white font-bold shadow-xs'
                     : 'bg-transparent text-white/50 hover:text-white hover:bg-white/[0.03]'
@@ -669,8 +669,8 @@ export function Forum() {
 
       {/* Threads List */}
       {filteredThreads.length === 0 ? (
-        <div className="rounded-2xl bg-[#141414]/90 border border-white/[0.06] p-12 flex flex-col items-center justify-center text-center gap-3">
-          <div className="size-12 rounded-2xl bg-white/[0.05] flex items-center justify-center text-white/40">
+        <div className="rounded-[6px] bg-[#141414]/90 p-12 flex flex-col items-center justify-center text-center gap-3">
+          <div className="size-12 rounded-[6px] bg-white/[0.05] flex items-center justify-center text-white/40">
             <MessagesSquare className="size-6" />
           </div>
           <div>
@@ -695,7 +695,7 @@ export function Forum() {
             <div
               key={thread.id}
               onClick={() => handleOpenThread(thread.id)}
-              className="p-4 rounded-2xl bg-[#141414]/90 hover:bg-[#1c1c1c] border border-white/10 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer group"
+              className="p-4 rounded-[6px] bg-[#141414]/90 hover:bg-[#1c1c1c] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer group"
             >
               <div className="flex items-start gap-3 flex-1 min-w-0">
                 {thread.isPinned && (

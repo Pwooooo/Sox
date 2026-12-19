@@ -368,7 +368,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`h-8 px-3.5 rounded-[10px] text-xs font-semibold tracking-tight transition-all duration-150 cursor-pointer border-none outline-none select-none active:scale-[0.97] flex items-center justify-center shrink-0 ${
+                className={`h-8 px-3.5 rounded-[5px] text-xs font-semibold tracking-tight transition-all duration-150 cursor-pointer border-none outline-none select-none active:scale-[0.97] flex items-center justify-center shrink-0 ${
                   isActive
                     ? 'bg-white/[0.08] backdrop-blur-xs text-white font-bold shadow-xs'
                     : 'bg-transparent text-white/50 hover:text-white hover:bg-white/[0.04]'
@@ -385,7 +385,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
       {activeTab === 'About' && (
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
           {/* Left Column: 3D Full-Body Character Card */}
-          <div className="md:col-span-4 rounded-2xl bg-[#141414] border border-white/[0.05] p-4 flex flex-col items-center justify-center h-[400px] shadow-xl relative overflow-hidden">
+          <div className="md:col-span-4 rounded-[6px] bg-[#141414] p-4 flex flex-col items-center justify-center h-[400px] relative overflow-hidden">
             {/* Ground Ambient Glow */}
             <div className="absolute bottom-8 w-44 h-8 bg-black/80 rounded-full blur-md pointer-events-none" />
             <PlayerModel3D
@@ -398,7 +398,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
           </div>
 
           {/* Right Column: Game Showcase Card */}
-          <div className="md:col-span-8 rounded-2xl bg-[#141414] border border-white/[0.05] p-5 flex flex-col gap-4 shadow-xl">
+          <div className="md:col-span-8 rounded-[6px] bg-[#141414] p-5 flex flex-col gap-4">
             {/* Title with Arrow */}
             <div
               onClick={() => setActiveTab('Games')}
@@ -410,7 +410,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
 
             {/* Showcase Cards Grid */}
             {projects.length === 0 ? (
-              <div className="py-10 rounded-xl bg-[#1c1c1c]/50 border border-white/[0.04] flex flex-col items-center justify-center gap-2 text-center">
+              <div className="py-10 rounded-[6px] bg-[#1c1c1c]/50 flex flex-col items-center justify-center gap-2 text-center">
                 <Gamepad2 className="size-7 text-white/30" />
                 <span className="text-xs font-medium text-white/50">
                   No public experiences yet.
@@ -437,7 +437,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
         <div className="flex flex-col gap-4">
           <h3 className="text-sm font-bold text-white tracking-tight">Created Experiences</h3>
           {projects.length === 0 ? (
-            <div className="py-12 rounded-xl bg-[#1c1c1c]/50 border border-white/[0.04] flex flex-col items-center justify-center gap-2 text-center">
+            <div className="py-12 rounded-[6px] bg-[#1c1c1c]/50 flex flex-col items-center justify-center gap-2 text-center">
               <Gamepad2 className="size-7 text-white/30" />
               <span className="text-xs font-medium text-white/50">
                 No public experiences yet.
@@ -478,7 +478,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
             if (e.target === e.currentTarget) setEditOpen(false)
           }}
         >
-          <div className="w-full max-w-[480px] rounded-2xl bg-[#141414] border border-white/[0.08] overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.85)] flex flex-col">
+          <div className="w-full max-w-[480px] rounded-[6px] bg-[#141414] overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.85)] flex flex-col">
             {/* Modal Header */}
             <div className="px-5 pt-4 pb-2 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -497,7 +497,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
 
             {/* Live Banner + Avatar Preview */}
             <div className="px-5 py-2">
-              <div className="rounded-xl overflow-hidden bg-[#101010]">
+              <div className="rounded-[6px] overflow-hidden bg-[#101010]">
                 <div
                   className="h-20 w-full relative overflow-hidden bg-[#141414]"
                   style={

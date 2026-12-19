@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { Eye, EyeOff, Check, User, Mail, Lock, Calendar } from 'lucide-react'
+import { Eye, EyeOff, Check, User, Mail, Lock, Calendar, ZoomOut } from 'lucide-react'
 import { useAuth, validateUsername } from '@/lib/auth'
-import { Auth3DBackground } from '@/components/Auth3DBackground'
+import { NovelianDeskScene } from '@/components/NovelianDeskScene'
 
 interface AuthModalProps {
   mode?: 'both' | 'login-only'
@@ -46,6 +46,7 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
   const [resending, setResending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [info, setInfo] = useState<string | null>(null)
+  const [monitorZoomed, setMonitorZoomed] = useState(false)
 
   const resendEmailTarget = email.trim() || (identifier.includes('@') ? identifier.trim() : '')
   const handleResend = async () => {
@@ -132,21 +133,50 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
   ]
 
   return (
-    <div className="min-h-screen w-full bg-[#070709] text-white select-none flex items-center justify-center p-4 md:p-6 relative overflow-hidden isolate">
-      {/* Live 3D Three.js World Background */}
-      <Auth3DBackground />
+    <div
+      onClick={(e) => {
+        if (e.target === e.currentTarget && monitorZoomed) setMonitorZoomed(false)
+      }}
+      className="min-h-screen w-full bg-[#090b0f] text-white select-none flex items-center justify-center p-4 md:p-6 relative overflow-hidden isolate"
+    >
+      {/* Live 3D POV Novelian Desk & Keyboard-Mashing Scene */}
+      <NovelianDeskScene zoomed={monitorZoomed} />
 
-      {/* Soft Vignette */}
+      {/* Soft Room Vignette */}
       <div
         className="fixed inset-0 z-[1] pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle at center, rgba(14,10,16,0.02) 35%, rgba(14,10,16,0.28) 100%)',
+            'radial-gradient(circle at center, rgba(9,11,15,0.0) 40%, rgba(9,11,15,0.5) 100%)',
         }}
       />
 
-      {/* Frosted Glass Card with Top Specular Edge */}
-      <div className="w-full max-w-[460px] relative z-10 rounded-3xl bg-[#141c15]/68 backdrop-blur-2xl border border-[#ffe0aa]/[0.12] shadow-[0_32px_100px_rgba(0,0,0,0.78)] p-7 md:p-8 overflow-hidden">
+      {/* Zoom-out pill when focused on the monitor */}
+      {monitorZoomed && (
+        <button
+          type="button"
+          onClick={() => setMonitorZoomed(false)}
+          className="fixed top-4 right-4 z-30 h-8 px-3 rounded-[5px] bg-[#141414]/85 hover:bg-[#1c1c1c] text-xs font-medium text-white/80 hover:text-white flex items-center gap-1.5 cursor-pointer border-none backdrop-blur-sm transition-colors"
+        >
+          <ZoomOut className="size-3.5" />
+          <span>Zoom out</span>
+        </button>
+      )}
+
+      {/* PC Monitor Frame containing the Signup/Login Window */}
+      <div
+        onClick={() => {
+          if (!monitorZoomed) setMonitorZoomed(true)
+        }}
+        className={`relative z-10 w-full max-w-[460px] transition-all duration-500 ease-out ${
+          monitorZoomed
+            ? 'scale-[1.03] -translate-y-1 cursor-default'
+            : 'scale-[0.82] -translate-y-[8vh] sm:-translate-y-[9vh] cursor-pointer hover:scale-[0.84]'
+        }`}
+      >
+        <div className="p-2.5 pb-4 rounded-[10px] bg-[#121418] shadow-[0_32px_90px_rgba(0,0,0,0.85),0_0_55px_rgba(148,185,255,0.08)]">
+          {/* Monitor Screen */}
+          <div className="w-full relative rounded-[6px] bg-[#141414]/95 p-6 md:p-7 overflow-hidden">
         {/* Firewatch-Style Layered Paper-Cut Sunset Forest Backdrop */}
         <div
           className="absolute inset-0 pointer-events-none overflow-hidden"
@@ -544,7 +574,7 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="mt-2 h-10 w-full rounded-xl bg-white/95 hover:bg-white disabled:opacity-50 text-[#0c0d10] font-bold text-xs cursor-pointer border-none transition-all shadow-[0_8px_24px_rgba(255,255,255,0.14)] active:scale-[0.99]"
+            className="novelo-btn-white mt-2 h-10 w-full disabled:opacity-50 font-semibold text-xs cursor-pointer transition-all active:scale-[0.99]"
           >
             {submitting
               ? 'Please wait...'
@@ -572,6 +602,21 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
             </p>
           )}
         </form>
+          </div>
+
+          {/* Monitor bottom chin + power LED */}
+          <div className="mt-2.5 flex items-center justify-between px-1.5">
+            <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-white/25">
+              NOVELO
+            </span>
+            <div className="flex items-center gap-2">
+              {!monitorZoomed && (
+                <span className="text-[10px] text-white/40">Click monitor to zoom in</span>
+              )}
+              <span className="size-1.5 rounded-full bg-[#02b070] shadow-[0_0_6px_rgba(2,176,112,0.85)]" />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )

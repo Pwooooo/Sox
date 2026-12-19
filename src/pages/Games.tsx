@@ -1,10 +1,11 @@
 import { useState, useMemo, useEffect } from 'react'
-import { Search } from 'lucide-react'
+import { Search, Play, ChevronLeft, ChevronRight, ThumbsUp, Sparkles } from 'lucide-react'
 import { GameCard } from '@/components/GameCard'
 import { GameDetailModal } from '@/components/GameDetailModal'
 import type { GameDetailData } from '@/data/homeGames'
 import { cn } from '@/lib/utils'
 import { fetchPublicExperiences } from '@/lib/supabase'
+import { getGameStats } from '@/lib/gameStats'
 
 const CATEGORIES = [
   { id: 'all', label: 'All Experiences' },
@@ -21,6 +22,7 @@ export function Games() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedGame, setSelectedGame] = useState<GameDetailData | null>(null)
   const [allGames, setAllGames] = useState<GameDetailData[]>([])
+  const [featuredIndex, setFeaturedIndex] = useState(0)
 
   useEffect(() => {
     let cancelled = false
@@ -143,16 +145,29 @@ export function Games() {
     })
   }, [allGames, searchQuery, selectedCategory])
 
+  const featuredGames = useMemo(() => allGames.slice(0, 6), [allGames])
+  const safeFeaturedIndex = featuredGames.length > 0 ? featuredIndex % featuredGames.length : 0
+  const featuredGame = featuredGames[safeFeaturedIndex] || null
+  const featuredStats = useMemo(() => {
+    if (!featuredGame) return { likePercent: 0, visits: 0 }
+    const s = getGameStats(featuredGame.id)
+    const total = s.likes + s.dislikes
+    return {
+      likePercent: total > 0 ? Math.round((s.likes / total) * 100) : 0,
+      visits: s.visits,
+    }
+  }, [featuredGame])
+
   return (
     <div className="p-4 md:p-6 lg:p-7 flex flex-col gap-6 max-w-[1700px]">
       {/* Header & Search */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight">
-            Discover Experiences
+            Games
           </h1>
           <p className="text-xs md:text-sm text-white/50 mt-0.5">
-            Explore millions of immersive community-built games on Novelo
+            Community-built experiences on Novelo
           </p>
         </div>
 
@@ -171,7 +186,134 @@ export function Games() {
         </div>
       </div>
 
-      {/* Category Filter Pills (Soft, semi-transparent highlight letting background drift through) */}
+      {/* Featured Spotlight Hero (full-bleed ambient banner) */}
+      {featuredGame && !searchQuery && selectedCategory === 'all' && (
+        <section className="flex flex-col gap-3">
+          <div className="relative w-full h-[260px] md:h-[320px] lg:h-[360px] rounded-[6px] overflow-hidden bg-[#141414]">
+            {featuredGame.thumbnail ? (
+              <img
+                src={featuredGame.thumbnail}
+                alt={featuredGame.name}
+                className="absolute inset-0 w-full h-full object-cover transition-all duration-500"
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center bg-[#141414]">
+                <Sparkles className="size-12 text-white/15" />
+              </div>
+            )}
+
+            {/* Ambient gradient overlay for crisp legibility */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/35 to-transparent" />
+
+            {/* Top-right carousel arrows */}
+            {featuredGames.length > 1 && (
+              <div className="absolute top-4 right-4 flex items-center gap-1.5 z-10">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFeaturedIndex((prev) => (prev - 1 + featuredGames.length) % featuredGames.length)
+                  }
+                  aria-label="Previous featured game"
+                  className="size-8 rounded-[5px] bg-black/45 hover:bg-black/70 text-white/80 hover:text-white flex items-center justify-center cursor-pointer border-none transition-colors"
+                >
+                  <ChevronLeft className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFeaturedIndex((prev) => (prev + 1) % featuredGames.length)}
+                  aria-label="Next featured game"
+                  className="size-8 rounded-[5px] bg-black/45 hover:bg-black/70 text-white/80 hover:text-white flex items-center justify-center cursor-pointer border-none transition-colors"
+                >
+                  <ChevronRight className="size-4" />
+                </button>
+              </div>
+            )}
+
+            {/* Bottom content row */}
+            <div className="relative z-10 h-full p-5 md:p-7 flex flex-col md:flex-row md:items-end justify-between gap-5">
+              <div className="flex flex-col gap-2.5 max-w-xl">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-white/60">
+                  Spotlight
+                </span>
+                <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight leading-none m-0">
+                  {featuredGame.name}
+                </h2>
+                <p className="text-xs md:text-sm text-white/70 line-clamp-2 m-0">
+                  {featuredGame.description || 'Created in Novelo Studio.'}
+                </p>
+
+                <div className="flex items-center gap-3 text-xs font-medium text-white/70 tabular-numbers">
+                  <span>By {featuredGame.creator}</span>
+                  <span className="text-white/30">•</span>
+                  <span className="flex items-center gap-1">
+                    <Play className="size-3 fill-current" />
+                    {featuredStats.visits.toLocaleString()} plays
+                  </span>
+                  <span className="text-white/30">•</span>
+                  <span
+                    className={cn(
+                      'flex items-center gap-1',
+                      featuredStats.likePercent < 60 ? 'text-[#ef4444]' : 'text-[#02b070]'
+                    )}
+                  >
+                    <ThumbsUp className="size-3 fill-current" />
+                    {featuredStats.likePercent}% liked
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedGame(featuredGame)}
+                    className="h-9 px-5 rounded-[4px] novelo-btn-green text-xs md:text-sm font-semibold text-white flex items-center gap-2 cursor-pointer transition-all"
+                  >
+                    <Play className="size-3.5 fill-current" />
+                    <span>Play</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedGame(featuredGame)}
+                    className="h-9 px-4 rounded-[5px] bg-white/[0.1] hover:bg-white/[0.16] text-xs md:text-sm font-medium text-white cursor-pointer border-none transition-colors"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+
+              {/* Compact thumbnail selector strip */}
+              {featuredGames.length > 1 && (
+                <div className="hidden lg:flex items-center gap-2 shrink-0">
+                  {featuredGames.map((g, idx) => {
+                    const active = idx === safeFeaturedIndex
+                    return (
+                      <button
+                        key={g.id}
+                        type="button"
+                        onClick={() => setFeaturedIndex(idx)}
+                        className={cn(
+                          'w-24 aspect-[16/9] rounded-[5px] overflow-hidden bg-[#1c1c1c] cursor-pointer p-0 border-none transition-all',
+                          active ? 'opacity-100 scale-[1.04]' : 'opacity-45 hover:opacity-80'
+                        )}
+                      >
+                        {g.thumbnail ? (
+                          <img src={g.thumbnail} alt={g.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-[#141414]">
+                            <Sparkles className="size-4 text-white/25" />
+                          </div>
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Category Filter Pills */}
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" style={{ scrollbarWidth: 'none' }}>
         {CATEGORIES.map((cat) => {
           const isActive = selectedCategory === cat.id
@@ -180,10 +322,10 @@ export function Games() {
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
               className={cn(
-                "group flex items-center px-3.5 h-9 rounded-[10px] text-xs font-semibold shrink-0 cursor-pointer transition-all duration-150 border-none outline-none select-none active:scale-[0.97]",
+                "group flex items-center px-3.5 h-8 rounded-[5px] text-xs font-semibold shrink-0 cursor-pointer transition-all duration-150 border-none outline-none select-none active:scale-[0.97]",
                 isActive
-                  ? "bg-white/[0.08] backdrop-blur-sm text-white font-bold shadow-xs"
-                  : "bg-transparent text-white/50 hover:text-white hover:bg-white/[0.03]"
+                  ? "bg-white/[0.1] text-white font-bold"
+                  : "bg-transparent text-white/50 hover:text-white hover:bg-white/[0.04]"
               )}
             >
               <span className="tracking-tight">{cat.label}</span>
@@ -220,7 +362,7 @@ export function Games() {
       {/* Empty State */}
       {filteredGames.length === 0 && (
         <div className="py-16 flex flex-col items-center justify-center text-center gap-3">
-          <div className="size-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white/40">
+          <div className="size-16 rounded-[6px] bg-[#141414] flex items-center justify-center text-white/40">
             <Search className="size-8 stroke-[1.5]" />
           </div>
           <h3 className="text-base font-bold text-white">No experiences found</h3>

@@ -395,7 +395,7 @@ export function Trade() {
       )}
 
       {/* Main Trade Window (Seamless dark surface matching image 5) */}
-      <div className="flex flex-col md:flex-row rounded-2xl bg-[#141414] overflow-hidden shadow-2xl min-h-[680px]">
+      <div className="flex flex-col md:flex-row rounded-[6px] bg-[#141414] overflow-hidden shadow-2xl min-h-[680px]">
         {/* Left Column: Trades List */}
         <div className="w-full md:w-80 lg:w-84 bg-[#141414] flex flex-col shrink-0">
           {/* Header */}
@@ -755,7 +755,7 @@ export function Trade() {
       {/* SEND TRADE REQUEST / COUNTER MODAL (Borderless dark aesthetic matching Image 5) */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-          <div className="w-full max-w-3xl bg-[#141414] rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[92vh]">
+          <div className="w-full max-w-3xl bg-[#141414] rounded-[6px] shadow-2xl flex flex-col overflow-hidden max-h-[92vh]">
             {/* Modal Header */}
             <div className="p-4 sm:p-5 flex items-center justify-between">
               <div>
@@ -773,7 +773,7 @@ export function Trade() {
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="size-8 rounded-[6px] bg-white/[0.06] hover:bg-white/[0.12] text-white/70 hover:text-white flex items-center justify-center cursor-pointer border-none transition-colors"
+                className="size-8 rounded-[5px] bg-transparent hover:bg-white/[0.08] text-white/70 hover:text-white flex items-center justify-center cursor-pointer border-none transition-colors"
               >
                 <X className="size-4" />
               </button>
@@ -868,7 +868,7 @@ export function Trade() {
               {/* Two Column Offer Section (Giving & Receiving) */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Your Offer */}
-                <div className="flex flex-col gap-3 p-4 rounded-xl bg-[#1c1c1c] relative">
+                <div className="flex flex-col gap-3 p-4 rounded-[6px] bg-[#1c1c1c] relative">
                   <div className="flex items-center justify-between">
                     <div>
                       <h4 className="text-xs font-bold text-white uppercase tracking-wider">
@@ -892,7 +892,7 @@ export function Trade() {
                         /* Filled Slot (Square aspect ratio, perfectly scaled item matching Image 4 fix) */
                         <div
                           key={item.id}
-                          className="relative aspect-square w-full rounded-2xl bg-[#141414] p-1.5 flex flex-col items-center justify-between overflow-hidden group select-none"
+                          className="relative aspect-square w-full rounded-[6px] bg-[#141414] p-1.5 flex flex-col items-center justify-between overflow-hidden group select-none"
                         >
                           <button
                             onClick={() => removeGiveItem(item)}
@@ -917,7 +917,7 @@ export function Trade() {
                           onClick={() =>
                             setActiveDropdownSide(activeDropdownSide === 'give' ? null : 'give')
                           }
-                          className="aspect-square w-full rounded-2xl border border-dashed border-white/15 bg-[#141414]/60 hover:bg-white/[0.04] hover:border-white/30 flex items-center justify-center text-white/30 hover:text-white transition-all cursor-pointer border-none"
+                          className="aspect-square w-full rounded-[6px] bg-[#141414] hover:bg-[#222222] flex items-center justify-center text-white/30 hover:text-white transition-all cursor-pointer border-none"
                           title="Click to add item from inventory"
                         >
                           <Plus className="size-5" />
@@ -996,7 +996,7 @@ export function Trade() {
                 </div>
 
                 {/* Their Offer */}
-                <div className="flex flex-col gap-3 p-4 rounded-xl bg-[#1c1c1c] relative">
+                <div className="flex flex-col gap-3 p-4 rounded-[6px] bg-[#1c1c1c] relative">
                   <div className="flex items-center justify-between">
                     <div>
                       <h4 className="text-xs font-bold text-white uppercase tracking-wider">
@@ -1020,7 +1020,7 @@ export function Trade() {
                         /* Filled Slot (Square aspect ratio, perfectly scaled item matching Image 4 fix) */
                         <div
                           key={item.id}
-                          className="relative aspect-square w-full rounded-2xl bg-[#141414] p-1.5 flex flex-col items-center justify-between overflow-hidden group select-none"
+                          className="relative aspect-square w-full rounded-[6px] bg-[#141414] p-1.5 flex flex-col items-center justify-between overflow-hidden group select-none"
                         >
                           <button
                             onClick={() => removeReceiveItem(item)}
@@ -1045,7 +1045,7 @@ export function Trade() {
                           onClick={() =>
                             setActiveDropdownSide(activeDropdownSide === 'receive' ? null : 'receive')
                           }
-                          className="aspect-square w-full rounded-2xl border border-dashed border-white/15 bg-[#141414]/60 hover:bg-white/[0.04] hover:border-white/30 flex items-center justify-center text-white/30 hover:text-white transition-all cursor-pointer border-none"
+                          className="aspect-square w-full rounded-[6px] bg-[#141414] hover:bg-[#222222] flex items-center justify-center text-white/30 hover:text-white transition-all cursor-pointer border-none"
                           title="Click to add item from partner"
                         >
                           <Plus className="size-5" />
@@ -1125,7 +1125,7 @@ export function Trade() {
               </div>
 
               {/* Trade Balance Indicator (Plain text red/green without background, SafeTrade text removed) */}
-              <div className="p-3 rounded-xl bg-[#1c1c1c] flex items-center justify-between flex-wrap gap-2">
+              <div className="p-3 rounded-[6px] bg-[#1c1c1c] flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-semibold text-white/60">Difference:</span>
                   {modalDiff > 0 ? (

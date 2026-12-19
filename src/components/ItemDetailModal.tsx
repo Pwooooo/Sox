@@ -87,6 +87,7 @@ export function ItemDetailModal({
   const [giftRecipient, setGiftRecipient] = useState('')
   const [giftMatches, setGiftMatches] = useState<UserProfile[]>([])
   const [giftSearching, setGiftSearching] = useState(false)
+  const [confirmBuyOpen, setConfirmBuyOpen] = useState(false)
   const [statusMsg, setStatusMsg] = useState<{ text: string; error?: boolean } | null>(null)
   const discoverRef = useRef<HTMLDivElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
@@ -215,6 +216,11 @@ export function ItemDetailModal({
     : item.clothing
 
   const handleBuyClick = () => {
+    setConfirmBuyOpen(true)
+  }
+
+  const handleConfirmBuy = () => {
+    setConfirmBuyOpen(false)
     const balance = loadNovluxBalance()
     if (balance < item.price) {
       setStatusMsg({
@@ -300,7 +306,7 @@ export function ItemDetailModal({
         {/* Top 2-Column Item Detail */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
           {/* Left: 3D / 2D Preview Card */}
-          <div className="md:col-span-5 relative rounded-xl bg-[#1c1c1c]/85 border border-white/[0.06] aspect-square overflow-hidden flex items-center justify-center">
+          <div className="md:col-span-5 relative rounded-[6px] bg-[#141414] aspect-square overflow-hidden flex items-center justify-center">
             <PlayerModel3D
               mode="full"
               interactive={!is2D}
@@ -317,10 +323,10 @@ export function ItemDetailModal({
               <button
                 type="button"
                 onClick={() => setIsTryOn((v) => !v)}
-                className={`h-8 px-3 rounded-[8px] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+                className={`h-8 px-3 rounded-[5px] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
                   isTryOn
-                    ? 'bg-white text-black border border-white'
-                    : 'bg-[#141414]/85 hover:bg-[#1c1c1c] text-white/85 hover:text-white border border-white/10 backdrop-blur-xs'
+                    ? 'novelo-btn-white'
+                    : 'bg-[#1c1c1c] hover:bg-[#222222] text-white/85 hover:text-white border-none'
                 }`}
               >
                 <Shirt className="size-3.5" />
@@ -329,7 +335,7 @@ export function ItemDetailModal({
               <button
                 type="button"
                 onClick={() => setIs2D((v) => !v)}
-                className="h-8 px-2.5 rounded-[8px] bg-[#141414]/85 hover:bg-[#1c1c1c] text-white/85 hover:text-white border border-white/10 text-xs font-bold cursor-pointer backdrop-blur-xs transition-all"
+                className="h-8 px-2.5 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] text-white/85 hover:text-white border-none text-xs font-bold cursor-pointer transition-all"
               >
                 {is2D ? '3D' : '2D'}
               </button>
@@ -396,7 +402,7 @@ export function ItemDetailModal({
                     type="button"
                     onClick={onClose}
                     title="Close"
-                    className="size-8 rounded-[8px] bg-[#1c1c1c] hover:bg-[#222222] border border-white/[0.08] text-white/60 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
+                    className="size-8 rounded-[5px] bg-transparent hover:bg-white/[0.08] border-none text-white/60 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <X className="size-4" />
                   </button>
@@ -433,10 +439,10 @@ export function ItemDetailModal({
                   <button
                     type="button"
                     onClick={() => handleVote('up')}
-                    className={`h-9 px-3 rounded-[8px] border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    className={`h-9 px-3 rounded-[5px] border-none text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                       liked === 'up'
-                        ? 'bg-white/[0.12] border-white/25 text-white'
-                        : 'bg-[#1c1c1c] hover:bg-[#222222] border-white/[0.08] text-white/75 hover:text-white'
+                        ? 'bg-[#222222] text-white'
+                        : 'bg-[#1c1c1c] hover:bg-[#222222] text-white/75 hover:text-white'
                     }`}
                   >
                     <ThumbsUp className="size-3.5" />
@@ -445,10 +451,10 @@ export function ItemDetailModal({
                   <button
                     type="button"
                     onClick={() => handleVote('down')}
-                    className={`h-9 px-3 rounded-[8px] border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    className={`h-9 px-3 rounded-[5px] border-none text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                       liked === 'down'
-                        ? 'bg-white/[0.12] border-white/25 text-white'
-                        : 'bg-[#1c1c1c] hover:bg-[#222222] border-white/[0.08] text-white/75 hover:text-white'
+                        ? 'bg-[#222222] text-white'
+                        : 'bg-[#1c1c1c] hover:bg-[#222222] text-white/75 hover:text-white'
                     }`}
                   >
                     <ThumbsDown className="size-3.5" />
@@ -463,10 +469,10 @@ export function ItemDetailModal({
                   <button
                     type="button"
                     onClick={handleToggleEquip}
-                    className={`flex-1 min-w-[180px] h-10 px-4 rounded-[10px] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer border-none transition-all active:scale-[0.98] ${
+                    className={`flex-1 min-w-[180px] h-10 px-4 rounded-[4px] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-[0.98] ${
                       isEquipped
-                        ? 'bg-white/[0.12] text-white hover:bg-white/[0.18]'
-                        : 'bg-white text-black hover:bg-neutral-200'
+                        ? 'bg-[#1c1c1c] text-white hover:bg-[#222222] border-none'
+                        : 'novelo-btn-white'
                     }`}
                   >
                     {isEquipped && <Check className="size-3.5 stroke-[2.5]" />}
@@ -476,7 +482,7 @@ export function ItemDetailModal({
                   <button
                     type="button"
                     onClick={handleBuyClick}
-                    className="flex-1 min-w-[180px] h-10 px-4 rounded-[10px] bg-[#02b070] hover:bg-[#009b62] text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer border-none transition-all active:scale-[0.98]"
+                    className="flex-1 min-w-[180px] h-10 px-4 rounded-[4px] novelo-btn-green text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-[0.98]"
                   >
                     <span>Buy for</span>
                     {item.price === 0 ? (
@@ -501,10 +507,10 @@ export function ItemDetailModal({
                       setGiftOpen((v) => !v)
                       setStatusMsg(null)
                     }}
-                    className={`h-10 px-3.5 rounded-[10px] border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    className={`h-10 px-3.5 rounded-[5px] border-none text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                       giftOpen
-                        ? 'bg-white/[0.12] border-white/25 text-white'
-                        : 'bg-[#1c1c1c] hover:bg-[#222222] border-white/[0.08] text-white/80 hover:text-white'
+                        ? 'bg-[#222222] text-white'
+                        : 'bg-[#1c1c1c] hover:bg-[#222222] text-white/80 hover:text-white'
                     }`}
                   >
                     <Gift className="size-3.5" />
@@ -513,10 +519,10 @@ export function ItemDetailModal({
                   <button
                     type="button"
                     onClick={handleToggleFavorite}
-                    className={`h-10 px-3.5 rounded-[10px] border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    className={`h-10 px-3.5 rounded-[5px] border-none text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                       favorited
-                        ? 'bg-white/[0.12] border-white/25 text-white'
-                        : 'bg-[#1c1c1c] hover:bg-[#222222] border-white/[0.08] text-white/80 hover:text-white'
+                        ? 'bg-[#222222] text-white'
+                        : 'bg-[#1c1c1c] hover:bg-[#222222] text-white/80 hover:text-white'
                     }`}
                   >
                     <Heart className={`size-3.5 ${favorited ? 'fill-current text-rose-400' : ''}`} />
@@ -525,8 +531,57 @@ export function ItemDetailModal({
                 </div>
               </div>
 
+              {confirmBuyOpen && (
+                <div
+                  onClick={() => setConfirmBuyOpen(false)}
+                  className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+                >
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="w-full max-w-sm rounded-[6px] bg-[#141414] p-5 shadow-2xl flex flex-col gap-4"
+                  >
+                    <div className="flex flex-col gap-1">
+                      <h3 className="text-base font-bold text-white m-0">Confirm Purchase</h3>
+                      <p className="text-xs text-white/70 m-0 leading-relaxed">
+                        Are you sure you want to buy{' '}
+                        <span className="font-semibold text-white">{item.name}</span> for{' '}
+                        {item.price === 0 ? (
+                          <span className="font-semibold text-white">Free</span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 font-bold text-white align-middle">
+                            <img
+                              src="/novelo-currency.png"
+                              alt="Novlux"
+                              className="size-3.5 object-contain shrink-0"
+                            />
+                            <span>{item.price.toLocaleString()}</span>
+                          </span>
+                        )}
+                        ?
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setConfirmBuyOpen(false)}
+                        className="h-9 px-4 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] text-xs font-semibold text-white/80 hover:text-white border-none cursor-pointer transition-colors"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleConfirmBuy}
+                        className="h-9 px-4 rounded-[4px] novelo-btn-green text-xs font-semibold text-white cursor-pointer transition-all"
+                      >
+                        Buy now
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {giftOpen && (
-                <div className="flex flex-col gap-2 p-2.5 rounded-[10px] bg-[#1c1c1c] border border-white/[0.08]">
+                <div className="flex flex-col gap-2 p-2.5 rounded-[6px] bg-[#1c1c1c]">
                   <form onSubmit={handleSendGift} className="flex items-center gap-2">
                     <input
                       type="text"
