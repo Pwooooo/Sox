@@ -233,7 +233,7 @@ export function Navbar({
             </button>
 
             {notificationsOpen && (
-              <div className="absolute right-0 mt-2.5 w-[340px] max-w-[calc(100vw-24px)] rounded-xl bg-[#141414] border border-white/10 shadow-[0_18px_48px_rgba(0,0,0,0.85)] overflow-hidden z-50">
+              <div className="absolute right-0 mt-2.5 w-[340px] max-w-[calc(100vw-24px)] rounded-[6px] bg-[#141414] border-none shadow-[0_18px_48px_rgba(0,0,0,0.85)] overflow-hidden z-50">
                 {/* Header */}
                 <div className="px-4 py-3 border-b border-white/[0.08] flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">

@@ -279,7 +279,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
               </button>
 
               {moreOpen && (
-                <div className="absolute right-0 top-full mt-1.5 z-50 min-w-[180px] rounded-[8px] bg-[#141414] border border-white/10 p-1 shadow-2xl flex flex-col gap-0.5 animate-in fade-in-50 zoom-in-95 duration-100">
+                <div className="absolute right-0 top-full mt-1.5 z-50 min-w-[180px] rounded-[6px] bg-[#141414] border-none p-1 shadow-2xl flex flex-col gap-0.5 animate-in fade-in-50 zoom-in-95 duration-100">
                   <button
                     type="button"
                     onClick={() => {
@@ -293,7 +293,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
                         setMoreOpen(false)
                       }, 900)
                     }}
-                    className="w-full px-2.5 py-1.5 rounded-[6px] flex items-center gap-2 text-xs font-semibold text-white/70 hover:text-white hover:bg-white/[0.04] transition-colors cursor-pointer border-none bg-transparent text-left"
+                    className="w-full px-2 py-1.5 rounded-[4px] flex items-center gap-2 text-xs font-medium text-white bg-transparent hover:bg-[#1c1c1c] transition-colors cursor-pointer border-none text-left whitespace-nowrap"
                   >
                     {copiedLink ? <Check className="size-3.5 text-emerald-400 shrink-0" /> : <Link2 className="size-3.5 shrink-0" />}
                     <span>{copiedLink ? 'Link Copied!' : 'Copy Profile Link'}</span>
@@ -307,7 +307,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
                           window.history.pushState({}, '', '/?tab=Avatar')
                           window.dispatchEvent(new PopStateEvent('popstate'))
                         }}
-                        className="w-full px-2.5 py-1.5 rounded-[6px] flex items-center gap-2 text-xs font-semibold text-white/70 hover:text-white hover:bg-white/[0.04] transition-colors cursor-pointer border-none bg-transparent text-left"
+                        className="w-full px-2 py-1.5 rounded-[4px] flex items-center gap-2 text-xs font-medium text-white bg-transparent hover:bg-[#1c1c1c] transition-colors cursor-pointer border-none text-left whitespace-nowrap"
                       >
                         <Sparkles className="size-3.5 shrink-0" />
                         <span>Customize Avatar</span>
@@ -319,7 +319,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
                           window.history.pushState({}, '', '/?tab=Friends')
                           window.dispatchEvent(new PopStateEvent('popstate'))
                         }}
-                        className="w-full px-2.5 py-1.5 rounded-[6px] flex items-center gap-2 text-xs font-semibold text-white/70 hover:text-white hover:bg-white/[0.04] transition-colors cursor-pointer border-none bg-transparent text-left"
+                        className="w-full px-2 py-1.5 rounded-[4px] flex items-center gap-2 text-xs font-medium text-white bg-transparent hover:bg-[#1c1c1c] transition-colors cursor-pointer border-none text-left whitespace-nowrap"
                       >
                         <UserPlus className="size-3.5 shrink-0" />
                         <span>Manage Friends</span>

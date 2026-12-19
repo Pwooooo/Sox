@@ -356,26 +356,26 @@ export function ItemDetailModal({
                       type="button"
                       onClick={() => setMenuOpen((v) => !v)}
                       title="More options"
-                      className={`size-8 rounded-[8px] border flex items-center justify-center cursor-pointer transition-colors ${
+                      className={`size-8 rounded-[6px] border-none flex items-center justify-center cursor-pointer transition-colors ${
                         menuOpen
-                          ? 'bg-[#222222] border-white/20 text-white'
-                          : 'bg-[#1c1c1c] hover:bg-[#222222] border-white/[0.08] text-white/60 hover:text-white'
+                          ? 'bg-[#222222] text-white'
+                          : 'bg-[#1c1c1c] hover:bg-[#222222] text-white/70 hover:text-white'
                       }`}
                     >
                       <MoreHorizontal className="size-4" />
                     </button>
 
                     {menuOpen && (
-                      <div className="absolute right-0 mt-1.5 w-40 rounded-[10px] bg-[#1c1c1c] border border-white/[0.1] shadow-xl p-1 z-30">
+                      <div className="absolute right-0 mt-1.5 w-40 rounded-[6px] bg-[#141414] border-none shadow-2xl p-1 flex flex-col gap-0.5 z-30">
                         <button
                           type="button"
                           onClick={handleCopyLink}
-                          className="w-full h-8 px-2.5 rounded-[7px] hover:bg-white/[0.08] text-xs font-medium text-white/85 hover:text-white flex items-center gap-2 cursor-pointer border-none bg-transparent transition-colors text-left"
+                          className="w-full px-2 py-1.5 rounded-[4px] bg-transparent hover:bg-[#1c1c1c] text-xs font-medium text-white flex items-center gap-2 cursor-pointer border-none transition-colors text-left whitespace-nowrap"
                         >
                           {copiedLink ? (
                             <Check className="size-3.5 text-[#02b070]" />
                           ) : (
-                            <Link2 className="size-3.5 text-white/60" />
+                            <Link2 className="size-3.5 text-white/80" />
                           )}
                           <span>{copiedLink ? 'Copied!' : 'Copy link'}</span>
                         </button>
@@ -383,9 +383,9 @@ export function ItemDetailModal({
                           <button
                             type="button"
                             onClick={handleDeleteItem}
-                            className="w-full h-8 px-2.5 rounded-[7px] hover:bg-white/[0.08] text-xs font-medium text-white/85 hover:text-white flex items-center gap-2 cursor-pointer border-none bg-transparent transition-colors text-left"
+                            className="w-full px-2 py-1.5 rounded-[4px] bg-transparent hover:bg-[#1c1c1c] text-xs font-medium text-white flex items-center gap-2 cursor-pointer border-none transition-colors text-left whitespace-nowrap"
                           >
-                            <Trash2 className="size-3.5 text-white/60" />
+                            <Trash2 className="size-3.5 text-white/80" />
                             <span>Delete item</span>
                           </button>
                         )}
