@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, ReactNode } from 'react'
+import { useState, useRef, useEffect, useLayoutEffect, ReactNode } from 'react'
 import { Check, ChevronsUpDown } from 'lucide-react'
 
 export interface DropdownOption<T extends string = string> {
@@ -27,7 +27,9 @@ export function CustomDropdown<T extends string = string>({
   placeholder = 'Select option',
 }: CustomDropdownProps<T>) {
   const [isOpen, setIsOpen] = useState(false)
+  const [alignRight, setAlignRight] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -39,6 +41,15 @@ export function CustomDropdown<T extends string = string>({
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
+  useLayoutEffect(() => {
+    if (!isOpen || !containerRef.current || !menuRef.current) return
+    const triggerRect = containerRef.current.getBoundingClientRect()
+    const menuWidth = menuRef.current.offsetWidth
+    const wouldOverflowRight = triggerRect.left + menuWidth > window.innerWidth - 12
+    const fitsOnLeft = triggerRect.right - menuWidth >= 12
+    setAlignRight(wouldOverflowRight && fitsOnLeft)
+  }, [isOpen, options])
+
   const selectedOption = options.find((opt) => opt.value === value)
   const hasAnyIcon = options.some((opt) => Boolean(opt.icon))
 
@@ -47,7 +58,10 @@ export function CustomDropdown<T extends string = string>({
       {/* Trigger Button */}
       <button
         type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() => {
+          setAlignRight(false)
+          setIsOpen((prev) => !prev)
+        }}
         className={`h-8.5 pl-3 pr-2.5 rounded-[6px] bg-[#141414] hover:bg-[#1c1c1c] border border-white/[0.1] flex items-center justify-between gap-2.5 text-xs font-semibold text-white cursor-pointer select-none transition-colors ${buttonClassName}`}
       >
         <span className="truncate">{selectedOption?.label || placeholder}</span>
@@ -57,7 +71,8 @@ export function CustomDropdown<T extends string = string>({
       {/* Dropdown Menu Popup */}
       {isOpen && (
         <div
-          className={`absolute left-0 top-full mt-1.5 z-50 min-w-full w-max max-w-xs rounded-[6px] bg-[#141414] border border-white/[0.1] p-1 shadow-2xl flex flex-col gap-0.5 animate-in fade-in-50 zoom-in-95 duration-100 ${menuClassName}`}
+          ref={menuRef}
+          className={`absolute ${alignRight ? 'right-0' : 'left-0'} top-full mt-1.5 z-50 min-w-full w-max max-w-[calc(100vw-24px)] rounded-[6px] bg-[#141414] border border-white/[0.1] p-1 shadow-2xl flex flex-col gap-0.5 animate-in fade-in-50 zoom-in-95 duration-100 ${menuClassName}`}
         >
           {options.map((option) => {
             const isSelected = option.value === value
@@ -69,7 +84,7 @@ export function CustomDropdown<T extends string = string>({
                   onChange(option.value)
                   setIsOpen(false)
                 }}
-                className="w-full px-2.5 py-2 rounded-[4px] flex items-center gap-2.5 text-[12.5px] font-medium text-white bg-transparent hover:bg-[#1c1c1c] transition-colors cursor-pointer border-none text-left"
+                className="w-full px-2.5 py-2 rounded-[4px] flex items-center gap-2.5 text-[12.5px] font-medium text-white bg-transparent hover:bg-[#1c1c1c] transition-colors cursor-pointer border-none text-left whitespace-nowrap"
               >
                 <div className="size-3.5 flex items-center justify-center shrink-0 text-white">
                   {isSelected ? (
