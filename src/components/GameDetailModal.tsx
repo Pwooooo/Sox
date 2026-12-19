@@ -215,16 +215,20 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
 
   return (
     <div className="fixed inset-0 z-30 pt-14 md:pl-[230px] bg-[#0b0b0e] overflow-y-auto no-scrollbar animate-in fade-in select-none">
-      <div className="relative w-full max-w-[780px] mx-auto px-5 py-6 md:px-7 md:py-7 flex flex-col gap-5 text-white">
+      <div className="relative w-full max-w-[1380px] mx-auto px-5 py-5 md:px-7 md:py-6 flex flex-col gap-4 text-white">
         {/* Close Button */}
         <button
           onClick={onClose}
           aria-label="Close"
-          className="self-end size-8 rounded-[8px] bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer border-none"
+          className="self-end size-8 rounded-[6px] bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer border-none"
         >
           <X className="size-4" />
         </button>
 
+        {/* Two-Column Layout: Game Details Left + Servers/Store/Recommended Right */}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
+          {/* Left Column: Media, Actions, Description, Specs */}
+          <div className="xl:col-span-7 flex flex-col gap-5 min-w-0">
         {/* Top Showcase: Media Left + Title & Actions Right */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
           {/* Left: Large Thumbnail */}
@@ -415,9 +419,10 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
             </button>
           </div>
         </div>
+          </div>
 
-        {/* Servers | Store | Recommended Tabs with Sliding Highlight */}
-        <div className="flex flex-col gap-4 pt-2">
+        {/* Right Column: Servers | Store | Recommended Tabs with Sliding Highlight */}
+        <div className="xl:col-span-5 flex flex-col gap-4 min-w-0">
           <div className="p-1.5 rounded-xl bg-white/[0.04]">
             <div className="relative grid grid-cols-3 gap-2">
               <div
@@ -578,6 +583,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
               )}
             </div>
           )}
+        </div>
         </div>
       </div>
     </div>
