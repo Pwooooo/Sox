@@ -348,7 +348,7 @@ export function InGameHud({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-2xl bg-[#111114] border border-white/10 p-4 flex flex-col gap-3 shadow-2xl"
+            className="w-full max-w-sm rounded-2xl bg-[#141414] border border-white/10 p-4 flex flex-col gap-3 shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -363,7 +363,7 @@ export function InGameHud({
                 <X className="size-4" />
               </button>
             </div>
-            <div className="h-80 rounded-xl bg-[#09090b] border border-white/[0.06] overflow-hidden">
+            <div className="h-80 rounded-xl bg-[#141414] border border-white/[0.06] overflow-hidden">
               <PlayerModel3D mode="full" interactive className="w-full h-full" />
             </div>
           </div>

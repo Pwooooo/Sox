@@ -395,9 +395,9 @@ export function Trade() {
       )}
 
       {/* Main Trade Window (Seamless dark surface matching image 5) */}
-      <div className="flex flex-col md:flex-row rounded-2xl bg-[#121214] overflow-hidden shadow-2xl min-h-[680px]">
+      <div className="flex flex-col md:flex-row rounded-2xl bg-[#141414] overflow-hidden shadow-2xl min-h-[680px]">
         {/* Left Column: Trades List */}
-        <div className="w-full md:w-80 lg:w-84 bg-[#141416] flex flex-col shrink-0">
+        <div className="w-full md:w-80 lg:w-84 bg-[#141414] flex flex-col shrink-0">
           {/* Header */}
           <div className="p-4 pb-3 flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
@@ -423,7 +423,7 @@ export function Trade() {
                   if (firstInCat) setSelectedTradeId(firstInCat.id)
                 }}
                 options={categoryOptions}
-                buttonClassName="h-8 pl-3 pr-2.5 rounded-[8px] bg-[#1c1c1f] hover:bg-[#242428] border-none text-xs"
+                buttonClassName="h-8 pl-3 pr-2.5 rounded-[8px] bg-[#1c1c1c] hover:bg-[#242428] border-none text-xs"
               />
 
               {/* How do I trade link */}
@@ -467,7 +467,7 @@ export function Trade() {
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="size-9 rounded-full bg-[#111113] overflow-hidden shrink-0">
+                      <div className="size-9 rounded-full bg-[#141414] overflow-hidden shrink-0">
                         <PlayerModel3D
                           mode="headshot"
                           interactive={false}
@@ -548,7 +548,7 @@ export function Trade() {
                   {activeTrade.receiveItems.map((item) => (
                     <div
                       key={item.id}
-                      className="group w-36 sm:w-40 rounded-[14px] p-3 flex flex-col justify-between cursor-pointer transition-colors duration-150 bg-[#121214] hover:bg-[#1c1c1f] select-none"
+                      className="group w-36 sm:w-40 rounded-[14px] p-3 flex flex-col justify-between cursor-pointer transition-colors duration-150 bg-[#141414] hover:bg-[#1c1c1c] select-none"
                     >
                       {item.clothing ? (
                         <div className="w-full h-28 rounded-xl overflow-hidden">
@@ -615,7 +615,7 @@ export function Trade() {
                   {activeTrade.giveItems.map((item) => (
                     <div
                       key={item.id}
-                      className="group w-36 sm:w-40 rounded-[14px] p-3 flex flex-col justify-between cursor-pointer transition-colors duration-150 bg-[#121214] hover:bg-[#1c1c1f] select-none"
+                      className="group w-36 sm:w-40 rounded-[14px] p-3 flex flex-col justify-between cursor-pointer transition-colors duration-150 bg-[#141414] hover:bg-[#1c1c1c] select-none"
                     >
                       {item.clothing ? (
                         <div className="w-full h-28 rounded-xl overflow-hidden">
@@ -697,13 +697,13 @@ export function Trade() {
                     </button>
                     <button
                       onClick={openCounterModal}
-                      className="px-6 h-9 rounded-[10px] bg-[#222226] hover:bg-[#2c2c30] text-white font-bold text-xs transition-all cursor-pointer border-none"
+                      className="px-6 h-9 rounded-[10px] bg-[#222222] hover:bg-[#2c2c30] text-white font-bold text-xs transition-all cursor-pointer border-none"
                     >
                       Counter
                     </button>
                     <button
                       onClick={handleDecline}
-                      className="px-6 h-9 rounded-[10px] bg-[#222226] hover:bg-red-500/20 hover:text-red-400 text-white font-bold text-xs transition-all cursor-pointer border-none"
+                      className="px-6 h-9 rounded-[10px] bg-[#222222] hover:bg-red-500/20 hover:text-red-400 text-white font-bold text-xs transition-all cursor-pointer border-none"
                     >
                       Decline
                     </button>
@@ -713,7 +713,7 @@ export function Trade() {
                 {activeTrade.category === 'Outbound' && (
                   <button
                     onClick={handleCancelOutbound}
-                    className="px-6 h-9 rounded-[10px] bg-[#222226] hover:bg-red-500/20 hover:text-red-400 text-white font-bold text-xs transition-all cursor-pointer border-none"
+                    className="px-6 h-9 rounded-[10px] bg-[#222222] hover:bg-red-500/20 hover:text-red-400 text-white font-bold text-xs transition-all cursor-pointer border-none"
                   >
                     Cancel Request
                   </button>
@@ -755,7 +755,7 @@ export function Trade() {
       {/* SEND TRADE REQUEST / COUNTER MODAL (Borderless dark aesthetic matching Image 5) */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-          <div className="w-full max-w-3xl bg-[#121214] rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[92vh]">
+          <div className="w-full max-w-3xl bg-[#141414] rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[92vh]">
             {/* Modal Header */}
             <div className="p-4 sm:p-5 flex items-center justify-between">
               <div>
@@ -801,7 +801,7 @@ export function Trade() {
                       }
                     }}
                     placeholder="Search player username..."
-                    className="w-full h-9 pl-9 pr-3 rounded-[10px] bg-[#161618] border border-white/[0.08] text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25"
+                    className="w-full h-9 pl-9 pr-3 rounded-[10px] bg-[#1c1c1c] border border-white/[0.08] text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25"
                   />
                 </div>
                 {partnerQuery.trim().length > 0 && (
@@ -826,11 +826,11 @@ export function Trade() {
                               className={`p-2 rounded-[10px] flex items-center justify-between gap-2.5 text-left transition-all cursor-pointer border-none ${
                                 isSelected
                                   ? 'bg-white/[0.1] text-white'
-                                  : 'bg-[#161618] text-white/75 hover:bg-white/[0.06]'
+                                  : 'bg-[#1c1c1c] text-white/75 hover:bg-white/[0.06]'
                               }`}
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
-                                <div className="size-8 rounded-full bg-[#111113] overflow-hidden shrink-0">
+                                <div className="size-8 rounded-full bg-[#141414] overflow-hidden shrink-0">
                                   <PlayerModel3D
                                     mode="headshot"
                                     interactive={false}
@@ -868,7 +868,7 @@ export function Trade() {
               {/* Two Column Offer Section (Giving & Receiving) */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Your Offer */}
-                <div className="flex flex-col gap-3 p-4 rounded-xl bg-[#161618] relative">
+                <div className="flex flex-col gap-3 p-4 rounded-xl bg-[#1c1c1c] relative">
                   <div className="flex items-center justify-between">
                     <div>
                       <h4 className="text-xs font-bold text-white uppercase tracking-wider">
@@ -892,7 +892,7 @@ export function Trade() {
                         /* Filled Slot (Square aspect ratio, perfectly scaled item matching Image 4 fix) */
                         <div
                           key={item.id}
-                          className="relative aspect-square w-full rounded-2xl bg-[#121214] p-1.5 flex flex-col items-center justify-between overflow-hidden group select-none"
+                          className="relative aspect-square w-full rounded-2xl bg-[#141414] p-1.5 flex flex-col items-center justify-between overflow-hidden group select-none"
                         >
                           <button
                             onClick={() => removeGiveItem(item)}
@@ -917,7 +917,7 @@ export function Trade() {
                           onClick={() =>
                             setActiveDropdownSide(activeDropdownSide === 'give' ? null : 'give')
                           }
-                          className="aspect-square w-full rounded-2xl border border-dashed border-white/15 bg-[#121214]/60 hover:bg-white/[0.04] hover:border-white/30 flex items-center justify-center text-white/30 hover:text-white transition-all cursor-pointer border-none"
+                          className="aspect-square w-full rounded-2xl border border-dashed border-white/15 bg-[#141414]/60 hover:bg-white/[0.04] hover:border-white/30 flex items-center justify-center text-white/30 hover:text-white transition-all cursor-pointer border-none"
                           title="Click to add item from inventory"
                         >
                           <Plus className="size-5" />
@@ -928,7 +928,7 @@ export function Trade() {
 
                   {/* DROPDOWN INVENTORY SELECTION FOR YOUR OFFER (Image 7 replaced with dropdown) */}
                   {activeDropdownSide === 'give' && (
-                    <div className="mt-2 p-2.5 rounded-xl bg-[#121214] flex flex-col gap-2 shadow-xl animate-in fade-in-50 duration-150">
+                    <div className="mt-2 p-2.5 rounded-xl bg-[#141414] flex flex-col gap-2 shadow-xl animate-in fade-in-50 duration-150">
                       <div className="flex items-center justify-between px-1">
                         <span className="text-[11px] font-bold text-white/70">
                           Select item from your Inventory:
@@ -952,7 +952,7 @@ export function Trade() {
                           placeholder="Search your inventory..."
                           value={dropdownSearch}
                           onChange={(e) => setDropdownSearch(e.target.value)}
-                          className="w-full h-8 pl-8 pr-3 rounded-lg bg-[#18181c] text-xs text-white placeholder:text-white/30 focus:outline-none border-none"
+                          className="w-full h-8 pl-8 pr-3 rounded-lg bg-[#1c1c1c] text-xs text-white placeholder:text-white/30 focus:outline-none border-none"
                           autoFocus
                         />
                       </div>
@@ -969,10 +969,10 @@ export function Trade() {
                             <button
                               key={item.id}
                               onClick={() => addGiveItem(item)}
-                              className="w-full p-2 rounded-lg bg-[#18181c] hover:bg-[#222228] flex items-center justify-between gap-2 transition-colors cursor-pointer border-none text-left"
+                              className="w-full p-2 rounded-lg bg-[#1c1c1c] hover:bg-[#222228] flex items-center justify-between gap-2 transition-colors cursor-pointer border-none text-left"
                             >
                               <div className="flex items-center gap-2 min-w-0">
-                                <div className="size-7 rounded-md bg-[#121214] flex items-center justify-center overflow-hidden shrink-0">
+                                <div className="size-7 rounded-md bg-[#141414] flex items-center justify-center overflow-hidden shrink-0">
                                   <TradeItemPreview item={item} className="h-6 w-6" />
                                 </div>
                                 <span className="text-xs font-bold text-white truncate">
@@ -996,7 +996,7 @@ export function Trade() {
                 </div>
 
                 {/* Their Offer */}
-                <div className="flex flex-col gap-3 p-4 rounded-xl bg-[#161618] relative">
+                <div className="flex flex-col gap-3 p-4 rounded-xl bg-[#1c1c1c] relative">
                   <div className="flex items-center justify-between">
                     <div>
                       <h4 className="text-xs font-bold text-white uppercase tracking-wider">
@@ -1020,7 +1020,7 @@ export function Trade() {
                         /* Filled Slot (Square aspect ratio, perfectly scaled item matching Image 4 fix) */
                         <div
                           key={item.id}
-                          className="relative aspect-square w-full rounded-2xl bg-[#121214] p-1.5 flex flex-col items-center justify-between overflow-hidden group select-none"
+                          className="relative aspect-square w-full rounded-2xl bg-[#141414] p-1.5 flex flex-col items-center justify-between overflow-hidden group select-none"
                         >
                           <button
                             onClick={() => removeReceiveItem(item)}
@@ -1045,7 +1045,7 @@ export function Trade() {
                           onClick={() =>
                             setActiveDropdownSide(activeDropdownSide === 'receive' ? null : 'receive')
                           }
-                          className="aspect-square w-full rounded-2xl border border-dashed border-white/15 bg-[#121214]/60 hover:bg-white/[0.04] hover:border-white/30 flex items-center justify-center text-white/30 hover:text-white transition-all cursor-pointer border-none"
+                          className="aspect-square w-full rounded-2xl border border-dashed border-white/15 bg-[#141414]/60 hover:bg-white/[0.04] hover:border-white/30 flex items-center justify-center text-white/30 hover:text-white transition-all cursor-pointer border-none"
                           title="Click to add item from partner"
                         >
                           <Plus className="size-5" />
@@ -1056,7 +1056,7 @@ export function Trade() {
 
                   {/* DROPDOWN INVENTORY SELECTION FOR THEIR OFFER (Image 7 replaced with dropdown) */}
                   {activeDropdownSide === 'receive' && (
-                    <div className="mt-2 p-2.5 rounded-xl bg-[#121214] flex flex-col gap-2 shadow-xl animate-in fade-in-50 duration-150">
+                    <div className="mt-2 p-2.5 rounded-xl bg-[#141414] flex flex-col gap-2 shadow-xl animate-in fade-in-50 duration-150">
                       <div className="flex items-center justify-between px-1">
                         <span className="text-[11px] font-bold text-white/70">
                           Select item from {selectedPartnerName || 'Partner'}'s items:
@@ -1080,7 +1080,7 @@ export function Trade() {
                           placeholder={`Search ${selectedPartnerName || 'Partner'}'s items...`}
                           value={dropdownSearch}
                           onChange={(e) => setDropdownSearch(e.target.value)}
-                          className="w-full h-8 pl-8 pr-3 rounded-lg bg-[#18181c] text-xs text-white placeholder:text-white/30 focus:outline-none border-none"
+                          className="w-full h-8 pl-8 pr-3 rounded-lg bg-[#1c1c1c] text-xs text-white placeholder:text-white/30 focus:outline-none border-none"
                           autoFocus
                         />
                       </div>
@@ -1097,10 +1097,10 @@ export function Trade() {
                             <button
                               key={item.id}
                               onClick={() => addReceiveItem(item)}
-                              className="w-full p-2 rounded-lg bg-[#18181c] hover:bg-[#222228] flex items-center justify-between gap-2 transition-colors cursor-pointer border-none text-left"
+                              className="w-full p-2 rounded-lg bg-[#1c1c1c] hover:bg-[#222228] flex items-center justify-between gap-2 transition-colors cursor-pointer border-none text-left"
                             >
                               <div className="flex items-center gap-2 min-w-0">
-                                <div className="size-7 rounded-md bg-[#121214] flex items-center justify-center overflow-hidden shrink-0">
+                                <div className="size-7 rounded-md bg-[#141414] flex items-center justify-center overflow-hidden shrink-0">
                                   <TradeItemPreview item={item} className="h-6 w-6" />
                                 </div>
                                 <span className="text-xs font-bold text-white truncate">
@@ -1125,7 +1125,7 @@ export function Trade() {
               </div>
 
               {/* Trade Balance Indicator (Plain text red/green without background, SafeTrade text removed) */}
-              <div className="p-3 rounded-xl bg-[#161618] flex items-center justify-between flex-wrap gap-2">
+              <div className="p-3 rounded-xl bg-[#1c1c1c] flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-semibold text-white/60">Difference:</span>
                   {modalDiff > 0 ? (
@@ -1154,13 +1154,13 @@ export function Trade() {
                   placeholder="e.g. Looking for fair trade!"
                   value={tradeNote}
                   onChange={(e) => setTradeNote(e.target.value)}
-                  className="w-full h-10 px-3 rounded-[10px] bg-[#161618] text-xs text-white placeholder:text-white/30 focus:outline-none border-none"
+                  className="w-full h-10 px-3 rounded-[10px] bg-[#1c1c1c] text-xs text-white placeholder:text-white/30 focus:outline-none border-none"
                 />
               </div>
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 sm:p-5 flex items-center justify-end gap-3 bg-[#141416]">
+            <div className="p-4 sm:p-5 flex items-center justify-end gap-3 bg-[#141414]">
               <button
                 onClick={() => setIsModalOpen(false)}
                 className="px-4 h-9 rounded-[10px] bg-white/[0.06] hover:bg-white/[0.1] text-white text-xs font-bold transition-all cursor-pointer border-none"
@@ -1185,7 +1185,7 @@ export function Trade() {
       {/* HOW TO TRADE GUIDE POPUP */}
       {showHowToTrade && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-[#121214] rounded-2xl shadow-2xl p-6 flex flex-col gap-4">
+          <div className="w-full max-w-md bg-[#141414] rounded-2xl shadow-2xl p-6 flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-black text-white flex items-center gap-2">
                 <HelpCircle className="size-5 text-amber-400" />

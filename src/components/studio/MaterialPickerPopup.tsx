@@ -110,7 +110,7 @@ export function MaterialPickerPopup({
     <div
       onMouseDown={(e) => e.stopPropagation()}
       style={{ top, left }}
-      className="fixed w-[264px] bg-[#141416] border border-white/10 rounded-[6px] shadow-2xl p-2 z-50 flex flex-col gap-2 select-none"
+      className="fixed w-[264px] bg-[#141414] border border-white/10 rounded-[6px] shadow-2xl p-2 z-50 flex flex-col gap-2 select-none"
     >
       {/* Top Search + View Mode Toggle */}
       <div className="flex items-center gap-1.5">

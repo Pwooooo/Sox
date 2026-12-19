@@ -194,7 +194,7 @@ export function Settings() {
           {activeTab === 'Account' ? (
         <div className="flex flex-col gap-5 pb-10">
           {/* Account Details Card */}
-          <div className="relative rounded-2xl bg-[#101012]/90 backdrop-blur-xl border border-white/[0.06] shadow-2xl p-5 md:p-6 flex flex-col gap-4 overflow-hidden">
+          <div className="relative rounded-2xl bg-[#141414]/90 backdrop-blur-xl border border-white/[0.06] shadow-2xl p-5 md:p-6 flex flex-col gap-4 overflow-hidden">
             <div
               className="absolute inset-x-8 top-0 h-px pointer-events-none"
               style={{
@@ -220,7 +220,7 @@ export function Settings() {
               {/* Display Name */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-semibold text-white/80">Display name</label>
-                <div className="h-10 px-3.5 rounded-[9px] bg-[#161619] border border-white/[0.07] hover:border-white/[0.14] flex items-center justify-between transition-colors">
+                <div className="h-10 px-3.5 rounded-[9px] bg-[#1c1c1c] border border-white/[0.07] hover:border-white/[0.14] flex items-center justify-between transition-colors">
                   <span className="text-xs text-white/90 truncate">{rawDisplayName}</span>
                   <button
                     type="button"
@@ -236,7 +236,7 @@ export function Settings() {
               {/* Username */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-semibold text-white/80">Username</label>
-                <div className="h-10 px-3.5 rounded-[9px] bg-[#161619] border border-white/[0.07] hover:border-white/[0.14] flex items-center justify-between transition-colors">
+                <div className="h-10 px-3.5 rounded-[9px] bg-[#1c1c1c] border border-white/[0.07] hover:border-white/[0.14] flex items-center justify-between transition-colors">
                   <span className="text-xs text-white/90 truncate">@{rawUsername}</span>
                   <button
                     type="button"
@@ -275,7 +275,7 @@ export function Settings() {
                     </button>
                   )}
                 </div>
-                <div className="h-10 px-3.5 rounded-[9px] bg-[#161619] border border-white/[0.07] hover:border-white/[0.14] flex items-center justify-between transition-colors">
+                <div className="h-10 px-3.5 rounded-[9px] bg-[#1c1c1c] border border-white/[0.07] hover:border-white/[0.14] flex items-center justify-between transition-colors">
                   <span className="text-xs text-white/90 truncate">
                     {rawEmail ? maskEmail(rawEmail) : 'No email'}
                   </span>
@@ -293,7 +293,7 @@ export function Settings() {
               {/* Password */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-semibold text-white/80">Password</label>
-                <div className="h-10 px-3.5 rounded-[9px] bg-[#161619] border border-white/[0.07] hover:border-white/[0.14] flex items-center justify-between transition-colors">
+                <div className="h-10 px-3.5 rounded-[9px] bg-[#1c1c1c] border border-white/[0.07] hover:border-white/[0.14] flex items-center justify-between transition-colors">
                   <span className="text-xs text-white/90 tracking-widest">•••••••••••</span>
                   <button
                     type="button"
@@ -309,7 +309,7 @@ export function Settings() {
               {/* Birthday */}
               <div className="flex flex-col gap-1.5 md:col-span-2 max-w-[420px]">
                 <label className="text-xs font-semibold text-white/80">Birthday</label>
-                <div className="h-10 px-3.5 rounded-[9px] bg-[#161619] border border-white/[0.07] hover:border-white/[0.14] flex items-center justify-between transition-colors">
+                <div className="h-10 px-3.5 rounded-[9px] bg-[#1c1c1c] border border-white/[0.07] hover:border-white/[0.14] flex items-center justify-between transition-colors">
                   <span className="text-xs text-white/90">{rawBirthday || 'Not set'}</span>
                   <button
                     type="button"
@@ -325,7 +325,7 @@ export function Settings() {
           </div>
 
           {/* Session & Account Management Card */}
-          <div className="rounded-2xl bg-[#101012]/90 backdrop-blur-xl border border-white/[0.06] shadow-2xl p-5 md:p-6 flex flex-col gap-5">
+          <div className="rounded-2xl bg-[#141414]/90 backdrop-blur-xl border border-white/[0.06] shadow-2xl p-5 md:p-6 flex flex-col gap-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-bold text-white m-0">Sign out</h3>
@@ -378,7 +378,7 @@ export function Settings() {
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl bg-[#101012]/90 backdrop-blur-xl border border-white/[0.06] shadow-2xl p-6">
+        <div className="rounded-2xl bg-[#141414]/90 backdrop-blur-xl border border-white/[0.06] shadow-2xl p-6">
           <h2 className="text-base font-bold text-white m-0 mb-1.5">{activeTab}</h2>
           <p className="text-xs text-white/50 m-0">
             {activeTab} settings will be available in a future update.
@@ -388,7 +388,7 @@ export function Settings() {
         </div>
 
         {/* Right-Side Vertical Pill Tab Bar */}
-        <aside className="w-full md:w-52 shrink-0 rounded-2xl bg-[#101012]/90 backdrop-blur-xl border border-white/[0.06] shadow-2xl p-1.5 flex flex-row md:flex-col gap-1 overflow-x-auto no-scrollbar">
+        <aside className="w-full md:w-52 shrink-0 rounded-2xl bg-[#141414]/90 backdrop-blur-xl border border-white/[0.06] shadow-2xl p-1.5 flex flex-row md:flex-col gap-1 overflow-x-auto no-scrollbar">
           {SETTINGS_TABS.map((t) => {
             const active = activeTab === t
             return (
@@ -419,7 +419,7 @@ export function Settings() {
           onClick={closeModal}
         >
           <div
-            className="w-full max-w-[440px] rounded-2xl bg-[#161619] border border-white/[0.1] shadow-[0_24px_80px_rgba(0,0,0,0.85)] p-6 text-white flex flex-col gap-4"
+            className="w-full max-w-[440px] rounded-2xl bg-[#1c1c1c] border border-white/[0.1] shadow-[0_24px_80px_rgba(0,0,0,0.85)] p-6 text-white flex flex-col gap-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">

@@ -59,7 +59,7 @@ export function GameCard({ game, aspect, className, onClick }: GameCardProps) {
       {/* Thumbnail Aspect Container */}
       <div
         className={cn(
-          "relative w-full rounded-xl overflow-hidden bg-[#161616] border border-white/[0.06] group-hover:border-white/20 transition-all duration-200 group-hover:shadow-[0_8px_20px_rgba(0,0,0,0.6)]",
+          "relative w-full rounded-xl overflow-hidden bg-[#1c1c1c] border border-white/[0.06] group-hover:border-white/20 transition-all duration-200 group-hover:shadow-[0_8px_20px_rgba(0,0,0,0.6)]",
           cardAspect === '16/9' ? "aspect-[16/9]" : "aspect-square"
         )}
       >

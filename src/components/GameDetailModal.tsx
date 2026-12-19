@@ -462,7 +462,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
               </div>
               {activePlayers > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                  <div className="rounded-xl bg-[#1a1a1d] border border-white/[0.06] p-4 flex flex-col gap-3">
+                  <div className="rounded-xl bg-[#1c1c1c] border border-white/[0.06] p-4 flex flex-col gap-3">
                     <div className="grid grid-cols-3 gap-2.5">
                       {activeSessions.slice(0, 5).map((player) => (
                         <div
@@ -509,7 +509,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
                   </div>
                 </div>
               ) : (
-                <div className="py-10 rounded-xl bg-[#1a1a1d]/60 border border-white/[0.05] flex flex-col items-center justify-center gap-2 text-center">
+                <div className="py-10 rounded-xl bg-[#1c1c1c]/60 border border-white/[0.05] flex flex-col items-center justify-center gap-2 text-center">
                   <Users className="size-6 text-white/30" />
                   <p className="text-xs font-medium text-white/55 m-0">
                     No active servers right now. Press Play above to start a server.
@@ -522,7 +522,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
           {activeTab === 'Store' && (
             <div className="flex flex-col gap-3">
               <h3 className="text-sm font-bold text-white m-0">Store</h3>
-              <div className="py-10 rounded-xl bg-[#1a1a1d]/60 border border-white/[0.05] flex flex-col items-center justify-center gap-2 text-center">
+              <div className="py-10 rounded-xl bg-[#1c1c1c]/60 border border-white/[0.05] flex flex-col items-center justify-center gap-2 text-center">
                 <ShoppingBag className="size-6 text-white/30" />
                 <p className="text-xs font-medium text-white/55 m-0">
                   This experience does not have any passes or store items yet.
@@ -539,7 +539,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
                   Loading recommended experiences...
                 </div>
               ) : recommended.length === 0 ? (
-                <div className="py-10 rounded-xl bg-[#1a1a1d]/60 border border-white/[0.05] flex flex-col items-center justify-center gap-2 text-center">
+                <div className="py-10 rounded-xl bg-[#1c1c1c]/60 border border-white/[0.05] flex flex-col items-center justify-center gap-2 text-center">
                   <Gamepad2 className="size-6 text-white/30" />
                   <p className="text-xs font-medium text-white/55 m-0">
                     No other public experiences available yet.
@@ -555,7 +555,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
                         setCurrentGame(rec)
                         setActiveTab('Servers')
                       }}
-                      className="rounded-xl overflow-hidden bg-[#1a1a1d] border border-white/[0.06] hover:border-white/20 transition-all flex flex-col text-left cursor-pointer p-0 group"
+                      className="rounded-xl overflow-hidden bg-[#1c1c1c] border border-white/[0.06] hover:border-white/20 transition-all flex flex-col text-left cursor-pointer p-0 group"
                     >
                       <div className="aspect-[16/9] w-full bg-black/50 flex items-center justify-center overflow-hidden">
                         {rec.thumbnail ? (

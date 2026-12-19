@@ -361,7 +361,7 @@ export function ScriptEditor({
       {/* Line Numbers Gutter */}
       <div
         ref={gutterRef}
-        className="w-12 py-2.5 pr-3 bg-[#18191d] border-r border-white/[0.06] text-right text-[11px] leading-[20px] text-white/35 select-none overflow-hidden shrink-0"
+        className="w-12 py-2.5 pr-3 bg-[#1c1c1c] border-r border-white/[0.06] text-right text-[11px] leading-[20px] text-white/35 select-none overflow-hidden shrink-0"
       >
         {lines.map((_, idx) => (
           <div
@@ -470,7 +470,7 @@ export function ScriptEditor({
             className="absolute z-40 flex items-start shadow-2xl pointer-events-auto"
           >
             {/* Left: Suggestions List */}
-            <div className="w-44 bg-[#18191d] border border-white/15 rounded-l-[4px] py-0.5 flex flex-col">
+            <div className="w-44 bg-[#1c1c1c] border border-white/15 rounded-l-[4px] py-0.5 flex flex-col">
               {suggestions.map((item, idx) => {
                 const isSelected = idx === safeAcIndex
                 return (
@@ -499,7 +499,7 @@ export function ScriptEditor({
             </div>
 
             {/* Right: Documentation & Example Panel */}
-            <div className="w-80 bg-[#18191d] border border-l-0 border-white/15 rounded-r-[4px] p-2.5 flex flex-col gap-1.5 text-[11px] font-sans">
+            <div className="w-80 bg-[#1c1c1c] border border-l-0 border-white/15 rounded-r-[4px] p-2.5 flex flex-col gap-1.5 text-[11px] font-sans">
               <div className="font-mono text-[11px] text-white/95 border-b border-white/10 pb-1.5 break-words">
                 {activeSuggestion.signature}
               </div>

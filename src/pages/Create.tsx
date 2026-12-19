@@ -110,7 +110,7 @@ function ThumbnailCanvas({ type }: { type: 'ocean' | 'autumn' | 'baseplate' | 'h
 
   if (type === 'baseplate') {
     return (
-      <svg viewBox="0 0 200 200" className="w-full h-full object-cover bg-[#16161a]">
+      <svg viewBox="0 0 200 200" className="w-full h-full object-cover bg-[#1c1c1c]">
         <defs>
           <linearGradient id="darkStudioSky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#1e1e24" />
@@ -570,9 +570,9 @@ export function Create({ onClose }: CreateProps) {
     const currentPartObj = parts.find((p) => p.name === selectedPart) || parts[1]
 
     return (
-      <div className="fixed inset-0 z-50 bg-[#0f0f12] text-white select-none flex flex-col overflow-hidden font-sans">
+      <div className="fixed inset-0 z-50 bg-[#141414] text-white select-none flex flex-col overflow-hidden font-sans">
         {/* Top Studio Ribbon Bar */}
-        <div className="h-12 bg-[#141418] border-b border-white/[0.06] flex items-center justify-between px-3 shrink-0">
+        <div className="h-12 bg-[#141414] border-b border-white/[0.06] flex items-center justify-between px-3 shrink-0">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setViewMode('game_details')}
@@ -753,7 +753,7 @@ export function Create({ onClose }: CreateProps) {
           </div>
 
           {/* Right Explorer & Properties Panel */}
-          <div className="w-72 bg-[#141418] border-l border-white/[0.06] flex flex-col shrink-0">
+          <div className="w-72 bg-[#141414] border-l border-white/[0.06] flex flex-col shrink-0">
             <div className="p-3 border-b border-white/[0.06] flex items-center justify-between">
               <span className="text-xs font-bold text-white tracking-tight uppercase">Explorer</span>
               <button onClick={handleAddPart} className="size-6 rounded bg-white/[0.06] hover:bg-white/[0.12] text-white flex items-center justify-center cursor-pointer border-none">
@@ -783,7 +783,7 @@ export function Create({ onClose }: CreateProps) {
               </div>
             </div>
 
-            <div className="h-56 border-t border-white/[0.06] flex flex-col bg-[#111114]">
+            <div className="h-56 border-t border-white/[0.06] flex flex-col bg-[#141414]">
               <div className="p-2.5 border-b border-white/[0.06] flex items-center justify-between">
                 <span className="text-xs font-bold text-white tracking-tight uppercase">Properties - {currentPartObj.name}</span>
               </div>
@@ -849,7 +849,7 @@ export function Create({ onClose }: CreateProps) {
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-4 flex-wrap">
               {/* Box 1: Game Icon */}
-              <div className="relative size-28 rounded-xl bg-[#121212] border border-white/[0.08] flex items-center justify-center overflow-hidden group shadow-md">
+              <div className="relative size-28 rounded-xl bg-[#141414] border border-white/[0.08] flex items-center justify-center overflow-hidden group shadow-md">
                 <svg viewBox="0 0 100 100" className="size-14 text-white/20" fill="currentColor">
                   <path d="M 28 16 L 86 28 L 72 86 L 14 74 Z M 44 45 L 59 48 L 55 63 L 40 60 Z" fillRule="evenodd" />
                 </svg>
@@ -862,7 +862,7 @@ export function Create({ onClose }: CreateProps) {
               </div>
 
               {/* Box 2: Thumbnail */}
-              <div className="relative w-48 h-28 rounded-xl bg-[#121212] border border-white/[0.08] flex items-center justify-center overflow-hidden group shadow-md">
+              <div className="relative w-48 h-28 rounded-xl bg-[#141414] border border-white/[0.08] flex items-center justify-center overflow-hidden group shadow-md">
                 <ExperienceCardThumbnail exp={activeExp} />
                 <button
                   className="size-7 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center absolute top-2 right-2 cursor-pointer border-none shadow-sm transition-colors z-10"
@@ -889,7 +889,7 @@ export function Create({ onClose }: CreateProps) {
               maxLength={50}
               value={formName}
               onChange={(e) => setFormName(e.target.value)}
-              className="w-full h-10 px-3.5 rounded-[8px] bg-[#121212] border border-white/[0.08] text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25 transition-colors"
+              className="w-full h-10 px-3.5 rounded-[8px] bg-[#141414] border border-white/[0.08] text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25 transition-colors"
               placeholder="Experience Name"
             />
             <span className="text-[11px] text-white/40">
@@ -906,7 +906,7 @@ export function Create({ onClose }: CreateProps) {
               type="text"
               value={formPromo}
               onChange={(e) => setFormPromo(e.target.value)}
-              className="w-full h-10 px-3.5 rounded-[8px] bg-[#121212] border border-white/[0.08] text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25 transition-colors"
+              className="w-full h-10 px-3.5 rounded-[8px] bg-[#141414] border border-white/[0.08] text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25 transition-colors"
               placeholder="e.g. Double EXP Weekend active!"
             />
             <span className="text-[11px] text-white/40">
@@ -928,7 +928,7 @@ export function Create({ onClose }: CreateProps) {
               maxLength={1000}
               value={formDesc}
               onChange={(e) => setFormDesc(e.target.value)}
-              className="w-full p-3 rounded-[8px] bg-[#121212] border border-white/[0.08] text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25 transition-colors resize-y leading-relaxed"
+              className="w-full p-3 rounded-[8px] bg-[#141414] border border-white/[0.08] text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25 transition-colors resize-y leading-relaxed"
               placeholder="Enter details about your experience..."
             />
             <span className="text-[11px] text-white/40">
@@ -948,7 +948,7 @@ export function Create({ onClose }: CreateProps) {
                   value={formGenre}
                   onChange={setFormGenre}
                   options={genreOptions}
-                  buttonClassName="w-full h-10 px-3.5 rounded-[8px] bg-[#121212] border border-white/[0.08] text-xs font-medium justify-between"
+                  buttonClassName="w-full h-10 px-3.5 rounded-[8px] bg-[#141414] border border-white/[0.08] text-xs font-medium justify-between"
                   menuClassName="w-full"
                 />
               </div>
@@ -962,7 +962,7 @@ export function Create({ onClose }: CreateProps) {
                   value={formSubgenre}
                   onChange={setFormSubgenre}
                   options={subgenreOptions}
-                  buttonClassName="w-full h-10 px-3.5 rounded-[8px] bg-[#121212] border border-white/[0.08] text-xs font-medium justify-between"
+                  buttonClassName="w-full h-10 px-3.5 rounded-[8px] bg-[#141414] border border-white/[0.08] text-xs font-medium justify-between"
                   menuClassName="w-full"
                 />
               </div>
@@ -987,8 +987,8 @@ export function Create({ onClose }: CreateProps) {
                 onClick={() => setFormPrivacy('Public')}
                 className={`flex items-start gap-3 p-3.5 rounded-[8px] border cursor-pointer transition-all duration-150 active:scale-[0.99] select-none ${
                   formPrivacy === 'Public'
-                    ? 'bg-[#1a1a1a] border-white/30 text-white shadow-sm'
-                    : 'bg-[#121212] border-white/[0.08] text-white/50 hover:text-white hover:border-white/20 hover:bg-[#161616]'
+                    ? 'bg-[#1c1c1c] border-white/30 text-white shadow-sm'
+                    : 'bg-[#141414] border-white/[0.08] text-white/50 hover:text-white hover:border-white/20 hover:bg-[#1c1c1c]'
                 }`}
               >
                 <div
@@ -1015,8 +1015,8 @@ export function Create({ onClose }: CreateProps) {
                 onClick={() => setFormPrivacy('Private')}
                 className={`flex items-start gap-3 p-3.5 rounded-[8px] border cursor-pointer transition-all duration-150 active:scale-[0.99] select-none ${
                   formPrivacy === 'Private'
-                    ? 'bg-[#1a1a1a] border-white/30 text-white shadow-sm'
-                    : 'bg-[#121212] border-white/[0.08] text-white/50 hover:text-white hover:border-white/20 hover:bg-[#161616]'
+                    ? 'bg-[#1c1c1c] border-white/30 text-white shadow-sm'
+                    : 'bg-[#141414] border-white/[0.08] text-white/50 hover:text-white hover:border-white/20 hover:bg-[#1c1c1c]'
                 }`}
               >
                 <div
@@ -1043,8 +1043,8 @@ export function Create({ onClose }: CreateProps) {
                 onClick={() => setFormPrivacy('Playtesters')}
                 className={`flex items-start gap-3 p-3.5 rounded-[8px] border cursor-pointer transition-all duration-150 active:scale-[0.99] select-none ${
                   formPrivacy === 'Playtesters'
-                    ? 'bg-[#1a1a1a] border-white/30 text-white shadow-sm'
-                    : 'bg-[#121212] border-white/[0.08] text-white/50 hover:text-white hover:border-white/20 hover:bg-[#161616]'
+                    ? 'bg-[#1c1c1c] border-white/30 text-white shadow-sm'
+                    : 'bg-[#141414] border-white/[0.08] text-white/50 hover:text-white hover:border-white/20 hover:bg-[#1c1c1c]'
                 }`}
               >
                 <div
@@ -1128,7 +1128,7 @@ export function Create({ onClose }: CreateProps) {
           <input
             type="text"
             placeholder="Search experiences, items, or creators"
-            className="w-full h-8 pl-9 pr-3 rounded-[8px] bg-[#16161a] border border-white/5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-white/20"
+            className="w-full h-8 pl-9 pr-3 rounded-[8px] bg-[#1c1c1c] border border-white/5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-white/20"
           />
         </div>
 
@@ -1490,7 +1490,7 @@ export function Create({ onClose }: CreateProps) {
                     onGoHome={onClose}
                   />
                 ) : filteredExperiences.length === 0 ? (
-                  <div className="rounded-2xl bg-[#101012]/90 border border-white/[0.06] p-12 text-center">
+                  <div className="rounded-2xl bg-[#141414]/90 border border-white/[0.06] p-12 text-center">
                     <p className="text-sm font-bold text-white/80 m-0">No experiences yet</p>
                     <p className="text-xs text-white/45 m-0 mt-1">
                       Open Novelo Studio and save a game to sync it here.
@@ -1533,7 +1533,7 @@ export function Create({ onClose }: CreateProps) {
                           {/* Banner + Overlapping Thumbnail Container */}
                           <div className="relative">
                             {/* Landscape Banner */}
-                            <div className="aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#16161a] relative shadow-md group-hover:ring-2 group-hover:ring-white/20 transition-all">
+                            <div className="aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#1c1c1c] relative shadow-md group-hover:ring-2 group-hover:ring-white/20 transition-all">
                               <ExperienceCardThumbnail exp={exp} />
 
                               {/* Hover Overlay with Game Details Button */}
@@ -1545,7 +1545,7 @@ export function Create({ onClose }: CreateProps) {
                             </div>
 
                             {/* Overlapping Square Thumbnail (matching Image 1) */}
-                            <div className="absolute -bottom-4 left-3 size-12 md:size-13 rounded-xl overflow-hidden border-2 border-[#0b0b0e] bg-[#16161a] shadow-lg z-20 group-hover:scale-105 transition-transform">
+                            <div className="absolute -bottom-4 left-3 size-12 md:size-13 rounded-xl overflow-hidden border-2 border-[#0b0b0e] bg-[#1c1c1c] shadow-lg z-20 group-hover:scale-105 transition-transform">
                               <ExperienceCardThumbnail exp={exp} />
                             </div>
                           </div>

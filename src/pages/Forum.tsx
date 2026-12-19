@@ -271,7 +271,7 @@ export function Forum() {
       return (
         <div
           className={cn(
-            'rounded-xl bg-[#111113] border border-white/[0.08] overflow-hidden shrink-0',
+            'rounded-xl bg-[#141414] border border-white/[0.08] overflow-hidden shrink-0',
             sizeClass
           )}
         >
@@ -299,7 +299,7 @@ export function Forum() {
         </button>
 
         {/* Thread Title Header Card */}
-        <div className="rounded-xl bg-[#141416] border border-white/[0.07] px-5 py-4 flex flex-col gap-2">
+        <div className="rounded-xl bg-[#141414] border border-white/[0.07] px-5 py-4 flex flex-col gap-2">
           <h1 className="text-lg md:text-xl font-bold text-white tracking-tight">
             {activeThread.title}
           </h1>
@@ -375,7 +375,7 @@ export function Forum() {
                         <MoreHorizontal className="size-3.5" />
                       </button>
                       {openMenuId === activeThread.id && (
-                        <div className="absolute right-0 bottom-7 w-36 rounded-[6px] bg-[#161618] border border-white/10 p-1 shadow-xl z-20">
+                        <div className="absolute right-0 bottom-7 w-36 rounded-[6px] bg-[#1c1c1c] border border-white/10 p-1 shadow-xl z-20">
                           <button
                             type="button"
                             onClick={() => handleDeleteThread(activeThread.id)}
@@ -514,7 +514,7 @@ export function Forum() {
                               <MoreHorizontal className="size-3.5" />
                             </button>
                             {openMenuId === rep.id && (
-                              <div className="absolute right-0 bottom-7 w-36 rounded-[6px] bg-[#161618] border border-white/10 p-1 shadow-xl z-20">
+                              <div className="absolute right-0 bottom-7 w-36 rounded-[6px] bg-[#1c1c1c] border border-white/10 p-1 shadow-xl z-20">
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteReply(activeThread.id, rep.id)}
@@ -546,7 +546,7 @@ export function Forum() {
                     {childReplies.map((child) => (
                       <div
                         key={child.id}
-                        className="p-3 rounded-xl bg-[#141416] border border-white/[0.06] flex gap-3"
+                        className="p-3 rounded-xl bg-[#141414] border border-white/[0.06] flex gap-3"
                       >
                         {renderAvatar(child.author, 'size-8')}
                         <div className="flex-1 min-w-0 flex flex-col gap-1">
@@ -571,7 +571,7 @@ export function Forum() {
           {/* Bottom Reply Composer */}
           <form
             onSubmit={handlePostReply}
-            className="mt-4 rounded-xl bg-[#141416] border border-white/[0.08] p-3 flex flex-col gap-2.5"
+            className="mt-4 rounded-xl bg-[#141414] border border-white/[0.08] p-3 flex flex-col gap-2.5"
           >
             {replyTarget && (
               <div className="flex items-center justify-between text-[11px] text-white/60 px-1">
@@ -669,7 +669,7 @@ export function Forum() {
 
       {/* Threads List */}
       {filteredThreads.length === 0 ? (
-        <div className="rounded-2xl bg-[#101012]/90 border border-white/[0.06] p-12 flex flex-col items-center justify-center text-center gap-3">
+        <div className="rounded-2xl bg-[#141414]/90 border border-white/[0.06] p-12 flex flex-col items-center justify-center text-center gap-3">
           <div className="size-12 rounded-2xl bg-white/[0.05] flex items-center justify-center text-white/40">
             <MessagesSquare className="size-6" />
           </div>
@@ -695,7 +695,7 @@ export function Forum() {
             <div
               key={thread.id}
               onClick={() => handleOpenThread(thread.id)}
-              className="p-4 rounded-2xl bg-[#141414]/90 hover:bg-[#181818] border border-white/10 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer group"
+              className="p-4 rounded-2xl bg-[#141414]/90 hover:bg-[#1c1c1c] border border-white/10 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer group"
             >
               <div className="flex items-start gap-3 flex-1 min-w-0">
                 {thread.isPinned && (
@@ -750,7 +750,7 @@ export function Forum() {
         >
           <form
             onSubmit={handleCreateThread}
-            className="w-full max-w-lg rounded-[12px] bg-[#111113] border border-white/[0.08] p-5 flex flex-col gap-4 text-white shadow-2xl"
+            className="w-full max-w-lg rounded-[12px] bg-[#141414] border border-white/[0.08] p-5 flex flex-col gap-4 text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-base font-bold text-white">Start a Discussion</h3>
@@ -777,7 +777,7 @@ export function Forum() {
                 placeholder="Topic or question title..."
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
-                className="h-9 px-3 rounded-[8px] bg-[#141416] border border-white/10 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25"
+                className="h-9 px-3 rounded-[8px] bg-[#141414] border border-white/10 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25"
                 autoFocus
               />
             </div>
@@ -789,7 +789,7 @@ export function Forum() {
                 placeholder="What would you like to discuss? Provide details..."
                 value={newBody}
                 onChange={(e) => setNewBody(e.target.value)}
-                className="p-3 rounded-[8px] bg-[#141416] border border-white/10 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25 resize-none"
+                className="p-3 rounded-[8px] bg-[#141414] border border-white/10 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25 resize-none"
               />
             </div>
 
@@ -797,7 +797,7 @@ export function Forum() {
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="h-8.5 px-3.5 rounded-[8px] bg-[#161618] hover:bg-[#1e1e22] border border-white/[0.08] text-white/80 hover:text-white text-xs font-semibold cursor-pointer transition-colors"
+                className="h-8.5 px-3.5 rounded-[8px] bg-[#1c1c1c] hover:bg-[#222222] border border-white/[0.08] text-white/80 hover:text-white text-xs font-semibold cursor-pointer transition-colors"
               >
                 Cancel
               </button>

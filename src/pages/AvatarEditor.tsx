@@ -349,7 +349,7 @@ export function AvatarEditor() {
             ========================================================================= */}
         <div className="lg:col-span-5 xl:col-span-4 flex flex-col gap-5">
           {/* 1. Avatar Visual Display Card */}
-          <div className="relative rounded-2xl bg-[#101012] border border-white/[0.06] p-3 flex flex-col items-center justify-center h-[440px] shadow-2xl overflow-hidden group">
+          <div className="relative rounded-2xl bg-[#141414] border border-white/[0.06] p-3 flex flex-col items-center justify-center h-[440px] shadow-2xl overflow-hidden group">
             {/* Ambient Studio Lighting Backdrop */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.05)_0%,_transparent_75%)] pointer-events-none" />
 
@@ -376,7 +376,7 @@ export function AvatarEditor() {
           </div>
 
           {/* 3. Currently Wearing Section matching Screenshot 2 */}
-          <div className="p-4 rounded-xl bg-[#0e0e10] border border-white/[0.04] flex flex-col gap-3 shadow-lg">
+          <div className="p-4 rounded-xl bg-[#141414] border border-white/[0.04] flex flex-col gap-3 shadow-lg">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-white tracking-tight">Currently Wearing</h3>
@@ -457,7 +457,7 @@ export function AvatarEditor() {
                ======================================================================= */
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
               {/* Left: The Humanoid Body Part Clicker */}
-              <div className="xl:col-span-5 rounded-2xl bg-[#0e0e10] border border-white/[0.04] p-6 flex flex-col items-center justify-center min-h-[460px] shadow-2xl relative select-none">
+              <div className="xl:col-span-5 rounded-2xl bg-[#141414] border border-white/[0.04] p-6 flex flex-col items-center justify-center min-h-[460px] shadow-2xl relative select-none">
                 {/* Top Control: All Toggle */}
                 <div className="w-full flex items-center justify-between mb-4">
                   <span className="text-[11px] font-bold text-white/40 uppercase tracking-wider">Body Parts</span>
@@ -561,7 +561,7 @@ export function AvatarEditor() {
               </div>
 
               {/* Right: Full 2D Color Picker matching Image 3 */}
-              <div className="xl:col-span-7 p-6 rounded-2xl bg-[#0e0e10] border border-white/[0.04] flex flex-col gap-4 shadow-2xl">
+              <div className="xl:col-span-7 p-6 rounded-2xl bg-[#141414] border border-white/[0.04] flex flex-col gap-4 shadow-2xl">
                 {/* Header */}
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-bold text-white">
@@ -658,7 +658,7 @@ export function AvatarEditor() {
                 {/* 5. Hex Input Box */}
                 <div className="flex items-center gap-3 pt-2 border-t border-white/[0.04]">
                   <span className="text-xs font-semibold text-white/70">Hex</span>
-                  <div className="flex-1 flex items-center justify-between h-9 px-3.5 rounded-[10px] bg-[#141416] border border-white/10">
+                  <div className="flex-1 flex items-center justify-between h-9 px-3.5 rounded-[10px] bg-[#141414] border border-white/10">
                     <input
                       type="text"
                       value={hexInput}
@@ -678,7 +678,7 @@ export function AvatarEditor() {
             /* =======================================================================
                WARDROBE ITEMS GRID TAB matching Screenshot 2 (Hats, Hairs, Faces, etc.)
                ======================================================================= */
-            <div className="p-6 rounded-2xl bg-[#0e0e10] border border-white/[0.04] flex flex-col gap-4 shadow-xl">
+            <div className="p-6 rounded-2xl bg-[#141414] border border-white/[0.04] flex flex-col gap-4 shadow-xl">
               <div className="flex items-center justify-between pb-1 border-b border-white/[0.04]">
                 <span className="text-xs font-bold text-white/60 uppercase tracking-wider">
                   {activeTab} (
@@ -710,8 +710,8 @@ export function AvatarEditor() {
                         onClick={() => toggleEquipClothing(cItem)}
                         className={`group rounded-[12px] p-2.5 flex flex-col gap-2 cursor-pointer transition-colors duration-150 relative select-none ${
                           isEquipped
-                            ? 'bg-[#1c1c1f] ring-1 ring-white/20 shadow-lg'
-                            : 'bg-[#121214] hover:bg-[#1c1c1f]'
+                            ? 'bg-[#1c1c1c] ring-1 ring-white/20 shadow-lg'
+                            : 'bg-[#141414] hover:bg-[#1c1c1c]'
                         }`}
                       >
                         {isEquipped && (
@@ -770,8 +770,8 @@ export function AvatarEditor() {
                       onClick={() => toggleEquip(item.id)}
                       className={`group rounded-[12px] p-2.5 flex flex-col gap-2 cursor-pointer transition-colors duration-150 relative select-none ${
                         isEquipped
-                          ? 'bg-[#1c1c1f] ring-1 ring-white/20 shadow-lg'
-                          : 'bg-[#121214] hover:bg-[#1c1c1f]'
+                          ? 'bg-[#1c1c1c] ring-1 ring-white/20 shadow-lg'
+                          : 'bg-[#141414] hover:bg-[#1c1c1c]'
                       }`}
                     >
                       {/* Top Right Equipped Checkmark Circle */}

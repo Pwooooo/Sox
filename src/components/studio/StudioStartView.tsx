@@ -385,7 +385,7 @@ export function StudioStartView({
                   <div
                     key={proj.id}
                     onClick={() => onOpenProject(proj)}
-                    className="group p-2.5 pb-5 rounded-[10px] bg-[#141519]/90 hover:bg-[#1a1b20]/95 backdrop-blur-md border-none shadow-lg flex flex-col gap-3 cursor-pointer transition-all relative"
+                    className="group p-2.5 pb-5 rounded-[10px] bg-[#141414]/90 hover:bg-[#1c1c1c]/95 backdrop-blur-md border-none shadow-lg flex flex-col gap-3 cursor-pointer transition-all relative"
                   >
                     <div className="aspect-square w-full rounded-[7px] bg-black/50 border-none flex items-center justify-center relative overflow-hidden">
                       {proj.thumbnail ? (
@@ -489,7 +489,7 @@ export function StudioStartView({
                   <div
                     key={proj.id}
                     onClick={() => onOpenProject(proj)}
-                    className="h-12 px-3 rounded-[8px] bg-[#141519]/90 hover:bg-[#1a1b20]/95 backdrop-blur-md border-none flex items-center justify-between gap-3 cursor-pointer transition-all"
+                    className="h-12 px-3 rounded-[8px] bg-[#141414]/90 hover:bg-[#1c1c1c]/95 backdrop-blur-md border-none flex items-center justify-between gap-3 cursor-pointer transition-all"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <Gamepad2 className="size-4 text-white/60 shrink-0" />

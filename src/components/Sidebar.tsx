@@ -162,7 +162,7 @@ export function Sidebar({
         </button>
       </div>
 
-      {/* Navigation list matching Luduvo pill highlight shape */}
+      {/* Navigation list */}
       <div className="flex-1 py-1 px-2 flex flex-col gap-1">
         {items.map((item) => {
           const isActive = activeItem === item.label
@@ -171,19 +171,17 @@ export function Sidebar({
               key={item.label}
               onClick={() => onSelect?.(item.label)}
               className={cn(
-                "w-full flex items-center gap-3.5 px-2.5 h-9 rounded-[8px] text-[13.5px] font-medium transition-all cursor-pointer border-none text-left",
+                "w-full flex items-center gap-3.5 px-2.5 h-9 rounded-[5px] text-[13.5px] font-medium transition-all cursor-pointer border text-left",
                 isActive
-                  ? "bg-white/[0.08] backdrop-blur-xs text-white shadow-xs font-semibold"
-                  : "bg-transparent text-white/70 hover:text-white hover:bg-white/[0.04]"
+                  ? "bg-white/[0.05] border-white/[0.06] text-white font-semibold"
+                  : "bg-transparent border-transparent text-white/70 hover:text-white hover:bg-white/[0.04]"
               )}
             >
-              {/* Icon: filled when active, outline when inactive */}
+              {/* Outlined icon */}
               <item.icon
                 className={cn(
-                  "size-[18px] shrink-0 transition-transform duration-150",
-                  isActive
-                    ? "fill-current text-white scale-105"
-                    : "fill-none text-white/70"
+                  "size-[18px] shrink-0 fill-none transition-colors duration-150",
+                  isActive ? "text-white" : "text-white/70"
                 )}
               />
               <span className="flex-1 truncate tracking-tight">{item.label}</span>
@@ -211,18 +209,16 @@ export function Sidebar({
               <button
                 onClick={() => onSelect?.('Download')}
                 className={cn(
-                  "w-full flex items-center gap-3.5 px-2.5 h-9 rounded-[8px] text-[13.5px] font-medium transition-all cursor-pointer border-none text-left",
+                  "w-full flex items-center gap-3.5 px-2.5 h-9 rounded-[5px] text-[13.5px] font-medium transition-all cursor-pointer border text-left",
                   isActive
-                    ? "bg-white/[0.08] backdrop-blur-xs text-white shadow-xs font-semibold"
-                    : "bg-transparent text-white/70 hover:text-white hover:bg-white/[0.04]"
+                    ? "bg-white/[0.05] border-white/[0.06] text-white font-semibold"
+                    : "bg-transparent border-transparent text-white/70 hover:text-white hover:bg-white/[0.04]"
                 )}
               >
                 <Download
                   className={cn(
-                    "size-[18px] shrink-0 transition-transform duration-150",
-                    isActive
-                      ? "text-white scale-105"
-                      : "text-white/70"
+                    "size-[18px] shrink-0 transition-colors duration-150",
+                    isActive ? "text-white" : "text-white/70"
                   )}
                 />
                 <span className="flex-1 truncate tracking-tight">Download</span>

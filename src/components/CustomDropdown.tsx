@@ -48,7 +48,7 @@ export function CustomDropdown<T extends string = string>({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`h-8.5 pl-3 pr-2.5 rounded-[8px] bg-[#141416] hover:bg-[#1a1a1d] border border-white/10 flex items-center justify-between gap-2.5 text-xs font-semibold text-white cursor-pointer select-none transition-colors ${buttonClassName}`}
+        className={`h-8.5 pl-3 pr-2.5 rounded-[8px] bg-[#141414] hover:bg-[#1c1c1c] border border-white/10 flex items-center justify-between gap-2.5 text-xs font-semibold text-white cursor-pointer select-none transition-colors ${buttonClassName}`}
       >
         <span className="truncate">{selectedOption?.label || placeholder}</span>
         <ChevronsUpDown className="size-3 text-white/50 shrink-0" />
@@ -57,7 +57,7 @@ export function CustomDropdown<T extends string = string>({
       {/* Dropdown Menu Popup with crisp corners and no checkmarks matching Screenshot 2 */}
       {isOpen && (
         <div
-          className={`absolute left-0 top-full mt-1.5 z-50 min-w-full w-max max-w-xs rounded-[8px] bg-[#141416] border border-white/10 p-1 shadow-2xl flex flex-col gap-0.5 animate-in fade-in-50 zoom-in-95 duration-100 ${menuClassName}`}
+          className={`absolute left-0 top-full mt-1.5 z-50 min-w-full w-max max-w-xs rounded-[8px] bg-[#141414] border border-white/10 p-1 shadow-2xl flex flex-col gap-0.5 animate-in fade-in-50 zoom-in-95 duration-100 ${menuClassName}`}
         >
           {options.map((option) => {
             const isSelected = option.value === value

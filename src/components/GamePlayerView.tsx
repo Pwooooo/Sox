@@ -558,7 +558,7 @@ export function GamePlayerView({ gameId, onLeave }: GamePlayerViewProps) {
   }, [graphicsQuality, status])
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#09090b] text-white select-none overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-[#141414] text-white select-none overflow-hidden">
       {/* Fullscreen 3D Viewport */}
       <div ref={containerRef} className="w-full h-full" />
 
@@ -740,7 +740,7 @@ export function GamePlayerView({ gameId, onLeave }: GamePlayerViewProps) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-2xl bg-[#111114] border border-white/10 p-4 flex flex-col gap-3 shadow-2xl"
+            className="w-full max-w-sm rounded-2xl bg-[#141414] border border-white/10 p-4 flex flex-col gap-3 shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -757,7 +757,7 @@ export function GamePlayerView({ gameId, onLeave }: GamePlayerViewProps) {
                 <X className="size-4" />
               </button>
             </div>
-            <div className="h-80 rounded-xl bg-[#09090b] border border-white/[0.06] overflow-hidden">
+            <div className="h-80 rounded-xl bg-[#141414] border border-white/[0.06] overflow-hidden">
               <PlayerModel3D mode="full" interactive className="w-full h-full" />
             </div>
           </div>
@@ -1094,7 +1094,7 @@ export function GamePlayerView({ gameId, onLeave }: GamePlayerViewProps) {
       )}
 
       {status === 'error' && (
-        <div className="fixed inset-0 bg-[#09090b] flex flex-col items-center justify-center gap-3 p-6 text-center z-50">
+        <div className="fixed inset-0 bg-[#141414] flex flex-col items-center justify-center gap-3 p-6 text-center z-50">
           <p className="text-sm font-bold text-white m-0">{errorMsg}</p>
           <button
             type="button"

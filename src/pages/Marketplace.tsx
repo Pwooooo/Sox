@@ -162,7 +162,7 @@ export function Marketplace({ initialItemId }: { initialItemId?: string | null }
             placeholder="Search items, creators, or tags"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full h-9 pl-10 pr-4 rounded-[10px] bg-[#111113] border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-white/25 transition-all"
+            className="w-full h-9 pl-10 pr-4 rounded-[10px] bg-[#141414] border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-white/25 transition-all"
           />
         </div>
 
@@ -186,7 +186,7 @@ export function Marketplace({ initialItemId }: { initialItemId?: string | null }
 
       {/* 10-Column Catalog Grid matching Image 3 */}
       {sortedItems.length === 0 ? (
-        <div className="rounded-2xl bg-[#101012]/90 border border-white/[0.06] p-12 text-center">
+        <div className="rounded-2xl bg-[#141414]/90 border border-white/[0.06] p-12 text-center">
           <p className="text-sm font-semibold text-white/70 m-0">No marketplace items yet</p>
           <p className="text-xs text-white/40 m-0 mt-1">
             Items published to the Novelo Marketplace will appear here.
@@ -198,7 +198,7 @@ export function Marketplace({ initialItemId }: { initialItemId?: string | null }
             <div
               key={item.id}
               onClick={() => setSelectedItem(toDetailData(item))}
-              className="group rounded-[14px] p-2.5 flex flex-col justify-between cursor-pointer transition-colors duration-150 bg-[#121214] hover:bg-[#1c1c1f] select-none relative"
+              className="group rounded-[14px] p-2.5 flex flex-col justify-between cursor-pointer transition-colors duration-150 bg-[#141414] hover:bg-[#1c1c1c] select-none relative"
             >
               {/* Limited Time Left Banner (Top Left) */}
               {item.timeLeft && (

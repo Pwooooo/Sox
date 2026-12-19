@@ -194,7 +194,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
         {/* Profile Banner with Overlapping Avatar & Action Buttons */}
         <div className="relative">
           <div
-            className="h-44 md:h-52 w-full rounded-2xl bg-[#0f0f11] relative overflow-hidden"
+            className="h-44 md:h-52 w-full rounded-2xl bg-[#141414] relative overflow-hidden"
             style={
               banner.startsWith('data:') || banner.startsWith('http')
                 ? undefined
@@ -215,7 +215,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
             <div className="flex items-end gap-4">
               {/* Circular Avatar with Blue Status Dot */}
               <div className="relative">
-                <div className="size-24 md:size-28 rounded-full bg-[#141416] border-4 border-[#0a0a0a] flex items-center justify-center overflow-hidden shadow-2xl">
+                <div className="size-24 md:size-28 rounded-full bg-[#141414] border-4 border-[#0a0a0a] flex items-center justify-center overflow-hidden shadow-2xl">
                   <PlayerModel3D
                     mode="headshot"
                     useSavedColors={isOwnProfile}
@@ -279,7 +279,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
               </button>
 
               {moreOpen && (
-                <div className="absolute right-0 top-full mt-1.5 z-50 min-w-[180px] rounded-[8px] bg-[#141416] border border-white/10 p-1 shadow-2xl flex flex-col gap-0.5 animate-in fade-in-50 zoom-in-95 duration-100">
+                <div className="absolute right-0 top-full mt-1.5 z-50 min-w-[180px] rounded-[8px] bg-[#141414] border border-white/10 p-1 shadow-2xl flex flex-col gap-0.5 animate-in fade-in-50 zoom-in-95 duration-100">
                   <button
                     type="button"
                     onClick={() => {
@@ -385,7 +385,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
       {activeTab === 'About' && (
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
           {/* Left Column: 3D Full-Body Character Card */}
-          <div className="md:col-span-4 rounded-2xl bg-[#0f0f12] border border-white/[0.05] p-4 flex flex-col items-center justify-center h-[400px] shadow-xl relative overflow-hidden">
+          <div className="md:col-span-4 rounded-2xl bg-[#141414] border border-white/[0.05] p-4 flex flex-col items-center justify-center h-[400px] shadow-xl relative overflow-hidden">
             {/* Ground Ambient Glow */}
             <div className="absolute bottom-8 w-44 h-8 bg-black/80 rounded-full blur-md pointer-events-none" />
             <PlayerModel3D
@@ -398,7 +398,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
           </div>
 
           {/* Right Column: Game Showcase Card */}
-          <div className="md:col-span-8 rounded-2xl bg-[#0f0f12] border border-white/[0.05] p-5 flex flex-col gap-4 shadow-xl">
+          <div className="md:col-span-8 rounded-2xl bg-[#141414] border border-white/[0.05] p-5 flex flex-col gap-4 shadow-xl">
             {/* Title with Arrow */}
             <div
               onClick={() => setActiveTab('Games')}
@@ -410,7 +410,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
 
             {/* Showcase Cards Grid */}
             {projects.length === 0 ? (
-              <div className="py-10 rounded-xl bg-[#161618]/50 border border-white/[0.04] flex flex-col items-center justify-center gap-2 text-center">
+              <div className="py-10 rounded-xl bg-[#1c1c1c]/50 border border-white/[0.04] flex flex-col items-center justify-center gap-2 text-center">
                 <Gamepad2 className="size-7 text-white/30" />
                 <span className="text-xs font-medium text-white/50">
                   No public experiences yet.
@@ -437,7 +437,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
         <div className="flex flex-col gap-4">
           <h3 className="text-sm font-bold text-white tracking-tight">Created Experiences</h3>
           {projects.length === 0 ? (
-            <div className="py-12 rounded-xl bg-[#161618]/50 border border-white/[0.04] flex flex-col items-center justify-center gap-2 text-center">
+            <div className="py-12 rounded-xl bg-[#1c1c1c]/50 border border-white/[0.04] flex flex-col items-center justify-center gap-2 text-center">
               <Gamepad2 className="size-7 text-white/30" />
               <span className="text-xs font-medium text-white/50">
                 No public experiences yet.
@@ -499,7 +499,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
             <div className="px-5 py-2">
               <div className="rounded-xl overflow-hidden bg-[#101010]">
                 <div
-                  className="h-20 w-full relative overflow-hidden bg-[#0f0f11]"
+                  className="h-20 w-full relative overflow-hidden bg-[#141414]"
                   style={
                     bannerDraft.startsWith('data:') || bannerDraft.startsWith('http')
                       ? undefined

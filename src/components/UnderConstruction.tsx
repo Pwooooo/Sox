@@ -38,7 +38,7 @@ export function UnderConstruction({
           {onGoBack && (
             <button
               onClick={onGoBack}
-              className="h-9 px-4 rounded-[10px] bg-[#161618] hover:bg-[#222226] border border-white/[0.06] text-white/90 hover:text-white text-xs font-bold flex items-center gap-2 transition-all cursor-pointer active:scale-95"
+              className="h-9 px-4 rounded-[10px] bg-[#1c1c1c] hover:bg-[#222222] border border-white/[0.06] text-white/90 hover:text-white text-xs font-bold flex items-center gap-2 transition-all cursor-pointer active:scale-95"
             >
               <ArrowLeft className="size-3.5" />
               <span>Go back</span>

@@ -28,7 +28,7 @@ export function FriendsHeader({ username = 'Sky' }: { username?: string }) {
       {/* Top Profile Avatar & Greeting */}
       <div className="flex items-center gap-4">
         {/* User Circular Headshot Avatar */}
-        <div className="size-14 md:size-16 rounded-full bg-[#181818] border border-white/10 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
+        <div className="size-14 md:size-16 rounded-full bg-[#1c1c1c] border border-white/10 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
           <PlayerModel3D mode="headshot" className="w-full h-full" />
         </div>
 
@@ -62,7 +62,7 @@ export function FriendsHeader({ username = 'Sky' }: { username?: string }) {
               title={friend.displayName || friend.username}
             >
               {/* Friend Avatar Circle */}
-              <div className="size-14 md:size-16 rounded-full bg-[#181818] border border-white/10 group-hover:border-white/30 transition-all flex items-center justify-center overflow-hidden shadow-sm">
+              <div className="size-14 md:size-16 rounded-full bg-[#1c1c1c] border border-white/10 group-hover:border-white/30 transition-all flex items-center justify-center overflow-hidden shadow-sm">
                 <PlayerModel3D mode="headshot" className="w-full h-full" />
               </div>
 

@@ -119,7 +119,7 @@ export function AddFriendsModal({ open, onClose }: AddFriendsModalProps) {
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className="w-full max-w-[440px] rounded-2xl bg-[#141418] border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col">
+      <div className="w-full max-w-[440px] rounded-2xl bg-[#141414] border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col">
         {/* Header */}
         <div className="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between">
           <div className="flex items-center gap-2.5">

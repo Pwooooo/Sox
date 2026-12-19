@@ -143,13 +143,13 @@ export function Inventory() {
           placeholder="Search inventory by item or creator"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full h-10 pl-10 pr-4 rounded-xl bg-[#121214] border border-white/5 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-white/20 transition-all"
+          className="w-full h-10 pl-10 pr-4 rounded-xl bg-[#141414] border border-white/5 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-white/20 transition-all"
         />
       </div>
 
       {/* 3. Cards Grid */}
       {filteredItems.length === 0 ? (
-        <div className="rounded-2xl bg-[#101012]/90 border border-white/[0.06] p-12 text-center">
+        <div className="rounded-2xl bg-[#141414]/90 border border-white/[0.06] p-12 text-center">
           <p className="text-sm font-semibold text-white/70 m-0">No items in your inventory yet</p>
           <p className="text-xs text-white/40 m-0 mt-1">
             Items you create in Studio Marketplace or acquire will appear here.
@@ -161,7 +161,7 @@ export function Inventory() {
             <div
               key={item.id}
               onClick={() => setSelectedItem(toDetailData(item))}
-              className="group rounded-[14px] p-3 flex flex-col justify-between cursor-pointer transition-colors duration-150 bg-[#121214] hover:bg-[#1c1c1f] select-none"
+              className="group rounded-[14px] p-3 flex flex-col justify-between cursor-pointer transition-colors duration-150 bg-[#141414] hover:bg-[#1c1c1c] select-none"
             >
               {item.clothing ? (
                 <div className="w-full h-36 max-h-36 rounded-xl overflow-hidden">

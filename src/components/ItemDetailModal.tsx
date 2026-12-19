@@ -300,7 +300,7 @@ export function ItemDetailModal({
         {/* Top 2-Column Item Detail */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
           {/* Left: 3D / 2D Preview Card */}
-          <div className="md:col-span-5 relative rounded-xl bg-[#161618]/85 border border-white/[0.06] aspect-square overflow-hidden flex items-center justify-center">
+          <div className="md:col-span-5 relative rounded-xl bg-[#1c1c1c]/85 border border-white/[0.06] aspect-square overflow-hidden flex items-center justify-center">
             <PlayerModel3D
               mode="full"
               interactive={!is2D}
@@ -320,7 +320,7 @@ export function ItemDetailModal({
                 className={`h-8 px-3 rounded-[8px] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
                   isTryOn
                     ? 'bg-white text-black border border-white'
-                    : 'bg-[#111113]/85 hover:bg-[#1a1a1d] text-white/85 hover:text-white border border-white/10 backdrop-blur-xs'
+                    : 'bg-[#141414]/85 hover:bg-[#1c1c1c] text-white/85 hover:text-white border border-white/10 backdrop-blur-xs'
                 }`}
               >
                 <Shirt className="size-3.5" />
@@ -329,7 +329,7 @@ export function ItemDetailModal({
               <button
                 type="button"
                 onClick={() => setIs2D((v) => !v)}
-                className="h-8 px-2.5 rounded-[8px] bg-[#111113]/85 hover:bg-[#1a1a1d] text-white/85 hover:text-white border border-white/10 text-xs font-bold cursor-pointer backdrop-blur-xs transition-all"
+                className="h-8 px-2.5 rounded-[8px] bg-[#141414]/85 hover:bg-[#1c1c1c] text-white/85 hover:text-white border border-white/10 text-xs font-bold cursor-pointer backdrop-blur-xs transition-all"
               >
                 {is2D ? '3D' : '2D'}
               </button>
@@ -358,15 +358,15 @@ export function ItemDetailModal({
                       title="More options"
                       className={`size-8 rounded-[8px] border flex items-center justify-center cursor-pointer transition-colors ${
                         menuOpen
-                          ? 'bg-[#1e1e22] border-white/20 text-white'
-                          : 'bg-[#161618] hover:bg-[#1e1e22] border-white/[0.08] text-white/60 hover:text-white'
+                          ? 'bg-[#222222] border-white/20 text-white'
+                          : 'bg-[#1c1c1c] hover:bg-[#222222] border-white/[0.08] text-white/60 hover:text-white'
                       }`}
                     >
                       <MoreHorizontal className="size-4" />
                     </button>
 
                     {menuOpen && (
-                      <div className="absolute right-0 mt-1.5 w-40 rounded-[10px] bg-[#161618] border border-white/[0.1] shadow-xl p-1 z-30">
+                      <div className="absolute right-0 mt-1.5 w-40 rounded-[10px] bg-[#1c1c1c] border border-white/[0.1] shadow-xl p-1 z-30">
                         <button
                           type="button"
                           onClick={handleCopyLink}
@@ -396,7 +396,7 @@ export function ItemDetailModal({
                     type="button"
                     onClick={onClose}
                     title="Close"
-                    className="size-8 rounded-[8px] bg-[#161618] hover:bg-[#1e1e22] border border-white/[0.08] text-white/60 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
+                    className="size-8 rounded-[8px] bg-[#1c1c1c] hover:bg-[#222222] border border-white/[0.08] text-white/60 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <X className="size-4" />
                   </button>
@@ -436,7 +436,7 @@ export function ItemDetailModal({
                     className={`h-9 px-3 rounded-[8px] border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                       liked === 'up'
                         ? 'bg-white/[0.12] border-white/25 text-white'
-                        : 'bg-[#161618] hover:bg-[#1e1e22] border-white/[0.08] text-white/75 hover:text-white'
+                        : 'bg-[#1c1c1c] hover:bg-[#222222] border-white/[0.08] text-white/75 hover:text-white'
                     }`}
                   >
                     <ThumbsUp className="size-3.5" />
@@ -448,7 +448,7 @@ export function ItemDetailModal({
                     className={`h-9 px-3 rounded-[8px] border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                       liked === 'down'
                         ? 'bg-white/[0.12] border-white/25 text-white'
-                        : 'bg-[#161618] hover:bg-[#1e1e22] border-white/[0.08] text-white/75 hover:text-white'
+                        : 'bg-[#1c1c1c] hover:bg-[#222222] border-white/[0.08] text-white/75 hover:text-white'
                     }`}
                   >
                     <ThumbsDown className="size-3.5" />
@@ -504,7 +504,7 @@ export function ItemDetailModal({
                     className={`h-10 px-3.5 rounded-[10px] border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                       giftOpen
                         ? 'bg-white/[0.12] border-white/25 text-white'
-                        : 'bg-[#161618] hover:bg-[#1e1e22] border-white/[0.08] text-white/80 hover:text-white'
+                        : 'bg-[#1c1c1c] hover:bg-[#222222] border-white/[0.08] text-white/80 hover:text-white'
                     }`}
                   >
                     <Gift className="size-3.5" />
@@ -516,7 +516,7 @@ export function ItemDetailModal({
                     className={`h-10 px-3.5 rounded-[10px] border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                       favorited
                         ? 'bg-white/[0.12] border-white/25 text-white'
-                        : 'bg-[#161618] hover:bg-[#1e1e22] border-white/[0.08] text-white/80 hover:text-white'
+                        : 'bg-[#1c1c1c] hover:bg-[#222222] border-white/[0.08] text-white/80 hover:text-white'
                     }`}
                   >
                     <Heart className={`size-3.5 ${favorited ? 'fill-current text-rose-400' : ''}`} />
@@ -526,14 +526,14 @@ export function ItemDetailModal({
               </div>
 
               {giftOpen && (
-                <div className="flex flex-col gap-2 p-2.5 rounded-[10px] bg-[#161618] border border-white/[0.08]">
+                <div className="flex flex-col gap-2 p-2.5 rounded-[10px] bg-[#1c1c1c] border border-white/[0.08]">
                   <form onSubmit={handleSendGift} className="flex items-center gap-2">
                     <input
                       type="text"
                       value={giftRecipient}
                       onChange={(e) => setGiftRecipient(e.target.value)}
                       placeholder="Recipient username..."
-                      className="flex-1 h-8 px-2.5 rounded-[7px] bg-[#0e0e10] border border-white/[0.08] text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25"
+                      className="flex-1 h-8 px-2.5 rounded-[7px] bg-[#141414] border border-white/[0.08] text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25"
                     />
                     <button
                       type="submit"
@@ -562,11 +562,11 @@ export function ItemDetailModal({
                               className={`w-full flex items-center justify-between gap-2.5 p-2 rounded-[8px] border-none text-left cursor-pointer transition-colors ${
                                 isSelected
                                   ? 'bg-white/[0.08]'
-                                  : 'bg-[#101012] hover:bg-white/[0.05]'
+                                  : 'bg-[#141414] hover:bg-white/[0.05]'
                               }`}
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
-                                <div className="size-9 rounded-full bg-[#111113] border border-white/10 overflow-hidden shrink-0">
+                                <div className="size-9 rounded-full bg-[#141414] border border-white/10 overflow-hidden shrink-0">
                                   <PlayerModel3D
                                     mode="headshot"
                                     interactive={false}
@@ -638,7 +638,7 @@ export function ItemDetailModal({
                     <div
                       key={dItem.id}
                       onClick={() => onSelectDiscoverItem?.(dItem)}
-                      className="w-36 shrink-0 rounded-[12px] p-2 bg-[#141416] hover:bg-[#1c1c1f] flex flex-col gap-1.5 cursor-pointer transition-colors select-none"
+                      className="w-36 shrink-0 rounded-[12px] p-2 bg-[#141414] hover:bg-[#1c1c1c] flex flex-col gap-1.5 cursor-pointer transition-colors select-none"
                     >
                       <div className="w-full h-28 rounded-lg overflow-hidden">
                         <PlayerModel3D
