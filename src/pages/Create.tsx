@@ -948,7 +948,7 @@ export function Create({ onClose }: CreateProps) {
                   value={formGenre}
                   onChange={setFormGenre}
                   options={genreOptions}
-                  buttonClassName="w-full h-10 px-3.5 rounded-[8px] bg-[#141414] border border-white/[0.08] text-xs font-medium justify-between"
+                  buttonClassName="w-full h-10 px-3.5 bg-[#141414] border-none text-xs font-medium justify-between"
                   menuClassName="w-full"
                 />
               </div>
@@ -962,7 +962,7 @@ export function Create({ onClose }: CreateProps) {
                   value={formSubgenre}
                   onChange={setFormSubgenre}
                   options={subgenreOptions}
-                  buttonClassName="w-full h-10 px-3.5 rounded-[8px] bg-[#141414] border border-white/[0.08] text-xs font-medium justify-between"
+                  buttonClassName="w-full h-10 px-3.5 bg-[#141414] border-none text-xs font-medium justify-between"
                   menuClassName="w-full"
                 />
               </div>
@@ -1474,7 +1474,7 @@ export function Create({ onClose }: CreateProps) {
                       value={sortBy}
                       onChange={setSortBy}
                       options={sortOptions}
-                      buttonClassName="h-8 px-3 rounded-[8px] bg-white/[0.04] hover:bg-white/[0.08] border-none text-xs"
+                      buttonClassName="h-8 px-3 bg-white/[0.04] hover:bg-white/[0.08] border-none text-xs"
                     />
                   </div>
                 </div>

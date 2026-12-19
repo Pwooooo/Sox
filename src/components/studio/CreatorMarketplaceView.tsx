@@ -232,8 +232,8 @@ export function CreatorMarketplaceView({ title = 'Marketplace' }: CreatorMarketp
                   onChange={setItemType}
                   options={TYPE_OPTIONS}
                   className="w-full"
-                  buttonClassName="w-full justify-between h-9 !bg-[#1c1c1c] hover:!bg-[#222222] !border-white/[0.12] rounded-[8px]"
-                  menuClassName="w-full !bg-[#1c1c1c] !border-white/[0.12]"
+                  buttonClassName="w-full justify-between h-9 !bg-[#1c1c1c] hover:!bg-[#222222]"
+                  menuClassName="w-full !bg-[#1c1c1c]"
                 />
               </div>
 
