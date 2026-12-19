@@ -1,5 +1,18 @@
 import { useState, useEffect } from 'react'
-import { Search, Clock, Flame } from 'lucide-react'
+import {
+  Search,
+  Clock,
+  Flame,
+  LayoutGrid,
+  Crown,
+  Scissors,
+  Smile,
+  Shirt,
+  Sparkles,
+  SlidersHorizontal,
+  ArrowUpNarrowWide,
+  ArrowDownWideNarrow,
+} from 'lucide-react'
 import { IsometricMannequin } from '@/components/IsometricMannequin'
 import { CustomDropdown, DropdownOption } from '@/components/CustomDropdown'
 import { PlayerModel3D, ClothingSelection } from '@/components/PlayerModel3D'
@@ -117,28 +130,64 @@ export function Marketplace({ initialItemId }: { initialItemId?: string | null }
   })
 
   const categoryOptions: DropdownOption[] = [
-    { value: 'All Categories', label: 'All Categories' },
-    { value: 'Hats', label: 'Hats' },
-    { value: 'Hair', label: 'Hair' },
-    { value: 'Faces', label: 'Faces' },
-    { value: 'Clothing', label: 'Clothing' },
-    { value: 'Accessories', label: 'Accessories' },
+    {
+      value: 'All Categories',
+      label: 'All Categories',
+      icon: <LayoutGrid className="size-3.5 text-white/80 stroke-[2]" />,
+    },
+    {
+      value: 'Hats',
+      label: 'Hats',
+      icon: <Crown className="size-3.5 text-white/80 stroke-[2]" />,
+    },
+    {
+      value: 'Hair',
+      label: 'Hair',
+      icon: <Scissors className="size-3.5 text-white/80 stroke-[2]" />,
+    },
+    {
+      value: 'Faces',
+      label: 'Faces',
+      icon: <Smile className="size-3.5 text-white/80 stroke-[2]" />,
+    },
+    {
+      value: 'Clothing',
+      label: 'Clothing',
+      icon: <Shirt className="size-3.5 text-white/80 stroke-[2]" />,
+    },
+    {
+      value: 'Accessories',
+      label: 'Accessories',
+      icon: <Sparkles className="size-3.5 text-white/80 stroke-[2]" />,
+    },
   ]
 
   const sortOptions: DropdownOption[] = [
-    { value: 'Relevance', label: 'Relevance' },
+    {
+      value: 'Relevance',
+      label: 'Relevance',
+      icon: <SlidersHorizontal className="size-3.5 text-white/80 stroke-[2]" />,
+    },
     {
       value: 'Popular',
       label: 'Popular',
-      icon: <Flame className="size-3.5 text-white stroke-[2.2]" />,
+      icon: <Flame className="size-3.5 text-white/80 stroke-[2]" />,
     },
     {
       value: 'Newest',
       label: 'Newest',
-      icon: <Clock className="size-3.5 text-white/80 stroke-[2.2]" />,
+      icon: <Clock className="size-3.5 text-white/80 stroke-[2]" />,
     },
-    { value: 'Price: Low to High', label: 'Price: Low to High' },
-    { value: 'Price: High to Low', label: 'Price: High to Low' },
+    {
+      value: 'Price: Low to High',
+      label: 'Price: Low to High',
+      icon: <ArrowUpNarrowWide className="size-3.5 text-white/80 stroke-[2]" />,
+    },
+    {
+      value: 'Price: High to Low',
+      label: 'Price: High to Low',
+      icon: <ArrowDownWideNarrow className="size-3.5 text-white/80 stroke-[2]" />,
+    },
   ]
 
   let sortedItems = [...filteredItems]

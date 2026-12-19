@@ -84,7 +84,7 @@ export function CustomDropdown<T extends string = string>({
                   onChange(option.value)
                   setIsOpen(false)
                 }}
-                className="w-full px-2.5 py-2 rounded-[4px] flex items-center gap-2.5 text-[12.5px] font-medium text-white bg-transparent hover:bg-[#1c1c1c] transition-colors cursor-pointer border-none text-left whitespace-nowrap"
+                className="w-full px-2 py-1.5 rounded-[4px] flex items-center gap-2 text-xs font-medium text-white bg-transparent hover:bg-[#1c1c1c] transition-colors cursor-pointer border-none text-left whitespace-nowrap"
               >
                 <div className="size-3.5 flex items-center justify-center shrink-0 text-white">
                   {isSelected ? (
