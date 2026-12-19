@@ -219,14 +219,16 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
 
     const colors = loadSavedBodyColors()
     const armMatL = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(colors?.leftArm || '#d9d9d9'),
-      roughness: 0.55,
-      metalness: 0.05,
+      color: new THREE.Color(colors?.leftArm || '#e2e2e2'),
+      roughness: 0.62,
+      metalness: 0.02,
+      flatShading: true,
     })
     const armMatR = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(colors?.rightArm || '#d9d9d9'),
-      roughness: 0.55,
-      metalness: 0.05,
+      color: new THREE.Color(colors?.rightArm || '#e2e2e2'),
+      roughness: 0.62,
+      metalness: 0.02,
+      flatShading: true,
     })
 
     const loader = new GLTFLoader()
@@ -250,7 +252,10 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
           if (!found) return
 
           const source = found as THREE.Mesh
-          const geom = source.geometry.clone()
+          const baseGeom = source.geometry.clone()
+          // Convert to non-indexed and recompute crisp flat face normals to eliminate smooth-shading blotches
+          const geom = baseGeom.index ? baseGeom.toNonIndexed() : baseGeom
+          geom.computeVertexNormals()
           geom.computeBoundingBox()
           const box = geom.boundingBox!
           const size = new THREE.Vector3()
@@ -258,9 +263,9 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
           box.getSize(size)
           box.getCenter(center)
 
-          // Center geometry, then scale so the player arm fits cleanly on the keyboard
+          // Center geometry, then scale so the player arm sits cleanly over the keyboard
           geom.translate(-center.x, -center.y, -center.z)
-          const targetLen = 0.88
+          const targetLen = 0.84
           const maxDim = Math.max(size.x, size.y, size.z, 0.001)
           const scale = targetLen / maxDim
 
@@ -269,7 +274,7 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
           mesh.receiveShadow = true
           mesh.scale.setScalar(scale)
 
-          // Orient the arm lengthwise forward (-Z) reaching from shoulder toward keyboard
+          // Orient lengthwise forward (-Z) reaching toward the keyboard
           if (size.y >= size.z && size.y >= size.x) {
             mesh.rotation.x = Math.PI / 2
           } else if (size.x >= size.z && size.x >= size.y) {
@@ -294,6 +299,35 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
         rightArmPivot.add(rMesh)
       }
     )
+
+    // Wall Shelf + tiny books + succulent plant (cozy room props)
+    const shelf = new THREE.Mesh(
+      new THREE.BoxGeometry(1.65, 0.05, 0.28),
+      new THREE.MeshStandardMaterial({ color: '#241b15', roughness: 0.82 })
+    )
+    shelf.position.set(-1.65, 2.08, -1.42)
+    scene.add(shelf)
+    const bookColors = ['#3b4a62', '#6b423a', '#354f45', '#524963']
+    bookColors.forEach((col, i) => {
+      const book = new THREE.Mesh(
+        new THREE.BoxGeometry(0.065, 0.28 + (i % 2) * 0.05, 0.2),
+        new THREE.MeshStandardMaterial({ color: col, roughness: 0.75 })
+      )
+      book.position.set(-2.22 + i * 0.075, 2.24, -1.42)
+      scene.add(book)
+    })
+    const pot = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.08, 0.065, 0.14, 16),
+      new THREE.MeshStandardMaterial({ color: '#b56e54', roughness: 0.85 })
+    )
+    pot.position.set(-1.08, 2.18, -1.42)
+    scene.add(pot)
+    const plant = new THREE.Mesh(
+      new THREE.DodecahedronGeometry(0.11, 0),
+      new THREE.MeshStandardMaterial({ color: '#3b6b47', roughness: 0.9, flatShading: true })
+    )
+    plant.position.set(-1.08, 2.31, -1.42)
+    scene.add(plant)
 
     // Preallocated vectors for projecting the 3D monitor screen rectangle to viewport pixels
     const topLeft = new THREE.Vector3()

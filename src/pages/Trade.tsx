@@ -928,7 +928,7 @@ export function Trade() {
 
                   {/* DROPDOWN INVENTORY SELECTION FOR YOUR OFFER (Image 7 replaced with dropdown) */}
                   {activeDropdownSide === 'give' && (
-                    <div className="mt-2 p-2.5 rounded-xl bg-[#141414] flex flex-col gap-2 shadow-xl animate-in fade-in-50 duration-150">
+                    <div className="mt-2 p-2.5 rounded-[6px] bg-[#141414] flex flex-col gap-2 shadow-xl animate-in fade-in-50 duration-150">
                       <div className="flex items-center justify-between px-1">
                         <span className="text-[11px] font-bold text-white/70">
                           Select item from your Inventory:
@@ -1056,7 +1056,7 @@ export function Trade() {
 
                   {/* DROPDOWN INVENTORY SELECTION FOR THEIR OFFER (Image 7 replaced with dropdown) */}
                   {activeDropdownSide === 'receive' && (
-                    <div className="mt-2 p-2.5 rounded-xl bg-[#141414] flex flex-col gap-2 shadow-xl animate-in fade-in-50 duration-150">
+                    <div className="mt-2 p-2.5 rounded-[6px] bg-[#141414] flex flex-col gap-2 shadow-xl animate-in fade-in-50 duration-150">
                       <div className="flex items-center justify-between px-1">
                         <span className="text-[11px] font-bold text-white/70">
                           Select item from {selectedPartnerName || 'Partner'}'s items:

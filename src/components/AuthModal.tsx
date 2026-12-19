@@ -1,5 +1,21 @@
 import { useMemo, useRef, useState, type FormEvent } from 'react'
-import { Eye, EyeOff, Check, User, Mail, Lock, Calendar, ZoomOut } from 'lucide-react'
+import {
+  Eye,
+  EyeOff,
+  Check,
+  User,
+  Mail,
+  Lock,
+  Calendar,
+  ZoomOut,
+  Wifi,
+  Volume2,
+  Folder,
+  Terminal,
+  Sparkles,
+  MessageSquare,
+  Settings,
+} from 'lucide-react'
 import { useAuth, validateUsername } from '@/lib/auth'
 import { NovelianDeskScene } from '@/components/NovelianDeskScene'
 
@@ -164,13 +180,13 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
         </button>
       )}
 
-      {/* HTML Screen Overlay — locked to the exact projected 3D PC monitor face */}
+      {/* HTML Screen Overlay — locked to the exact projected 3D PC monitor face (Nov OS) */}
       <div
         ref={screenRef}
         onClick={() => {
           if (!monitorZoomed) setMonitorZoomed(true)
         }}
-        className={`fixed z-10 overflow-hidden rounded-[2px] bg-[#0d1015] flex items-center justify-center ${
+        className={`fixed z-10 overflow-hidden rounded-[2px] bg-[#0b0e14] flex flex-col ${
           monitorZoomed ? 'cursor-default' : 'cursor-pointer'
         }`}
         style={{
@@ -181,186 +197,90 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
           boxShadow: 'inset 0 0 28px rgba(0,0,0,0.65)',
         }}
       >
-        {/* Subtle desktop wallpaper inside the PC monitor */}
+        {/* Nov OS Wallpaper */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'radial-gradient(circle at 75% 20%, rgba(255,214,158,0.12), transparent 45%), linear-gradient(180deg, #10141b 0%, #090c11 100%)',
+              'radial-gradient(circle at 22% 18%, rgba(56,189,248,0.14), transparent 45%), radial-gradient(circle at 82% 78%, rgba(2,176,112,0.12), transparent 45%), linear-gradient(160deg, #11151d 0%, #090c11 100%)',
           }}
         />
 
-        {/* Signup / Login Window centered inside the monitor screen */}
-        <div className="relative z-10 w-full h-full overflow-y-auto no-scrollbar flex items-center justify-center p-2.5 sm:p-4">
+        {/* Nov OS Top Menu Bar */}
+        <div className="relative z-20 h-6 px-3 bg-black/55 backdrop-blur-md flex items-center justify-between text-[10px] font-medium text-white/80 shrink-0">
+          <div className="flex items-center gap-3">
+            <span className="flex items-center gap-1.5 font-bold text-white">
+              <img src="/logo.png" alt="Nov OS" className="size-3.5 object-contain" />
+              <span>Nov OS</span>
+            </span>
+            <span className="text-white/50 hidden sm:inline">File</span>
+            <span className="text-white/50 hidden sm:inline">Account</span>
+            <span className="text-white/50 hidden sm:inline">Help</span>
+          </div>
+          <div className="flex items-center gap-2 text-white/65 tabular-numbers">
+            <Wifi className="size-3" />
+            <Volume2 className="size-3" />
+            <span>
+              {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            </span>
+          </div>
+        </div>
+
+        {/* Desktop Area */}
+        <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center p-2 sm:p-3 overflow-hidden">
+          {/* Desktop Icons (left edge) */}
+          <div className="hidden sm:flex flex-col gap-2.5 absolute left-3 top-3 text-[9px] text-white/70 pointer-events-none">
+            <div className="flex flex-col items-center gap-0.5 w-11">
+              <div className="size-7 rounded-[5px] bg-white/[0.06] flex items-center justify-center">
+                <img src="/logo.png" alt="" className="size-4 object-contain" />
+              </div>
+              <span className="truncate">Novelo</span>
+            </div>
+            <div className="flex flex-col items-center gap-0.5 w-11">
+              <div className="size-7 rounded-[5px] bg-white/[0.06] flex items-center justify-center">
+                <Folder className="size-3.5 text-sky-300/80" />
+              </div>
+              <span className="truncate">Files</span>
+            </div>
+            <div className="flex flex-col items-center gap-0.5 w-11">
+              <div className="size-7 rounded-[5px] bg-white/[0.06] flex items-center justify-center">
+                <Terminal className="size-3.5 text-emerald-300/80" />
+              </div>
+              <span className="truncate">Shell</span>
+            </div>
+          </div>
+
+          {/* Native Nov OS Signup / Login Window */}
           <div
-            className={`w-full max-w-[410px] relative rounded-[6px] bg-[#141c15]/88 backdrop-blur-md shadow-[0_14px_40px_rgba(0,0,0,0.7)] px-5 py-4 sm:px-6 sm:py-5 overflow-hidden transition-transform duration-300 ${
-              monitorZoomed ? 'scale-100' : 'scale-[0.86] sm:scale-[0.9]'
+            className={`w-full max-w-[390px] max-h-full flex flex-col rounded-[6px] bg-[#141414]/96 shadow-[0_18px_48px_rgba(0,0,0,0.75)] overflow-hidden transition-transform duration-300 ${
+              monitorZoomed ? 'scale-100' : 'scale-[0.88] sm:scale-[0.92]'
             }`}
           >
-        {/* Firewatch-Style Layered Paper-Cut Sunset Forest Backdrop */}
-        <div
-          className="absolute inset-0 pointer-events-none overflow-hidden"
-          style={{
-            maskImage:
-              'linear-gradient(to bottom, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.92) 70%, rgba(0,0,0,0.65) 100%)',
-            WebkitMaskImage:
-              'linear-gradient(to bottom, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.92) 70%, rgba(0,0,0,0.65) 100%)',
-          }}
-        >
-          <svg
-            viewBox="0 0 460 560"
-            className="w-full h-full"
-            preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
-          >
-            <defs>
-              {/* Atmospheric sunset sky wash */}
-              <linearGradient id="fw-sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#f5b887" stopOpacity="0.22" />
-                <stop offset="38%" stopColor="#d98779" stopOpacity="0.16" />
-                <stop offset="75%" stopColor="#35443a" stopOpacity="0.12" />
-                <stop offset="100%" stopColor="#0d120f" stopOpacity="0.3" />
-              </linearGradient>
-              <radialGradient id="fw-sun-glow" cx="78%" cy="13%" r="48%">
-                <stop offset="0%" stopColor="#fff0cc" stopOpacity="0.65" />
-                <stop offset="28%" stopColor="#ffc585" stopOpacity="0.28" />
-                <stop offset="68%" stopColor="#e88d67" stopOpacity="0.08" />
-                <stop offset="100%" stopColor="#e88d67" stopOpacity="0" />
-              </radialGradient>
-              <linearGradient id="fw-ray" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#ffe4b5" stopOpacity="0.18" />
-                <stop offset="100%" stopColor="#ffe4b5" stopOpacity="0" />
-              </linearGradient>
+            {/* OS Window Title Bar */}
+            <div className="h-7 px-3 bg-[#1c1c1c] flex items-center justify-between shrink-0">
+              <div className="flex items-center gap-1.5">
+                <span className="size-2 rounded-full bg-[#ff5f57]" />
+                <span className="size-2 rounded-full bg-[#febc2e]" />
+                <span className="size-2 rounded-full bg-[#28c840]" />
+              </div>
+              <span className="text-[10px] font-semibold text-white/60 truncate">
+                {activeTab === 'register' ? 'Novelo — Create Account' : 'Novelo — Sign In'}
+              </span>
+              <div className="w-8" />
+            </div>
 
-              {/* 5 Depth-Layered Atmospheric Silhouettes (far -> near) */}
-              <linearGradient id="fw-layer-1" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#c49389" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#6b5862" stopOpacity="0.22" />
-              </linearGradient>
-              <linearGradient id="fw-layer-2" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#758f6e" stopOpacity="0.52" />
-                <stop offset="100%" stopColor="#344537" stopOpacity="0.34" />
-              </linearGradient>
-              <linearGradient id="fw-layer-3" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#4c6b46" stopOpacity="0.68" />
-                <stop offset="100%" stopColor="#223322" stopOpacity="0.52" />
-              </linearGradient>
-              <linearGradient id="fw-layer-4" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#2f4a2c" stopOpacity="0.82" />
-                <stop offset="100%" stopColor="#142114" stopOpacity="0.72" />
-              </linearGradient>
-              <linearGradient id="fw-layer-5" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#162415" stopOpacity="0.92" />
-                <stop offset="100%" stopColor="#0a100a" stopOpacity="0.95" />
-              </linearGradient>
-
-              {/* Soft paper-grain texture */}
-              <filter id="fw-grain" x="0%" y="0%" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
-                <feColorMatrix type="saturate" values="0" />
-              </filter>
-            </defs>
-
-            {/* Sky & Glowing Sunset Sun */}
-            <rect width="460" height="560" fill="url(#fw-sky)" />
-            <rect width="460" height="560" fill="url(#fw-sun-glow)" />
-
-            {/* Soft Volumetric Sunbeams */}
-            <polygon points="362,72 60,310 155,340" fill="url(#fw-ray)" />
-            <polygon points="362,72 195,355 295,375" fill="url(#fw-ray)" />
-
-            {/* Glowing Sun Disc */}
-            <circle cx="362" cy="72" r="34" fill="#ffe0aa" fillOpacity="0.24" />
-            <circle cx="362" cy="72" r="20" fill="#ffefd1" fillOpacity="0.55" />
-            <circle cx="362" cy="72" r="12" fill="#fff8e8" fillOpacity="0.88" />
-
-            {/* Layer 1: Distant Misty Mountain Ridge */}
-            <path
-              d="M0 202 L58 174 L118 194 L182 158 L248 188 L322 152 L392 180 L460 162 L460 560 L0 560 Z"
-              fill="url(#fw-layer-1)"
-            />
-
-            {/* Layer 2: Hazy Pine Ridge with Soft Forest Crest */}
-            <path
-              d="M0 232 Q74 202 146 226 Q220 198 296 220 Q378 192 460 214 L460 560 L0 560 Z"
-              fill="url(#fw-layer-2)"
-            />
-            <g fill="url(#fw-layer-2)">
-              <path d="M18 226 L28 192 L38 226 Z M34 224 L46 186 L58 224 Z M344 210 L356 174 L368 210 Z M366 208 L378 178 L390 208 Z M408 212 L422 170 L436 212 Z" />
-            </g>
-
-            {/* Layer 3: Midground Rolling Forest Hills & Pine Silhouettes */}
-            <path
-              d="M0 284 Q112 248 228 278 T460 256 L460 560 L0 560 Z"
-              fill="url(#fw-layer-3)"
-            />
-            <g fill="url(#fw-layer-3)">
-              <path d="M8 282 L22 232 L36 282 Z M32 278 L48 220 L64 278 Z M58 274 L72 236 L86 274 Z" />
-              <path d="M312 272 L326 228 L340 272 Z M336 270 L354 212 L372 270 Z M368 266 L384 224 L400 266 Z M404 262 L424 208 L444 262 Z" />
-            </g>
-
-            {/* Layer 4: Closer Lush Treeline & Meadow Valley */}
-            <path
-              d="M0 366 Q130 332 252 358 T460 342 L460 560 L0 560 Z"
-              fill="url(#fw-layer-4)"
-            />
-            <g fill="url(#fw-layer-4)">
-              <path d="M-8 368 L14 294 L36 368 Z M26 364 L46 306 L66 364 Z" />
-              <path d="M388 352 L410 288 L432 352 Z M420 350 L444 276 L468 350 Z" />
-            </g>
-
-            {/* Layer 5: Deep Foreground Pine Framing (Bottom Corners) */}
-            <path
-              d="M0 448 Q125 426 240 448 T460 436 L460 560 L0 560 Z"
-              fill="url(#fw-layer-5)"
-            />
-            <g fill="url(#fw-layer-5)">
-              <path d="M-10 462 L18 362 L46 462 Z M24 468 L48 390 L72 468 Z" />
-              <path d="M396 456 L422 374 L448 456 Z M428 460 L456 356 L484 460 Z" />
-            </g>
-
-            {/* Subtle Tactile Paper Grain */}
-            <rect width="460" height="560" filter="url(#fw-grain)" opacity="0.045" />
-          </svg>
-
-          {/* Soft center readability scrim so form text stays crisp over the layers */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 80% 56% at 50% 56%, rgba(17,26,18,0.42) 0%, rgba(17,26,18,0.14) 74%, transparent 100%)',
-            }}
-          />
-        </div>
-
-        <div
-          className="absolute inset-x-8 top-0 h-px pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(90deg, transparent, rgba(255,228,184,0.38), transparent)',
-          }}
-        />
-
-        {/* Floating Cat Icon with Soft Spotlight Glow */}
-        <div className="relative z-10 mb-3 flex items-center justify-center">
-          <div
-            className="absolute size-24 rounded-full blur-2xl opacity-35 pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(255,228,184,0.45), transparent 70%)' }}
-          />
-          <img
-            src="/logo.png"
-            alt="Novelo"
-            className="relative size-16 object-contain drop-shadow-[0_10px_22px_rgba(0,0,0,0.65)]"
-          />
-        </div>
-
-        <h1 className="relative z-10 text-[24px] md:text-[26px] font-black tracking-tight text-white text-center m-0 mb-5 leading-tight">
-          {activeTab === 'register'
-            ? 'Create a Novelo account'
-            : mode === 'login-only'
-              ? 'Log in to Novelo Studio'
-              : 'Log in to Novelo'}
-        </h1>
+            {/* OS Window Content */}
+            <div className="p-4 sm:p-5 overflow-y-auto no-scrollbar">
+              <div className="flex items-center justify-center gap-2 mb-3">
+                <img src="/logo.png" alt="Novelo" className="size-8 object-contain" />
+                <h1 className="text-base sm:text-lg font-black tracking-tight text-white m-0">
+                  {activeTab === 'register'
+                    ? 'Create a Novelo account'
+                    : mode === 'login-only'
+                      ? 'Log in to Novelo Studio'
+                      : 'Log in to Novelo'}
+                </h1>
+              </div>
 
         <form onSubmit={handleSubmit} className="relative z-10 flex flex-col gap-3.5">
           {(error || authUrlError) && (
@@ -622,6 +542,25 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
             </p>
           )}
         </form>
+            </div>
+          </div>
+        </div>
+
+        {/* Nov OS Bottom Dock */}
+        <div className="relative z-20 h-9 flex items-center justify-center pb-1.5 shrink-0 pointer-events-none">
+          <div className="px-2.5 py-1 rounded-[6px] bg-black/55 backdrop-blur-md flex items-center gap-2.5">
+            <div className="size-5 rounded-[4px] bg-white/[0.12] flex items-center justify-center">
+              <img src="/logo.png" alt="" className="size-3.5 object-contain" />
+            </div>
+            <div className="size-5 rounded-[4px] bg-white/[0.06] flex items-center justify-center text-white/65">
+              <Sparkles className="size-3" />
+            </div>
+            <div className="size-5 rounded-[4px] bg-white/[0.06] flex items-center justify-center text-white/65">
+              <MessageSquare className="size-3" />
+            </div>
+            <div className="size-5 rounded-[4px] bg-white/[0.06] flex items-center justify-center text-white/65">
+              <Settings className="size-3" />
+            </div>
           </div>
         </div>
 
@@ -630,11 +569,11 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(125deg, rgba(255,255,255,0.035) 0%, transparent 32%, transparent 100%)',
+              'linear-gradient(125deg, rgba(255,255,255,0.03) 0%, transparent 32%, transparent 100%)',
           }}
         />
         {!monitorZoomed && (
-          <div className="absolute bottom-2 right-2.5 pointer-events-none px-2 py-0.5 rounded-[4px] bg-black/55 text-[10px] font-medium text-white/65">
+          <div className="absolute bottom-2 right-2.5 z-30 pointer-events-none px-2 py-0.5 rounded-[4px] bg-black/60 text-[9px] font-medium text-white/70">
             Click screen to zoom in
           </div>
         )}

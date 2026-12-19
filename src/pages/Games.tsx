@@ -1,11 +1,12 @@
 import { useState, useMemo, useEffect } from 'react'
-import { Search, Play, ChevronLeft, ChevronRight, ThumbsUp, Sparkles } from 'lucide-react'
+import { Search, Play, ChevronLeft, ChevronRight, ThumbsUp, Sparkles, User } from 'lucide-react'
 import { GameCard } from '@/components/GameCard'
 import { GameDetailModal } from '@/components/GameDetailModal'
 import type { GameDetailData } from '@/data/homeGames'
 import { cn } from '@/lib/utils'
 import { fetchPublicExperiences } from '@/lib/supabase'
 import { getGameStats } from '@/lib/gameStats'
+import { subscribeGamePresence } from '@/lib/gamePresence'
 
 const CATEGORIES = [
   { id: 'all', label: 'All Experiences' },
@@ -23,6 +24,7 @@ export function Games() {
   const [selectedGame, setSelectedGame] = useState<GameDetailData | null>(null)
   const [allGames, setAllGames] = useState<GameDetailData[]>([])
   const [featuredIndex, setFeaturedIndex] = useState(0)
+  const [featuredCcu, setFeaturedCcu] = useState(0)
 
   useEffect(() => {
     let cancelled = false
@@ -149,14 +151,23 @@ export function Games() {
   const safeFeaturedIndex = featuredGames.length > 0 ? featuredIndex % featuredGames.length : 0
   const featuredGame = featuredGames[safeFeaturedIndex] || null
   const featuredStats = useMemo(() => {
-    if (!featuredGame) return { likePercent: 0, visits: 0 }
+    if (!featuredGame) return { likePercent: 0 }
     const s = getGameStats(featuredGame.id)
     const total = s.likes + s.dislikes
     return {
       likePercent: total > 0 ? Math.round((s.likes / total) * 100) : 0,
-      visits: s.visits,
     }
   }, [featuredGame])
+
+  useEffect(() => {
+    if (!featuredGame) {
+      setFeaturedCcu(0)
+      return
+    }
+    return subscribeGamePresence(featuredGame.id, (sessions) => {
+      setFeaturedCcu(sessions.length)
+    })
+  }, [featuredGame?.id])
 
   return (
     <div className="p-4 md:p-6 lg:p-7 flex flex-col gap-6 max-w-[1700px]">
@@ -186,83 +197,96 @@ export function Games() {
         </div>
       </div>
 
-      {/* Featured Spotlight Hero (full-bleed ambient banner) */}
+      {/* Crisp Spotlight Showcase (sharp 16:9 preview + ambient info panel) */}
       {featuredGame && !searchQuery && selectedCategory === 'all' && (
         <section className="flex flex-col gap-3">
-          <div className="relative w-full h-[260px] md:h-[320px] lg:h-[360px] rounded-[6px] overflow-hidden bg-[#141414]">
-            {featuredGame.thumbnail ? (
+          <div className="relative rounded-[6px] overflow-hidden bg-[#141414] grid grid-cols-1 lg:grid-cols-12">
+            {/* Subtle blurred color wash from active game thumbnail */}
+            {featuredGame.thumbnail && (
               <img
                 src={featuredGame.thumbnail}
-                alt={featuredGame.name}
-                className="absolute inset-0 w-full h-full object-cover transition-all duration-500"
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover blur-3xl scale-125 opacity-[0.18] pointer-events-none"
               />
-            ) : (
-              <div className="absolute inset-0 flex items-center justify-center bg-[#141414]">
-                <Sparkles className="size-12 text-white/15" />
-              </div>
             )}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#141414]/65 via-[#141414]/85 to-[#141414]/95 pointer-events-none" />
 
-            {/* Ambient gradient overlay for crisp legibility */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/35 to-transparent" />
-
-            {/* Top-right carousel arrows */}
-            {featuredGames.length > 1 && (
-              <div className="absolute top-4 right-4 flex items-center gap-1.5 z-10">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setFeaturedIndex((prev) => (prev - 1 + featuredGames.length) % featuredGames.length)
-                  }
-                  aria-label="Previous featured game"
-                  className="size-8 rounded-[5px] bg-black/45 hover:bg-black/70 text-white/80 hover:text-white flex items-center justify-center cursor-pointer border-none transition-colors"
-                >
-                  <ChevronLeft className="size-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFeaturedIndex((prev) => (prev + 1) % featuredGames.length)}
-                  aria-label="Next featured game"
-                  className="size-8 rounded-[5px] bg-black/45 hover:bg-black/70 text-white/80 hover:text-white flex items-center justify-center cursor-pointer border-none transition-colors"
-                >
-                  <ChevronRight className="size-4" />
-                </button>
+            {/* Left: Crisp native 16:9 preview image (never stretched or cropped weirdly) */}
+            <div className="relative z-10 lg:col-span-5 xl:col-span-4 p-4 lg:p-5 flex items-center">
+              <div className="w-full aspect-[16/9] rounded-[6px] overflow-hidden bg-[#1c1c1c] shadow-[0_12px_32px_rgba(0,0,0,0.55)]">
+                {featuredGame.thumbnail ? (
+                  <img
+                    src={featuredGame.thumbnail}
+                    alt={featuredGame.name}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-[#1c1c1c]">
+                    <Sparkles className="size-10 text-white/20" />
+                  </div>
+                )}
               </div>
-            )}
+            </div>
 
-            {/* Bottom content row */}
-            <div className="relative z-10 h-full p-5 md:p-7 flex flex-col md:flex-row md:items-end justify-between gap-5">
-              <div className="flex flex-col gap-2.5 max-w-xl">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-white/60">
-                  Spotlight
-                </span>
-                <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight leading-none m-0">
-                  {featuredGame.name}
-                </h2>
-                <p className="text-xs md:text-sm text-white/70 line-clamp-2 m-0">
-                  {featuredGame.description || 'Created in Novelo Studio.'}
-                </p>
-
-                <div className="flex items-center gap-3 text-xs font-medium text-white/70 tabular-numbers">
-                  <span>By {featuredGame.creator}</span>
-                  <span className="text-white/30">•</span>
-                  <span className="flex items-center gap-1">
-                    <Play className="size-3 fill-current" />
-                    {featuredStats.visits.toLocaleString()} plays
+            {/* Right: Clean metadata, stats & actions */}
+            <div className="relative z-10 lg:col-span-7 xl:col-span-8 p-5 pt-0 lg:pt-5 lg:pl-2 flex flex-col justify-between gap-4">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex flex-col gap-1.5 min-w-0">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-white/45">
+                    Spotlight
                   </span>
-                  <span className="text-white/30">•</span>
+                  <h2 className="text-xl md:text-2xl font-black text-white tracking-tight leading-tight m-0 truncate">
+                    {featuredGame.name}
+                  </h2>
+                  <p className="text-xs md:text-sm text-white/60 line-clamp-2 m-0 max-w-xl">
+                    {featuredGame.description || 'Created in Novelo Studio.'}
+                  </p>
+                </div>
+
+                {featuredGames.length > 1 && (
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFeaturedIndex((prev) => (prev - 1 + featuredGames.length) % featuredGames.length)
+                      }
+                      aria-label="Previous featured game"
+                      className="size-8 rounded-[5px] bg-white/[0.06] hover:bg-white/[0.12] text-white/75 hover:text-white flex items-center justify-center cursor-pointer border-none transition-colors"
+                    >
+                      <ChevronLeft className="size-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setFeaturedIndex((prev) => (prev + 1) % featuredGames.length)}
+                      aria-label="Next featured game"
+                      className="size-8 rounded-[5px] bg-white/[0.06] hover:bg-white/[0.12] text-white/75 hover:text-white flex items-center justify-center cursor-pointer border-none transition-colors"
+                    >
+                      <ChevronRight className="size-4" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-white/65 tabular-numbers">
+                  <span>By <span className="text-white/90 font-semibold">{featuredGame.creator}</span></span>
+                  <span className="flex items-center gap-1 text-white/75">
+                    <User className="size-3.5" />
+                    {featuredCcu.toLocaleString()} playing
+                  </span>
                   <span
                     className={cn(
                       'flex items-center gap-1',
                       featuredStats.likePercent < 60 ? 'text-[#ef4444]' : 'text-[#02b070]'
                     )}
                   >
-                    <ThumbsUp className="size-3 fill-current" />
+                    <ThumbsUp className="size-3.5 fill-current" />
                     {featuredStats.likePercent}% liked
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2.5 pt-1">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => setSelectedGame(featuredGame)}
@@ -274,42 +298,47 @@ export function Games() {
                   <button
                     type="button"
                     onClick={() => setSelectedGame(featuredGame)}
-                    className="h-9 px-4 rounded-[5px] bg-white/[0.1] hover:bg-white/[0.16] text-xs md:text-sm font-medium text-white cursor-pointer border-none transition-colors"
+                    className="h-9 px-4 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] text-xs md:text-sm font-medium text-white cursor-pointer border-none transition-colors"
                   >
                     Details
                   </button>
                 </div>
               </div>
-
-              {/* Compact thumbnail selector strip */}
-              {featuredGames.length > 1 && (
-                <div className="hidden lg:flex items-center gap-2 shrink-0">
-                  {featuredGames.map((g, idx) => {
-                    const active = idx === safeFeaturedIndex
-                    return (
-                      <button
-                        key={g.id}
-                        type="button"
-                        onClick={() => setFeaturedIndex(idx)}
-                        className={cn(
-                          'w-24 aspect-[16/9] rounded-[5px] overflow-hidden bg-[#1c1c1c] cursor-pointer p-0 border-none transition-all',
-                          active ? 'opacity-100 scale-[1.04]' : 'opacity-45 hover:opacity-80'
-                        )}
-                      >
-                        {g.thumbnail ? (
-                          <img src={g.thumbnail} alt={g.name} className="w-full h-full object-cover" />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center bg-[#141414]">
-                            <Sparkles className="size-4 text-white/25" />
-                          </div>
-                        )}
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
             </div>
           </div>
+
+          {/* Crisp Thumbnail Selector Row underneath */}
+          {featuredGames.length > 1 && (
+            <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-6 gap-3">
+              {featuredGames.map((g, idx) => {
+                const active = idx === safeFeaturedIndex
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    onClick={() => setFeaturedIndex(idx)}
+                    className={cn(
+                      'flex flex-col text-left bg-transparent p-0 border-none outline-none cursor-pointer transition-opacity',
+                      active ? 'opacity-100' : 'opacity-45 hover:opacity-80'
+                    )}
+                  >
+                    <div className="w-full aspect-[16/9] rounded-[6px] overflow-hidden bg-[#1c1c1c]">
+                      {g.thumbnail ? (
+                        <img src={g.thumbnail} alt={g.name} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-[#141414]">
+                          <Sparkles className="size-4 text-white/25" />
+                        </div>
+                      )}
+                    </div>
+                    <span className="mt-1.5 text-[11px] font-semibold text-white truncate px-0.5">
+                      {g.name}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          )}
         </section>
       )}
 
