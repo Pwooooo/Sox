@@ -363,6 +363,18 @@ export function attachStandardFaceToModel(model: THREE.Object3D): void {
   attachParent.add(faceMesh)
 }
 
+const clothingTextureCache = new Map<string, THREE.Texture>()
+
+function getCachedClothingTexture(src: string): THREE.Texture {
+  const existing = clothingTextureCache.get(src)
+  if (existing) return existing
+  const tex = new THREE.TextureLoader().load(src)
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.anisotropy = 4
+  clothingTextureCache.set(src, tex)
+  return tex
+}
+
 export function applyAvatarToRiggedModel(
   model: THREE.Object3D,
   colors: BodyColors | null,
@@ -416,19 +428,19 @@ export function applyAvatarToRiggedModel(
 
   if (!sel) return
 
-  const makeTemplateMat = (src: string) => {
-    const tex = new THREE.TextureLoader().load(src)
-    tex.colorSpace = THREE.SRGBColorSpace
+  const makeTemplateMat = (src: string, layerOrder: number) => {
+    const tex = getCachedClothingTexture(src)
     return new THREE.MeshStandardMaterial({
       map: tex,
       transparent: true,
       alphaTest: 0.05,
       roughness: 0.65,
       metalness: 0,
-      side: THREE.DoubleSide,
+      side: THREE.FrontSide,
       depthWrite: true,
       polygonOffset: true,
-      polygonOffsetFactor: -1,
+      polygonOffsetFactor: -layerOrder,
+      polygonOffsetUnits: -layerOrder * 2,
     })
   }
 
@@ -436,7 +448,8 @@ export function applyAvatarToRiggedModel(
     key: 'torso' | 'leftArm' | 'rightArm' | 'leftLeg' | 'rightLeg',
     regions: TemplateRegions,
     mat: THREE.MeshStandardMaterial,
-    inflate: number
+    inflate: number,
+    renderOrder: number
   ) => {
     const baseMesh = slots[key]
     if (!baseMesh || !baseMesh.parent) return
@@ -453,22 +466,23 @@ export function applyAvatarToRiggedModel(
       overlay.quaternion.copy(baseMesh.quaternion)
       overlay.scale.copy(baseMesh.scale)
     }
+    overlay.renderOrder = renderOrder
     overlay.userData.__noveloClothingOverlay = true
     baseMesh.parent.add(overlay)
   }
 
   if (sel.pants) {
-    const pantsMat = makeTemplateMat(sel.pants)
-    spawnOverlay('torso', TORSO_REGIONS, pantsMat, 0.004)
-    spawnOverlay('rightLeg', RIGHT_LIMB_REGIONS, pantsMat, 0.005)
-    spawnOverlay('leftLeg', LEFT_LIMB_REGIONS, pantsMat, 0.005)
+    const pantsMat = makeTemplateMat(sel.pants, 1)
+    spawnOverlay('torso', TORSO_REGIONS, pantsMat, 0.012, 1)
+    spawnOverlay('rightLeg', RIGHT_LIMB_REGIONS, pantsMat, 0.014, 1)
+    spawnOverlay('leftLeg', LEFT_LIMB_REGIONS, pantsMat, 0.014, 1)
   }
 
   if (sel.shirt) {
-    const shirtMat = makeTemplateMat(sel.shirt)
-    spawnOverlay('torso', TORSO_REGIONS, shirtMat, 0.008)
-    spawnOverlay('rightArm', RIGHT_LIMB_REGIONS, shirtMat, 0.008)
-    spawnOverlay('leftArm', LEFT_LIMB_REGIONS, shirtMat, 0.008)
+    const shirtMat = makeTemplateMat(sel.shirt, 2)
+    spawnOverlay('torso', TORSO_REGIONS, shirtMat, 0.02, 2)
+    spawnOverlay('rightArm', RIGHT_LIMB_REGIONS, shirtMat, 0.02, 2)
+    spawnOverlay('leftArm', LEFT_LIMB_REGIONS, shirtMat, 0.02, 2)
   }
 
   if (sel.tshirt && slots.torso) {
@@ -497,8 +511,7 @@ export function applyAvatarToRiggedModel(
     )
     void modelInv
 
-    const tex = new THREE.TextureLoader().load(sel.tshirt)
-    tex.colorSpace = THREE.SRGBColorSpace
+    const tex = getCachedClothingTexture(sel.tshirt)
     const mat = new THREE.MeshStandardMaterial({
       map: tex,
       transparent: true,
@@ -507,14 +520,16 @@ export function applyAvatarToRiggedModel(
       metalness: 0,
       depthWrite: false,
       polygonOffset: true,
-      polygonOffsetFactor: -2,
+      polygonOffsetFactor: -4,
+      polygonOffsetUnits: -8,
     })
     const decalSize = Math.min(size.x, size.y) * 0.75
     const decal = new THREE.Mesh(new THREE.PlaneGeometry(decalSize, decalSize), mat)
-    const frontOffset = new THREE.Vector3(0, 0, size.z * 0.5 + 0.028).applyQuaternion(localQuat)
+    const frontOffset = new THREE.Vector3(0, 0, size.z * 0.5 + 0.042).applyQuaternion(localQuat)
     decal.position.copy(localPos).add(frontOffset)
     decal.quaternion.copy(localQuat)
     decal.scale.copy(localScale)
+    decal.renderOrder = 3
     decal.userData.__noveloClothingOverlay = true
     torsoParent.add(decal)
   }
