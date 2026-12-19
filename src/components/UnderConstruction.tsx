@@ -48,7 +48,7 @@ export function UnderConstruction({
           {onGoHome && (
             <button
               onClick={onGoHome}
-              className="h-9 px-4 rounded-[5px] bg-white hover:bg-neutral-200 text-black text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer border-none shadow-md active:scale-95"
+ className="novelo-btn-white h-9 px-4 text-xs flex items-center gap-2 transition-all cursor-pointer active:scale-95"
             >
               <Home className="size-3.5" />
               <span>Go home</span>

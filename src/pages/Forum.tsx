@@ -599,7 +599,7 @@ export function Forum() {
               <button
                 type="submit"
                 disabled={!replyText.trim()}
-                className="h-8 px-3.5 rounded-[5px] bg-white text-black hover:bg-neutral-200 disabled:opacity-40 text-xs font-semibold flex items-center gap-1.5 cursor-pointer border-none"
+ className="novelo-btn-white h-8 px-3.5 disabled:opacity-40 text-xs flex items-center gap-1.5 cursor-pointer "
               >
                 <Send className="size-3.5" />
                 <span>Reply</span>
@@ -626,7 +626,7 @@ export function Forum() {
 
         <button
           onClick={() => setShowModal(true)}
-          className="h-10 px-4 rounded-[5px] bg-white text-black hover:bg-neutral-200 transition-all font-semibold text-xs flex items-center gap-1.5 cursor-pointer border-none shadow-md"
+ className="novelo-btn-white h-10 px-4 transition-all text-xs flex items-center gap-1.5 cursor-pointer "
         >
           <Plus className="size-4" />
           <span>New Discussion</span>
@@ -683,7 +683,7 @@ export function Forum() {
           </div>
           <button
             onClick={() => setShowModal(true)}
-            className="mt-1 h-9 px-4 rounded-[5px] bg-white text-black hover:bg-neutral-200 transition-all font-semibold text-xs flex items-center gap-1.5 cursor-pointer border-none"
+ className="novelo-btn-white mt-1 h-9 px-4 transition-all text-xs flex items-center gap-1.5 cursor-pointer "
           >
             <Plus className="size-3.5" />
             <span>New Discussion</span>
@@ -804,7 +804,7 @@ export function Forum() {
               <button
                 type="submit"
                 disabled={!newTitle.trim()}
-                className="h-8.5 px-3.5 rounded-[5px] bg-white text-black hover:bg-neutral-200 disabled:opacity-40 text-xs font-semibold cursor-pointer border-none transition-colors"
+ className="novelo-btn-white h-8.5 px-3.5 disabled:opacity-40 text-xs cursor-pointer transition-colors"
               >
                 Post Discussion
               </button>

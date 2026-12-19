@@ -166,7 +166,7 @@ export function Store() {
                     !available
                       ? 'bg-[#1c1c1c] text-white/35 cursor-not-allowed'
                       : pkg.popular
-                        ? 'bg-white hover:bg-neutral-200 text-black cursor-pointer active:scale-[0.98]'
+                        ? 'novelo-btn-white cursor-pointer'
                         : 'bg-[#1c1c1c] hover:bg-[#222222] text-white cursor-pointer active:scale-[0.98]'
                   }`}
                 >

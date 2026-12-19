@@ -214,3 +214,42 @@ div[class*="overflow-"]::-webkit-scrollbar,
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.7);
   cursor: pointer;
 }
+
+/* Universal Luduvo-matched gradient buttons */
+.novelo-btn-white {
+  background-image: linear-gradient(to bottom, #ffffff, #e4e4e7);
+  background-color: #e4e4e7;
+  background-origin: border-box;
+  border: 1px solid #d4d4d8;
+  border-radius: 4px;
+  color: #0a0a0a;
+  font-weight: 500;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.36);
+  transition: background-image 150ms ease, border-color 150ms ease, filter 150ms ease, transform 120ms ease;
+}
+.novelo-btn-white:hover:not(:disabled) {
+  background-image: linear-gradient(to bottom, #ffffff, #f1f1f4);
+  border-color: #e4e4e7;
+}
+.novelo-btn-white:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.novelo-btn-destructive {
+  background-image: linear-gradient(to bottom, #ff6b63, #ef4444);
+  background-color: #ef4444;
+  background-origin: border-box;
+  border: 1px solid #f55a54;
+  border-radius: 4px;
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.36);
+  transition: background-image 150ms ease, border-color 150ms ease, filter 150ms ease, transform 120ms ease;
+}
+.novelo-btn-destructive:hover:not(:disabled) {
+  background-image: linear-gradient(to bottom, #ff7a73, #f35353);
+  border-color: #ff6b63;
+}
+.novelo-btn-destructive:active:not(:disabled) {
+  transform: scale(0.98);
+}

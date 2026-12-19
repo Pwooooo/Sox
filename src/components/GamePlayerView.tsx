@@ -1032,7 +1032,7 @@ export function GamePlayerView({ gameId, onLeave }: GamePlayerViewProps) {
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
-                className="h-10 px-4 rounded-[5px] bg-white hover:bg-neutral-200 border-none text-xs font-semibold text-black flex items-center justify-center gap-2 cursor-pointer transition-all duration-200"
+ className="novelo-btn-white h-10 px-4 text-xs flex items-center justify-center gap-2 cursor-pointer transition-all duration-200"
               >
                 <span className="px-1.5 py-0.5 rounded-[4px] border border-black/30 text-[10px] font-bold leading-none">
                   ESC
@@ -1099,7 +1099,7 @@ export function GamePlayerView({ gameId, onLeave }: GamePlayerViewProps) {
           <button
             type="button"
             onClick={onLeave}
-            className="h-9 px-4 rounded-[5px] bg-white text-black hover:bg-neutral-200 text-xs font-semibold cursor-pointer border-none"
+ className="novelo-btn-white h-9 px-4 text-xs cursor-pointer "
           >
             Back to Novelo
           </button>

@@ -663,7 +663,7 @@ export function Create({ onClose }: CreateProps) {
             {/* Publish button */}
             <button
               onClick={() => showToast(`Place "${activeExp.name}" published successfully!`)}
-              className="h-8 px-3 rounded-[6px] bg-white hover:bg-neutral-200 text-black font-semibold text-xs flex items-center gap-1.5 cursor-pointer border-none shadow-sm transition-all"
+ className="novelo-btn-white h-8 px-3 text-xs flex items-center gap-1.5 cursor-pointer transition-all"
             >
               <Upload className="size-3" />
               <span>Publish</span>
@@ -1515,7 +1515,7 @@ export function Create({ onClose }: CreateProps) {
                           setExperiences((prev) => [newExp, ...prev])
                           openGameDetails(newExp)
                         }}
-                        className="h-9 px-4 rounded-[5px] bg-white hover:bg-neutral-200 text-black font-semibold text-xs flex items-center gap-2 transition-all cursor-pointer border-none shadow-md active:scale-95"
+ className="novelo-btn-white h-9 px-4 text-xs flex items-center gap-2 transition-all cursor-pointer active:scale-95"
                       >
                         <span>Create Experience</span>
                         <SquareArrowOutUpRight className="size-3.5 text-black" />

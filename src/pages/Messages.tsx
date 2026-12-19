@@ -204,7 +204,7 @@ export function Messages() {
                 <button
                   type="submit"
                   disabled={!inputText.trim()}
-                  className="size-10 rounded-[5px] bg-white text-black disabled:bg-white/10 disabled:text-white/30 hover:bg-neutral-200 transition-all flex items-center justify-center cursor-pointer border-none shrink-0 shadow-md"
+                  className="novelo-btn-white size-10 disabled:opacity-30 transition-all flex items-center justify-center cursor-pointer shrink-0"
                 >
                   <Send className="size-4" />
                 </button>
