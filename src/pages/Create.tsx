@@ -810,7 +810,7 @@ export function Create({ onClose }: CreateProps) {
         <WaveBackground />
 
         {/* Top Breadcrumb Header Bar */}
-        <div className="h-14 px-6 md:px-12 border-b border-white/[0.04] flex items-center justify-between shrink-0 bg-[#0a0a0a]/30 backdrop-blur-md relative z-10">
+        <div className="h-14 px-6 md:px-12 flex items-center justify-between shrink-0 bg-[#0a0a0a]/30 backdrop-blur-md relative z-10">
           <div className="flex items-center gap-2.5 text-xs text-white/60">
             <button
               onClick={() => setViewMode('dashboard')}
@@ -829,7 +829,7 @@ export function Create({ onClose }: CreateProps) {
             {onClose && (
               <button
                 onClick={onClose}
-                className="size-7 rounded-[6px] bg-white/[0.06] hover:bg-white/[0.12] text-white/70 hover:text-white flex items-center justify-center cursor-pointer border-none transition-colors"
+                className="size-7 rounded-[5px] bg-transparent hover:bg-white/[0.08] text-white/70 hover:text-white flex items-center justify-center cursor-pointer border-none transition-colors"
                 title="Close"
               >
                 <X className="size-4" />
@@ -849,12 +849,12 @@ export function Create({ onClose }: CreateProps) {
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-4 flex-wrap">
               {/* Box 1: Game Icon */}
-              <div className="relative size-28 rounded-xl bg-[#141414] border border-white/[0.08] flex items-center justify-center overflow-hidden group shadow-md">
+              <div className="relative size-28 rounded-[6px] bg-[#141414] flex items-center justify-center overflow-hidden group">
                 <svg viewBox="0 0 100 100" className="size-14 text-white/20" fill="currentColor">
                   <path d="M 28 16 L 86 28 L 72 86 L 14 74 Z M 44 45 L 59 48 L 55 63 L 40 60 Z" fillRule="evenodd" />
                 </svg>
                 <button
-                  className="size-7 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center absolute top-2 right-2 cursor-pointer border-none shadow-sm transition-colors"
+                  className="size-7 rounded-[5px] bg-black/70 hover:bg-black text-white flex items-center justify-center absolute top-2 right-2 cursor-pointer border-none transition-colors"
                   title="Edit Icon"
                 >
                   <Pencil className="size-3.5" />
@@ -862,10 +862,10 @@ export function Create({ onClose }: CreateProps) {
               </div>
 
               {/* Box 2: Thumbnail */}
-              <div className="relative w-48 h-28 rounded-xl bg-[#141414] border border-white/[0.08] flex items-center justify-center overflow-hidden group shadow-md">
+              <div className="relative w-48 h-28 rounded-[6px] bg-[#141414] flex items-center justify-center overflow-hidden group">
                 <ExperienceCardThumbnail exp={activeExp} />
                 <button
-                  className="size-7 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center absolute top-2 right-2 cursor-pointer border-none shadow-sm transition-colors z-10"
+                  className="size-7 rounded-[5px] bg-black/70 hover:bg-black text-white flex items-center justify-center absolute top-2 right-2 cursor-pointer border-none transition-colors z-10"
                   title="Edit Thumbnail"
                 >
                   <Pencil className="size-3.5" />
@@ -889,7 +889,7 @@ export function Create({ onClose }: CreateProps) {
               maxLength={50}
               value={formName}
               onChange={(e) => setFormName(e.target.value)}
-              className="w-full h-10 px-3.5 rounded-[8px] bg-[#141414] border border-white/[0.08] text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25 transition-colors"
+              className="w-full h-10 px-3.5 rounded-[6px] bg-[#141414] hover:bg-[#1c1c1c] focus:bg-[#1c1c1c] border-none text-xs text-white placeholder:text-white/45 focus:outline-none transition-colors"
               placeholder="Experience Name"
             />
             <span className="text-[11px] text-white/40">
@@ -906,7 +906,7 @@ export function Create({ onClose }: CreateProps) {
               type="text"
               value={formPromo}
               onChange={(e) => setFormPromo(e.target.value)}
-              className="w-full h-10 px-3.5 rounded-[8px] bg-[#141414] border border-white/[0.08] text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25 transition-colors"
+              className="w-full h-10 px-3.5 rounded-[6px] bg-[#141414] hover:bg-[#1c1c1c] focus:bg-[#1c1c1c] border-none text-xs text-white placeholder:text-white/45 focus:outline-none transition-colors"
               placeholder="e.g. Double EXP Weekend active!"
             />
             <span className="text-[11px] text-white/40">
@@ -928,7 +928,7 @@ export function Create({ onClose }: CreateProps) {
               maxLength={1000}
               value={formDesc}
               onChange={(e) => setFormDesc(e.target.value)}
-              className="w-full p-3 rounded-[8px] bg-[#141414] border border-white/[0.08] text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/25 transition-colors resize-y leading-relaxed"
+              className="w-full p-3 rounded-[6px] bg-[#141414] hover:bg-[#1c1c1c] focus:bg-[#1c1c1c] border-none text-xs text-white placeholder:text-white/45 focus:outline-none transition-colors resize-y leading-relaxed"
               placeholder="Enter details about your experience..."
             />
             <span className="text-[11px] text-white/40">
@@ -985,10 +985,10 @@ export function Create({ onClose }: CreateProps) {
               {/* Option 1: Public */}
               <div
                 onClick={() => setFormPrivacy('Public')}
-                className={`flex items-start gap-3 p-3.5 rounded-[8px] border cursor-pointer transition-all duration-150 active:scale-[0.99] select-none ${
+                className={`flex items-start gap-3 p-3.5 rounded-[6px] cursor-pointer transition-colors duration-150 select-none ${
                   formPrivacy === 'Public'
-                    ? 'bg-[#1c1c1c] border-white/30 text-white shadow-sm'
-                    : 'bg-[#141414] border-white/[0.08] text-white/50 hover:text-white hover:border-white/20 hover:bg-[#1c1c1c]'
+                    ? 'bg-[#222222] text-white'
+                    : 'bg-[#141414] text-white/55 hover:text-white hover:bg-[#1c1c1c]'
                 }`}
               >
                 <div
@@ -1013,10 +1013,10 @@ export function Create({ onClose }: CreateProps) {
               {/* Option 2: Private */}
               <div
                 onClick={() => setFormPrivacy('Private')}
-                className={`flex items-start gap-3 p-3.5 rounded-[8px] border cursor-pointer transition-all duration-150 active:scale-[0.99] select-none ${
+                className={`flex items-start gap-3 p-3.5 rounded-[6px] cursor-pointer transition-colors duration-150 select-none ${
                   formPrivacy === 'Private'
-                    ? 'bg-[#1c1c1c] border-white/30 text-white shadow-sm'
-                    : 'bg-[#141414] border-white/[0.08] text-white/50 hover:text-white hover:border-white/20 hover:bg-[#1c1c1c]'
+                    ? 'bg-[#222222] text-white'
+                    : 'bg-[#141414] text-white/55 hover:text-white hover:bg-[#1c1c1c]'
                 }`}
               >
                 <div
@@ -1041,10 +1041,10 @@ export function Create({ onClose }: CreateProps) {
               {/* Option 3: Playtesters */}
               <div
                 onClick={() => setFormPrivacy('Playtesters')}
-                className={`flex items-start gap-3 p-3.5 rounded-[8px] border cursor-pointer transition-all duration-150 active:scale-[0.99] select-none ${
+                className={`flex items-start gap-3 p-3.5 rounded-[6px] cursor-pointer transition-colors duration-150 select-none ${
                   formPrivacy === 'Playtesters'
-                    ? 'bg-[#1c1c1c] border-white/30 text-white shadow-sm'
-                    : 'bg-[#141414] border-white/[0.08] text-white/50 hover:text-white hover:border-white/20 hover:bg-[#1c1c1c]'
+                    ? 'bg-[#222222] text-white'
+                    : 'bg-[#141414] text-white/55 hover:text-white hover:bg-[#1c1c1c]'
                 }`}
               >
                 <div
@@ -1072,13 +1072,13 @@ export function Create({ onClose }: CreateProps) {
           <div className="flex items-center gap-3 pt-4">
             <button
               onClick={handleSaveDetails}
-              className="h-9 px-5 rounded-[8px] bg-white hover:bg-white/90 text-[#0c0d10] font-bold text-xs cursor-pointer border-none transition-colors shadow-sm"
+              className="novelo-btn-white h-9 px-5 text-xs cursor-pointer transition-all active:scale-[0.98]"
             >
               Save Changes
             </button>
             <button
               onClick={() => setViewMode('dashboard')}
-              className="h-9 px-5 rounded-[8px] bg-[#1e1e1e] hover:bg-[#2a2a2a] text-white font-bold text-xs cursor-pointer border-none transition-colors"
+              className="h-9 px-5 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] text-white/85 hover:text-white font-semibold text-xs cursor-pointer border-none transition-colors"
             >
               Cancel
             </button>
