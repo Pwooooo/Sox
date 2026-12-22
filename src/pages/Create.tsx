@@ -44,6 +44,7 @@ import {
 import { CustomDropdown, DropdownOption } from '@/components/CustomDropdown'
 import { PlayerModel3D } from '@/components/PlayerModel3D'
 import { CreatorMarketplaceView } from '@/components/studio/CreatorMarketplaceView'
+import { DocumentationView } from '@/components/studio/DocumentationView'
 import { WaveBackground } from '@/components/WaveBackground'
 import { UnderConstruction } from '@/components/UnderConstruction'
 
@@ -1498,6 +1499,8 @@ export function Create({ onClose }: CreateProps) {
         <div className="flex-1 flex flex-col overflow-y-auto no-scrollbar bg-transparent">
           {primarySidebarTab === 'Marketplace' ? (
             <CreatorMarketplaceView title="Items" />
+          ) : primarySidebarTab === 'Documentation' ? (
+            <DocumentationView />
           ) : primarySidebarTab !== 'Games' ? (
             <>
               <div className="h-14 px-6 md:px-8 flex items-center justify-between shrink-0">
