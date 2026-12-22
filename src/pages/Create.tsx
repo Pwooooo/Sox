@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, type ChangeEvent } from 'react'
 import { useAuth } from '@/lib/auth'
 import { fetchMyExperiences, upsertRemoteExperience } from '@/lib/supabase'
 import {
@@ -39,6 +39,7 @@ import {
   Users,
   Frown,
   Globe,
+  Trash2,
 } from 'lucide-react'
 import { CustomDropdown, DropdownOption } from '@/components/CustomDropdown'
 import { PlayerModel3D } from '@/components/PlayerModel3D'
@@ -54,6 +55,7 @@ interface Experience {
   genre?: string
   subgenre?: string
   privacy: 'Public' | 'Private' | 'Playtesters'
+  icon?: string
   thumbnail?: string
   fallbackType: 'ocean' | 'autumn' | 'baseplate' | 'house' | 'mountain'
   updatedDate: string
@@ -177,16 +179,49 @@ function ThumbnailCanvas({ type }: { type: 'ocean' | 'autumn' | 'baseplate' | 'h
   )
 }
 
-function ExperienceCardThumbnail({ exp }: { exp: Experience }) {
-  const [imgError, setImgError] = useState(false)
+function readImageAsResizedDataUrl(file: File, maxW: number, maxH: number): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onerror = () => reject(new Error('Failed to read file'))
+    reader.onload = () => {
+      const img = new Image()
+      img.onerror = () => reject(new Error('Invalid image'))
+      img.onload = () => {
+        const scale = Math.min(1, maxW / img.width, maxH / img.height)
+        const w = Math.max(1, Math.round(img.width * scale))
+        const h = Math.max(1, Math.round(img.height * scale))
+        const canvas = document.createElement('canvas')
+        canvas.width = w
+        canvas.height = h
+        const ctx = canvas.getContext('2d')
+        if (!ctx) {
+          resolve(String(reader.result || ''))
+          return
+        }
+        ctx.drawImage(img, 0, 0, w, h)
+        resolve(canvas.toDataURL('image/jpeg', 0.86))
+      }
+      img.src = String(reader.result || '')
+    }
+    reader.readAsDataURL(file)
+  })
+}
 
-  if (imgError || !exp.thumbnail) {
+function ExperienceCardThumbnail({ exp, srcOverride }: { exp: Experience; srcOverride?: string }) {
+  const [imgError, setImgError] = useState(false)
+  const src = srcOverride ?? exp.thumbnail
+
+  useEffect(() => {
+    setImgError(false)
+  }, [src])
+
+  if (imgError || !src) {
     return <ThumbnailCanvas type={exp.fallbackType} />
   }
 
   return (
     <img
-      src={exp.thumbnail}
+      src={src}
       alt={exp.name}
       onError={() => setImgError(true)}
       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -214,6 +249,10 @@ export function Create({ onClose }: CreateProps) {
   const [formGenre, setFormGenre] = useState('Genre')
   const [formSubgenre, setFormSubgenre] = useState('None')
   const [formPrivacy, setFormPrivacy] = useState<'Public' | 'Private' | 'Playtesters'>('Playtesters')
+  const [formIcon, setFormIcon] = useState<string>('')
+  const [formThumbnail, setFormThumbnail] = useState<string>('')
+  const iconInputRef = useRef<HTMLInputElement>(null)
+  const thumbInputRef = useRef<HTMLInputElement>(null)
 
   // Dashboard Filters State
   const [dashboardTab, setDashboardTab] = useState<'My Experiences' | 'Shared With Me'>('My Experiences')
@@ -360,7 +399,37 @@ export function Create({ onClose }: CreateProps) {
     setFormGenre(exp.genre || 'Genre')
     setFormSubgenre(exp.subgenre || 'None')
     setFormPrivacy(exp.privacy)
+    setFormIcon(exp.icon || '')
+    setFormThumbnail(exp.thumbnail || '')
     setViewMode('game_details')
+  }
+
+  const handleUploadImage = async (
+    e: ChangeEvent<HTMLInputElement>,
+    kind: 'icon' | 'thumbnail',
+  ) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    if (!file.type.startsWith('image/')) {
+      showToast('Please select a valid image file')
+      return
+    }
+    try {
+      const dataUrl =
+        kind === 'icon'
+          ? await readImageAsResizedDataUrl(file, 512, 512)
+          : await readImageAsResizedDataUrl(file, 1280, 720)
+      if (kind === 'icon') {
+        setFormIcon(dataUrl)
+        showToast('Icon selected — click Save Changes to apply')
+      } else {
+        setFormThumbnail(dataUrl)
+        showToast('Thumbnail selected — click Save Changes to apply')
+      }
+    } catch {
+      showToast('Could not load that image')
+    }
   }
 
   // Save Game Details
@@ -382,6 +451,8 @@ export function Create({ onClose }: CreateProps) {
               genre: formGenre,
               subgenre: formSubgenre,
               privacy: formPrivacy,
+              icon: formIcon || undefined,
+              thumbnail: formThumbnail || undefined,
               updatedDate: 'Today',
             }
           : e
@@ -397,6 +468,8 @@ export function Create({ onClose }: CreateProps) {
             genre: formGenre,
             subgenre: formSubgenre,
             privacy: formPrivacy,
+            icon: formIcon || undefined,
+            thumbnail: formThumbnail || undefined,
           }
         : null,
     )
@@ -428,7 +501,7 @@ export function Create({ onClose }: CreateProps) {
               genre: formGenre,
               subgenre: formSubgenre,
               privacy: formPrivacy,
-              thumbnail: activeExp.thumbnail,
+              thumbnail: formThumbnail || undefined,
               updatedAt: Date.now(),
             },
             syncProfile,
@@ -448,6 +521,8 @@ export function Create({ onClose }: CreateProps) {
                 genre: formGenre,
                 subgenre: formSubgenre,
                 privacy: formPrivacy,
+                icon: formIcon || undefined,
+                thumbnail: formThumbnail || undefined,
                 updatedAt: Date.now(),
               }
             : p,
@@ -845,37 +920,109 @@ export function Create({ onClose }: CreateProps) {
             Game details
           </h1>
 
-          {/* Media Boxes Row matching Screenshot */}
+          {/* Hidden file pickers for Icon & Thumbnail uploads */}
+          <input
+            ref={iconInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => handleUploadImage(e, 'icon')}
+          />
+          <input
+            ref={thumbInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => handleUploadImage(e, 'thumbnail')}
+          />
+
+          {/* Media Boxes Row */}
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-4 flex-wrap">
               {/* Box 1: Game Icon */}
-              <div className="relative size-28 rounded-[6px] bg-[#141414] flex items-center justify-center overflow-hidden group">
-                <svg viewBox="0 0 100 100" className="size-14 text-white/20" fill="currentColor">
-                  <path d="M 28 16 L 86 28 L 72 86 L 14 74 Z M 44 45 L 59 48 L 55 63 L 40 60 Z" fillRule="evenodd" />
-                </svg>
-                <button
-                  className="size-7 rounded-[5px] bg-black/70 hover:bg-black text-white flex items-center justify-center absolute top-2 right-2 cursor-pointer border-none transition-colors"
-                  title="Edit Icon"
-                >
-                  <Pencil className="size-3.5" />
-                </button>
+              <div
+                onClick={() => iconInputRef.current?.click()}
+                className="relative size-28 rounded-[6px] bg-[#141414] flex items-center justify-center overflow-hidden group cursor-pointer"
+                title="Upload Game Icon"
+              >
+                {formIcon ? (
+                  <img
+                    src={formIcon}
+                    alt="Game icon"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <svg viewBox="0 0 100 100" className="size-14 text-white/20" fill="currentColor">
+                    <path d="M 28 16 L 86 28 L 72 86 L 14 74 Z M 44 45 L 59 48 L 55 63 L 40 60 Z" fillRule="evenodd" />
+                  </svg>
+                )}
+                <div className="absolute top-2 right-2 flex items-center gap-1 z-10">
+                  {formIcon && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setFormIcon('')
+                      }}
+                      className="size-7 rounded-[5px] bg-black/70 hover:bg-red-600 text-white flex items-center justify-center cursor-pointer border-none transition-colors opacity-0 group-hover:opacity-100"
+                      title="Remove Icon"
+                    >
+                      <Trash2 className="size-3.5" />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      iconInputRef.current?.click()
+                    }}
+                    className="size-7 rounded-[5px] bg-black/70 hover:bg-black text-white flex items-center justify-center cursor-pointer border-none transition-colors"
+                    title="Upload Icon"
+                  >
+                    <Pencil className="size-3.5" />
+                  </button>
+                </div>
               </div>
 
               {/* Box 2: Thumbnail */}
-              <div className="relative w-48 h-28 rounded-[6px] bg-[#141414] flex items-center justify-center overflow-hidden group">
-                <ExperienceCardThumbnail exp={activeExp} />
-                <button
-                  className="size-7 rounded-[5px] bg-black/70 hover:bg-black text-white flex items-center justify-center absolute top-2 right-2 cursor-pointer border-none transition-colors z-10"
-                  title="Edit Thumbnail"
-                >
-                  <Pencil className="size-3.5" />
-                </button>
+              <div
+                onClick={() => thumbInputRef.current?.click()}
+                className="relative w-48 h-28 rounded-[6px] bg-[#141414] flex items-center justify-center overflow-hidden group cursor-pointer"
+                title="Upload Game Thumbnail"
+              >
+                <ExperienceCardThumbnail exp={activeExp} srcOverride={formThumbnail} />
+                <div className="absolute top-2 right-2 flex items-center gap-1 z-10">
+                  {formThumbnail && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setFormThumbnail('')
+                      }}
+                      className="size-7 rounded-[5px] bg-black/70 hover:bg-red-600 text-white flex items-center justify-center cursor-pointer border-none transition-colors opacity-0 group-hover:opacity-100"
+                      title="Remove Thumbnail"
+                    >
+                      <Trash2 className="size-3.5" />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      thumbInputRef.current?.click()
+                    }}
+                    className="size-7 rounded-[5px] bg-black/70 hover:bg-black text-white flex items-center justify-center cursor-pointer border-none transition-colors"
+                    title="Upload Thumbnail"
+                  >
+                    <Pencil className="size-3.5" />
+                  </button>
+                </div>
               </div>
             </div>
 
-            {/* Inherited subtext matching Screenshot */}
+            {/* Subtext */}
             <span className="text-[11px] text-white/40 mt-1">
-              Icon and thumbnail are inherited from start place
+              Click the icon or thumbnail to upload a custom image (PNG, JPG, WebP)
             </span>
           </div>
 
@@ -1546,7 +1693,7 @@ export function Create({ onClose }: CreateProps) {
 
                             {/* Overlapping Square Thumbnail */}
                             <div className="absolute -bottom-4 left-3 size-12 md:size-13 rounded-[6px] overflow-hidden border-2 border-[#0b0b0e] bg-[#1c1c1c] z-20 group-hover:scale-105 transition-transform">
-                              <ExperienceCardThumbnail exp={exp} />
+                              <ExperienceCardThumbnail exp={exp} srcOverride={exp.icon || exp.thumbnail} />
                             </div>
                           </div>
 
