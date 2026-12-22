@@ -1,17 +1,37 @@
-import { useEffect, useRef, type RefObject } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { CSS3DRenderer, CSS3DObject } from 'three/examples/jsm/renderers/CSS3DRenderer.js'
 import { loadSavedBodyColors } from '@/components/PlayerModel3D'
 
 interface NovelianDeskSceneProps {
   zoomed: boolean
-  screenRef: RefObject<HTMLDivElement | null>
+  children?: ReactNode
 }
 
-export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps) {
-  const containerRef = useRef<HTMLDivElement>(null)
+const VIRTUAL_W = 820
+const DEFAULT_VIRTUAL_H = 502
+
+export function NovelianDeskScene({ zoomed, children }: NovelianDeskSceneProps) {
+  const webglHostRef = useRef<HTMLDivElement>(null)
+  const cssHostRef = useRef<HTMLDivElement>(null)
   const zoomedRef = useRef(zoomed)
   const typingBoostRef = useRef(0)
+
+  // Stable DOM element owned by CSS3DObject; React renders into it safely via createPortal
+  const screenElRef = useRef<HTMLDivElement | null>(null)
+  if (!screenElRef.current && typeof document !== 'undefined') {
+    const el = document.createElement('div')
+    el.style.width = `${VIRTUAL_W}px`
+    el.style.height = `${DEFAULT_VIRTUAL_H}px`
+    el.style.overflow = 'hidden'
+    el.style.pointerEvents = 'auto'
+    el.style.backfaceVisibility = 'hidden'
+    el.style.webkitBackfaceVisibility = 'hidden'
+    el.style.background = '#0c0f14'
+    screenElRef.current = el
+  }
 
   useEffect(() => {
     zoomedRef.current = zoomed
@@ -26,20 +46,22 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
   }, [])
 
   useEffect(() => {
-    const container = containerRef.current
-    if (!container) return
+    const webglHost = webglHostRef.current
+    const cssHost = cssHostRef.current
+    const screenEl = screenElRef.current
+    if (!webglHost || !cssHost || !screenEl) return
 
     let disposed = false
+    const width = webglHost.clientWidth
+    const height = Math.max(webglHost.clientHeight, 1)
+
     const scene = new THREE.Scene()
     scene.background = new THREE.Color('#090b0f')
     scene.fog = new THREE.Fog('#090b0f', 7.5, 18)
 
-    const camera = new THREE.PerspectiveCamera(
-      46,
-      container.clientWidth / Math.max(container.clientHeight, 1),
-      0.1,
-      40
-    )
+    const cssScene = new THREE.Scene()
+
+    const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 40)
     camera.position.set(0, 1.5, 3.2)
     camera.lookAt(0, 1.2, 0)
 
@@ -48,10 +70,23 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
       powerPreference: 'high-performance',
     })
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
-    renderer.setSize(container.clientWidth, container.clientHeight)
+    renderer.setSize(width, height)
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
-    container.appendChild(renderer.domElement)
+    webglHost.appendChild(renderer.domElement)
+
+    const cssRenderer = new CSS3DRenderer()
+    cssRenderer.setSize(width, height)
+    cssRenderer.domElement.style.position = 'absolute'
+    cssRenderer.domElement.style.top = '0'
+    cssRenderer.domElement.style.left = '0'
+    cssRenderer.domElement.style.pointerEvents = 'none'
+    cssHost.appendChild(cssRenderer.domElement)
+
+    // Attach the Nov OS HTML element as a true 3D object in cssScene
+    const cssObject = new CSS3DObject(screenEl)
+    cssObject.visible = false
+    cssScene.add(cssObject)
 
     // Cozy dark room lighting
     const ambient = new THREE.AmbientLight('#b3c7e6', 0.65)
@@ -97,7 +132,7 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
     loader.load('/models/desk/gamer.glb', (gltf) => {
       if (disposed) return
       const root = gltf.scene
-      // Rotate so the monitor front (facing +X in Blender / +X after glTF export) faces +Z toward camera
+      // Rotate so the monitor front faces +Z toward camera
       root.rotation.y = -Math.PI / 2
       root.updateMatrixWorld(true)
 
@@ -109,7 +144,7 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
       root.position.set(-fullCenter.x, -fullBox.min.y, -fullCenter.z)
       root.updateMatrixWorld(true)
 
-      // Locate Display mesh for exact Nov OS screen locking
+      // Locate Display mesh for exact CSS3D screen mounting
       let displayMesh: THREE.Mesh | null = null
       root.traverse((o) => {
         if (o instanceof THREE.Mesh) {
@@ -123,14 +158,11 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
 
       if (displayMesh) {
         const dBox = new THREE.Box3().setFromObject(displayMesh)
-        const dSize = new THREE.Vector3()
         const dCenter = new THREE.Vector3()
-        dBox.getSize(dSize)
         dBox.getCenter(dCenter)
 
-        // Recenter the entire desk horizontally on the Display's X so camera looks dead-center at monitor
-        const shiftX = -dCenter.x
-        root.position.x += shiftX
+        // Recenter desk horizontally on the Display's X so camera looks dead-center at monitor
+        root.position.x += -dCenter.x
         root.updateMatrixWorld(true)
 
         const alignedBox = new THREE.Box3().setFromObject(displayMesh)
@@ -139,12 +171,28 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
         alignedBox.getSize(aSize)
         alignedBox.getCenter(aCenter)
 
+        // Darken original Display panel slightly so there is no color bleed behind CSS3D
+        const meshRef = displayMesh as THREE.Mesh
+        meshRef.material = new THREE.MeshBasicMaterial({ color: '#05070a' })
+
+        const targetW = aSize.x * 0.996
+        const targetH = aSize.y * 0.996
+        const virtualH = Math.round((VIRTUAL_W * targetH) / Math.max(targetW, 0.001))
+
         screenBounds.centerX = aCenter.x
         screenBounds.centerY = aCenter.y
-        screenBounds.z = alignedBox.max.z + 0.004
-        screenBounds.width = aSize.x * 0.992
-        screenBounds.height = aSize.y * 0.992
+        screenBounds.z = alignedBox.max.z + 0.003
+        screenBounds.width = targetW
+        screenBounds.height = targetH
         screenBounds.ready = true
+
+        // Lock CSS3DObject directly onto the Display mesh's front plane
+        screenEl.style.width = `${VIRTUAL_W}px`
+        screenEl.style.height = `${virtualH}px`
+        cssObject.position.set(screenBounds.centerX, screenBounds.centerY, screenBounds.z)
+        cssObject.rotation.set(0, 0, 0)
+        cssObject.scale.set(targetW / VIRTUAL_W, targetH / virtualH, 1)
+        cssObject.visible = true
 
         screenLight.position.set(aCenter.x, aCenter.y, alignedBox.max.z + 0.65)
       }
@@ -222,18 +270,14 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
       attachClonedArm('rightarm', rightArmPivot, armMatR)
     })
 
-    const topLeft = new THREE.Vector3()
-    const topRight = new THREE.Vector3()
-    const bottomLeft = new THREE.Vector3()
-    const bottomRight = new THREE.Vector3()
-
     const onResize = () => {
-      if (!container) return
-      const w = container.clientWidth
-      const h = Math.max(container.clientHeight, 1)
+      if (!webglHost) return
+      const w = webglHost.clientWidth
+      const h = Math.max(webglHost.clientHeight, 1)
       camera.aspect = w / h
       camera.updateProjectionMatrix()
       renderer.setSize(w, h)
+      cssRenderer.setSize(w, h)
     }
     window.addEventListener('resize', onResize)
 
@@ -248,7 +292,7 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
       typingBoostRef.current = Math.max(0, typingBoostRef.current - dt * 2.4)
       const speed = 10.5 + typingBoostRef.current * 8
 
-      // Smoothly position & zoom camera straight toward gamer.glb's Display mesh
+      // Smoothly zoom camera toward gamer.glb's Display mesh (with subtle organic sway when zoomed out)
       const cy = screenBounds.centerY
       const sz = screenBounds.z
       const distOut = Math.max(screenBounds.height * 1.95, 2.7)
@@ -256,10 +300,11 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
       const targetZ = sz + (zoomedRef.current ? distIn : distOut)
       const targetY = cy + (zoomedRef.current ? 0 : screenBounds.height * 0.14)
       const targetLookY = cy - (zoomedRef.current ? 0 : screenBounds.height * 0.12)
+      const swayX = zoomedRef.current ? 0 : Math.sin(t * 0.45) * 0.045
 
       camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 6.5)
       camera.position.y += (targetY - camera.position.y) * Math.min(1, dt * 6.5)
-      camera.position.x = screenBounds.centerX
+      camera.position.x += (screenBounds.centerX + swayX - camera.position.x) * Math.min(1, dt * 4)
       camera.lookAt(screenBounds.centerX, targetLookY, sz)
       camera.updateMatrixWorld()
 
@@ -271,46 +316,31 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
       const wobbleL = Math.sin(t * 4.3) * 0.07
       const wobbleR = Math.cos(t * 4.7) * 0.07
 
-      leftArmPivot.position.set(screenBounds.centerX - 0.36 + wobbleL, armBaseY + leftMash * 0.07, armBaseZ)
-      leftArmPivot.rotation.set(0.16 + leftMash * 0.22, -0.22, -0.04 + Math.sin(t * speed * 0.5) * 0.05)
+      leftArmPivot.position.set(
+        screenBounds.centerX - 0.36 + wobbleL,
+        armBaseY + leftMash * 0.07,
+        armBaseZ
+      )
+      leftArmPivot.rotation.set(
+        0.16 + leftMash * 0.22,
+        -0.22,
+        -0.04 + Math.sin(t * speed * 0.5) * 0.05
+      )
 
-      rightArmPivot.position.set(screenBounds.centerX + 0.36 + wobbleR, armBaseY + rightMash * 0.07, armBaseZ)
-      rightArmPivot.rotation.set(0.16 + rightMash * 0.22, 0.22, 0.04 - Math.cos(t * speed * 0.5) * 0.05)
+      rightArmPivot.position.set(
+        screenBounds.centerX + 0.36 + wobbleR,
+        armBaseY + rightMash * 0.07,
+        armBaseZ
+      )
+      rightArmPivot.rotation.set(
+        0.16 + rightMash * 0.22,
+        0.22,
+        0.04 - Math.cos(t * speed * 0.5) * 0.05
+      )
 
+      // Render both WebGL and CSS3D with the exact same camera so screen is locked in true 3D perspective
       renderer.render(scene, camera)
-
-      // Project exact Display corners onto Nov OS HTML screen edge-to-edge
-      const screenEl = screenRef.current
-      if (screenEl && screenBounds.ready) {
-        const vw = container.clientWidth
-        const vh = Math.max(container.clientHeight, 1)
-        const halfW = screenBounds.width * 0.5
-        const halfH = screenBounds.height * 0.5
-
-        topLeft.set(screenBounds.centerX - halfW, cy + halfH, sz).project(camera)
-        topRight.set(screenBounds.centerX + halfW, cy + halfH, sz).project(camera)
-        bottomLeft.set(screenBounds.centerX - halfW, cy - halfH, sz).project(camera)
-        bottomRight.set(screenBounds.centerX + halfW, cy - halfH, sz).project(camera)
-
-        const left = (Math.min(topLeft.x, bottomLeft.x) * 0.5 + 0.5) * vw
-        const right = (Math.max(topRight.x, bottomRight.x) * 0.5 + 0.5) * vw
-        const top = (-Math.max(topLeft.y, topRight.y) * 0.5 + 0.5) * vh
-        const bottom = (-Math.min(bottomLeft.y, bottomRight.y) * 0.5 + 0.5) * vh
-
-        const w = Math.max(120, right - left)
-        const h = Math.max(100, bottom - top)
-        const virtualW = 820
-        const virtualH = Math.round((virtualW * screenBounds.height) / Math.max(screenBounds.width, 0.001))
-        const scaleX = w / virtualW
-        const scaleY = h / virtualH
-
-        screenEl.style.left = `${left.toFixed(2)}px`
-        screenEl.style.top = `${top.toFixed(2)}px`
-        screenEl.style.width = `${virtualW}px`
-        screenEl.style.height = `${virtualH}px`
-        screenEl.style.transformOrigin = 'top left'
-        screenEl.style.transform = `scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)})`
-      }
+      cssRenderer.render(cssScene, camera)
     }
     animate()
 
@@ -318,12 +348,22 @@ export function NovelianDeskScene({ zoomed, screenRef }: NovelianDeskSceneProps)
       disposed = true
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', onResize)
+      cssScene.remove(cssObject)
       renderer.dispose()
-      if (renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement)
+      if (renderer.domElement.parentNode === webglHost) {
+        webglHost.removeChild(renderer.domElement)
+      }
+      if (cssRenderer.domElement.parentNode === cssHost) {
+        cssHost.removeChild(cssRenderer.domElement)
       }
     }
-  }, [screenRef])
+  }, [])
 
-  return <div ref={containerRef} className="fixed inset-0 z-0 pointer-events-none" />
+  return (
+    <>
+      <div ref={webglHostRef} className="fixed inset-0 z-0 pointer-events-none" />
+      <div ref={cssHostRef} className="fixed inset-0 z-10 pointer-events-none overflow-hidden" />
+      {screenElRef.current && createPortal(children, screenElRef.current)}
+    </>
+  )
 }

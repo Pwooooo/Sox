@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type FormEvent } from 'react'
+import { useMemo, useState, type FormEvent } from 'react'
 import {
   Eye,
   EyeOff,
@@ -58,7 +58,6 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
   const [error, setError] = useState<string | null>(null)
   const [info, setInfo] = useState<string | null>(null)
   const [monitorZoomed, setMonitorZoomed] = useState(false)
-  const screenRef = useRef<HTMLDivElement>(null)
 
   const resendEmailTarget = email.trim() || (identifier.includes('@') ? identifier.trim() : '')
   const handleResend = async () => {
@@ -151,47 +150,16 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
       }}
       className="min-h-screen w-full bg-[#090b0f] text-white select-none flex items-center justify-center p-4 md:p-6 relative overflow-hidden isolate"
     >
-      {/* Live 3D POV Novelian Desk & Player-Model Keyboard-Mashing Scene */}
-      <NovelianDeskScene zoomed={monitorZoomed} screenRef={screenRef} />
-
-      {/* Soft Room Vignette */}
-      <div
-        className="fixed inset-0 z-[1] pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(circle at center, rgba(9,11,15,0.0) 40%, rgba(9,11,15,0.5) 100%)',
-        }}
-      />
-
-      {/* Zoom-out pill when focused on the monitor */}
-      {monitorZoomed && (
-        <button
-          type="button"
-          onClick={() => setMonitorZoomed(false)}
-          className="fixed top-4 right-4 z-30 h-8 px-3 rounded-[5px] bg-[#141414]/85 hover:bg-[#1c1c1c] text-xs font-medium text-white/80 hover:text-white flex items-center gap-1.5 cursor-pointer border-none backdrop-blur-sm transition-colors"
+      {/* Live 3D POV Novelian Desk with CSS3DRenderer screen locked directly onto gamer.glb Display */}
+      <NovelianDeskScene zoomed={monitorZoomed}>
+        <div
+          onClick={() => {
+            if (!monitorZoomed) setMonitorZoomed(true)
+          }}
+          className={`w-full h-full relative overflow-hidden bg-[#0c0f14] flex flex-col ${
+            monitorZoomed ? 'cursor-default' : 'cursor-pointer'
+          }`}
         >
-          <ZoomOut className="size-3.5" />
-          <span>Zoom out</span>
-        </button>
-      )}
-
-      {/* HTML Screen Overlay — fixed virtual Nov OS resolution scaled 1:1 with the 3D monitor */}
-      <div
-        ref={screenRef}
-        onClick={() => {
-          if (!monitorZoomed) setMonitorZoomed(true)
-        }}
-        className={`fixed z-10 overflow-hidden bg-[#0c0f14] flex flex-col ${
-          monitorZoomed ? 'cursor-default' : 'cursor-pointer'
-        }`}
-        style={{
-          left: '25%',
-          top: '12%',
-          width: '820px',
-          height: '502px',
-          transformOrigin: 'top left',
-        }}
-      >
         {/* Nov OS Wallpaper */}
         <div
           className="absolute inset-0 pointer-events-none"
@@ -511,7 +479,29 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
             Click screen to zoom in
           </div>
         )}
-      </div>
+        </div>
+      </NovelianDeskScene>
+
+      {/* Soft Room Vignette */}
+      <div
+        className="fixed inset-0 z-[1] pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle at center, rgba(9,11,15,0.0) 40%, rgba(9,11,15,0.5) 100%)',
+        }}
+      />
+
+      {/* Zoom-out pill when focused on the monitor */}
+      {monitorZoomed && (
+        <button
+          type="button"
+          onClick={() => setMonitorZoomed(false)}
+          className="fixed top-4 right-4 z-30 h-8 px-3 rounded-[5px] bg-[#141414]/85 hover:bg-[#1c1c1c] text-xs font-medium text-white/80 hover:text-white flex items-center gap-1.5 cursor-pointer border-none backdrop-blur-sm transition-colors"
+        >
+          <ZoomOut className="size-3.5" />
+          <span>Zoom out</span>
+        </button>
+      )}
     </div>
   )
 }
