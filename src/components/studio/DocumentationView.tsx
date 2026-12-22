@@ -19,7 +19,7 @@ const DOCS: DocSection[] = [
     category: 'Getting Started',
     title: 'Novelo Scripting Overview',
     summary: 'Learn how Lua scripting powers experiences, physics, NPCs, and UI inside Novelo Studio.',
-    readTime: '2 MIN',
+    readTime: '2 min',
     content: [
       'Every experience in Novelo is powered by lightweight Lua scripts attached to objects in the Workspace, StarterGui, or ServerScriptService.',
       'Scripts let you react to player touches, move parts smoothly, spawn NPCs, customize walkspeed, and build interactive menus.',
@@ -43,7 +43,7 @@ end)`,
     category: 'Getting Started',
     title: 'Your First Script',
     summary: 'Create a simple script that changes a part color and waits inside a loop.',
-    readTime: '3 MIN',
+    readTime: '3 min',
     content: [
       'Insert a Part into the Workspace, then add a Script inside it from the Explorer panel. Use script.Parent to reference the Part.',
       'task.wait(seconds) pauses the current script without freezing the rest of your game.',
@@ -65,7 +65,7 @@ end`,
     category: 'Language Guide',
     title: 'Variables & Types',
     summary: 'Store numbers, strings, booleans, tables, and Vector3 positions with local variables.',
-    readTime: '3 MIN',
+    readTime: '3 min',
     content: [
       'Always declare variables with the local keyword so they stay scoped to your script and run faster.',
       'Tables act as both arrays and dictionaries, making them ideal for inventories, scores, and configuration.',
@@ -88,7 +88,7 @@ print(playerName, "level:", stats.level)`,
     category: 'Language Guide',
     title: 'Events & Signals',
     summary: 'Connect functions to events like Touched and MouseButton1Click.',
-    readTime: '3 MIN',
+    readTime: '3 min',
     content: [
       'Events fire automatically when something happens in the world. Use :Connect() to listen for them.',
       'Disconnect signals you no longer need to keep memory usage clean.',
@@ -107,7 +107,7 @@ end)`,
     category: 'Engine API',
     title: 'NPCs & Damage',
     summary: 'Control NPC walkspeed and deal touch damage to players.',
-    readTime: '4 MIN',
+    readTime: '4 min',
     content: [
       'NPC dummies have a Humanoid object inside them. You can tweak WalkSpeed directly from scripts to make slower or faster enemies.',
       'Combine Touched events with a simple debounce flag so damage applies fairly instead of every single frame.',
@@ -137,75 +137,74 @@ end)`,
 
 const CATEGORIES: DocSection['category'][] = ['Getting Started', 'Language Guide', 'Engine API']
 
-const PIXEL_FONT_CSS = `
+const RETRO_UI_CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
-.nov-px-font { font-family: 'Silkscreen', ui-monospace, monospace; }
-.nov-px-checker {
-  background-color: #2b2636;
+.nov-rui-font { font-family: 'Silkscreen', ui-monospace, monospace; }
+.nov-rui-grid {
+  background-color: #0a0a0a;
   background-image:
-    linear-gradient(45deg, #352f42 25%, transparent 25%),
-    linear-gradient(-45deg, #352f42 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #352f42 75%),
-    linear-gradient(-45deg, transparent 75%, #352f42 75%);
-  background-size: 64px 64px;
-  background-position: 0 0, 0 32px, 32px -32px, -32px 0;
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
-.nov-px-panel {
-  background: #b6bcc8;
-  border: 3px solid #1c1a24;
-  box-shadow:
-    inset 3px 3px 0 #e6eaf2,
-    inset -3px -3px 0 #7b8294,
-    0 8px 0 rgba(16, 13, 24, 0.55);
+.nov-rui-card {
+  background: #141414;
+  border: 2px solid #2e2e34;
+  box-shadow: 4px 4px 0 #000000;
 }
-.nov-px-inset {
-  background: #cdd2dc;
-  border: 2px solid #1c1a24;
-  box-shadow: inset 2px 2px 0 #8d95a6, inset -2px -2px 0 #f2f4f8;
+.nov-rui-btn {
+  background: #1c1c1c;
+  color: #ffffff;
+  border: 2px solid #383840;
+  box-shadow: 3px 3px 0 #000000;
+  transition: transform 80ms ease, box-shadow 80ms ease, background 120ms ease;
 }
-.nov-px-btn {
-  background: #dce0e8;
-  border: 2px solid #1c1a24;
-  box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #8f96a8, 0 3px 0 #1c1a24;
-  color: #1c1a24;
-  transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+.nov-rui-btn:hover { background: #222222; }
+.nov-rui-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000000;
 }
-.nov-px-btn:hover { background: #eef0f5; }
-.nov-px-btn:active {
-  transform: translateY(2px);
-  box-shadow: inset 2px 2px 0 #9aa2b3, 0 1px 0 #1c1a24;
+.nov-rui-btn-white {
+  background: #ffffff;
+  color: #0a0a0a;
+  border: 2px solid #d4d4d8;
+  box-shadow: 3px 3px 0 #000000;
+  transition: transform 80ms ease, box-shadow 80ms ease, opacity 120ms ease;
 }
-.nov-px-btn-active {
-  background: #2b2636;
-  border: 2px solid #1c1a24;
-  box-shadow: inset 2px 2px 0 #4d4560, inset -2px -2px 0 #181520, 0 2px 0 #1c1a24;
-  color: #f4f6fa;
-}
-.nov-px-tab {
-  background: #8e95a6;
-  border: 3px solid #1c1a24;
-  border-bottom: none;
-  box-shadow: inset 2px 2px 0 #b8bfd0;
-  color: #1c1a24;
-}
-.nov-px-tab-active {
-  background: #b6bcc8;
-  border: 3px solid #1c1a24;
-  border-bottom: none;
-  box-shadow: inset 3px 3px 0 #e6eaf2;
-  color: #1c1a24;
-  margin-bottom: -3px;
-  padding-bottom: 11px;
-  position: relative;
-  z-index: 2;
+.nov-rui-btn-white:hover { opacity: 0.92; }
+.nov-rui-btn-white:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000000;
 }
 `
+
+function PixelSparkle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 11 11"
+      className={className}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <rect x="5" y="0" width="1" height="2" fill="#e4e4e7" />
+      <rect x="5" y="9" width="1" height="2" fill="#e4e4e7" />
+      <rect x="0" y="5" width="2" height="1" fill="#e4e4e7" />
+      <rect x="9" y="5" width="2" height="1" fill="#e4e4e7" />
+      <rect x="4" y="2" width="3" height="7" fill="#1c1c1c" />
+      <rect x="2" y="4" width="7" height="3" fill="#1c1c1c" />
+      <rect x="5" y="3" width="1" height="5" fill="#ffffff" />
+      <rect x="3" y="5" width="5" height="1" fill="#ffffff" />
+      <rect x="4" y="4" width="3" height="3" fill="#02b070" />
+    </svg>
+  )
+}
 
 interface DocumentationViewProps {
   onBack?: () => void
 }
 
 export function DocumentationView({ onBack }: DocumentationViewProps) {
+  const [mode, setMode] = useState<'home' | 'docs'>('home')
   const [activeId, setActiveId] = useState<string>(DOCS[0].id)
   const [search, setSearch] = useState('')
   const [copied, setCopied] = useState(false)
@@ -226,6 +225,11 @@ export function DocumentationView({ onBack }: DocumentationViewProps) {
   const prevDoc = activeIndex > 0 ? DOCS[activeIndex - 1] : null
   const nextDoc = activeIndex < DOCS.length - 1 ? DOCS[activeIndex + 1] : null
 
+  const openDoc = (id: string) => {
+    setActiveId(id)
+    setMode('docs')
+  }
+
   const handleCopy = () => {
     if (!activeDoc.code) return
     navigator.clipboard?.writeText(activeDoc.code).catch(() => {})
@@ -234,76 +238,161 @@ export function DocumentationView({ onBack }: DocumentationViewProps) {
   }
 
   return (
-    <div className="fixed inset-0 h-screen w-screen z-[60] bg-[#1c1a24] text-[#1c1a24] flex flex-col overflow-hidden font-mono select-none">
-      <style>{PIXEL_FONT_CSS}</style>
+    <div className="fixed inset-0 h-screen w-screen z-[60] nov-rui-grid text-white flex flex-col overflow-hidden font-mono">
+      <style>{RETRO_UI_CSS}</style>
 
-      {/* Main Fullscreen Retro Console / Manual Frame */}
-      <div className="w-full h-full flex flex-col">
-        {/* Top Folder-Tab Bar */}
-        <div className="flex items-end justify-between gap-2 px-2 pt-2 bg-[#2b2636] shrink-0 flex-wrap">
-          <div className="flex items-end gap-1.5 flex-wrap">
-            {/* Active Title Folder Tab */}
-            <div className="nov-px-tab-active px-4 sm:px-6 py-2 rounded-t-[6px] flex items-center gap-2">
-              <span className="nov-px-font text-sm sm:text-base font-bold tracking-wide">
-                NOVELO DOCS
-              </span>
-            </div>
+      {/* Top RetroUI-style Nav Bar */}
+      <header className="relative z-20 h-14 px-5 md:px-8 flex items-center justify-between gap-4 shrink-0">
+        <button
+          type="button"
+          onClick={() => setMode('home')}
+          className="flex items-center gap-2.5 bg-transparent border-none p-0 cursor-pointer text-white"
+        >
+          <img src="/logo.png" alt="Novelo" className="size-6 object-contain" />
+          <span className="nov-rui-font text-base font-bold tracking-tight">Novelo Docs</span>
+        </button>
 
-            {/* Category Quick-Switch Folder Tabs */}
-            {CATEGORIES.map((cat) => {
-              const firstInCat = DOCS.find((d) => d.category === cat)
-              const active = activeDoc.category === cat
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => firstInCat && setActiveId(firstInCat.id)}
-                  className={`hidden sm:inline-flex items-center px-3 py-1.5 rounded-t-[5px] text-[10px] font-bold uppercase tracking-wide cursor-pointer nov-px-font ${
-                    active ? 'nov-px-tab-active' : 'nov-px-tab hover:bg-[#a6adc0]'
-                  }`}
-                >
-                  {cat.replace('Getting Started', 'Start').replace('Language Guide', 'Lua').replace('Engine API', 'API')}
-                </button>
-              )
-            })}
-          </div>
-
+        <nav className="flex items-center gap-5 text-xs font-medium">
+          <button
+            type="button"
+            onClick={() => openDoc('overview')}
+            className="bg-transparent border-none p-0 cursor-pointer text-white/75 hover:text-white transition-colors"
+          >
+            Guides
+          </button>
+          <button
+            type="button"
+            onClick={() => openDoc('npcs-damage')}
+            className="bg-transparent border-none p-0 cursor-pointer text-white/75 hover:text-white transition-colors"
+          >
+            API
+          </button>
           {onBack && (
             <button
               type="button"
               onClick={onBack}
-              className="nov-px-btn mb-2 px-3 py-1 rounded-[4px] text-[11px] font-bold nov-px-font inline-flex items-center gap-1.5 cursor-pointer"
+              className="nov-rui-btn h-8 px-3 rounded-[4px] text-[11px] font-bold nov-rui-font inline-flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="size-3.5" />
-              <span>BACK</span>
+              <span>Creator</span>
             </button>
           )}
-        </div>
+        </nav>
+      </header>
 
-        {/* Main Beveled Pixel Window Panel */}
-        <div className="nov-px-panel flex-1 min-h-0 rounded-none p-3 sm:p-4 flex flex-col md:flex-row gap-3 sm:gap-4 overflow-hidden">
-          {/* Left Index / Inventory-Style List */}
-          <aside className="md:w-64 shrink-0 flex flex-col gap-2.5 min-h-0">
-            {/* Search Input */}
+      {/* HOME / LANDING VIEW (RetroUI Hero with floating tilted cards in Novelo palette) */}
+      {mode === 'home' ? (
+        <main className="relative flex-1 flex items-center justify-center overflow-hidden px-6">
+          {/* Left Floating Tilted Snippets */}
+          <div className="hidden lg:flex flex-col gap-12 absolute left-8 xl:left-14 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+            <div className="flex flex-col gap-2 rotate-[5deg]">
+              {['What is Lua?', 'How do scripts run?', 'How do I spawn NPCs?'].map((q) => (
+                <div
+                  key={q}
+                  className="nov-rui-card w-56 px-3 py-2 text-[11px] text-white/85 flex items-center gap-2"
+                >
+                  <span className="text-[#02b070]">▸</span>
+                  <span>{q}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="w-56 rotate-[-8deg] flex flex-col gap-1">
+              <div className="flex justify-between text-[10px] text-white/60">
+                <span>Scripting mastery</span>
+                <span>100%</span>
+              </div>
+              <div className="h-3.5 bg-[#141414] border-2 border-[#2e2e34] p-0.5">
+                <div className="h-full w-full bg-[#02b070]" />
+              </div>
+            </div>
+
+            <div className="nov-rui-card w-60 p-3 rotate-[4deg] text-[11px] text-white/80">
+              “task.wait() keeps every loop buttery smooth.”
+            </div>
+          </div>
+
+          {/* Right Floating Tilted Snippets */}
+          <div className="hidden lg:flex flex-col gap-10 absolute right-8 xl:right-14 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+            <div className="nov-rui-card w-60 p-3.5 rotate-[-6deg] flex flex-col gap-2">
+              <div className="flex items-center justify-between text-[10px] text-white/50">
+                <span className="nov-rui-font text-white">npc.lua</span>
+                <span className="text-[#02b070]">LIVE</span>
+              </div>
+              <pre className="m-0 text-[10px] leading-relaxed text-white/80 font-mono overflow-hidden">
+{`humanoid.WalkSpeed = 8
+npc.Touched:Connect(function(h)
+  h:TakeDamage(15)
+end)`}
+              </pre>
+            </div>
+
+            <div className="nov-rui-card w-60 p-3.5 rotate-[6deg] flex flex-col gap-2.5">
+              <div className="h-7 px-2.5 bg-[#1c1c1c] border-2 border-[#2e2e34] text-[10px] text-white/45 flex items-center">
+                Search docs...
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="nov-rui-btn-white flex-1 h-7 text-[10px] font-bold nov-rui-font flex items-center justify-center">
+                  RUN
+                </div>
+                <div className="nov-rui-btn flex-1 h-7 text-[10px] font-bold nov-rui-font flex items-center justify-center">
+                  COPY
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Centered Hero */}
+          <div className="relative z-10 flex flex-col items-center text-center gap-5 max-w-xl">
+            <PixelSparkle className="size-8 self-end mr-6 -mb-2" />
+            <h1 className="nov-rui-font text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white m-0 leading-none">
+              Novelo Docs
+            </h1>
+            <p className="text-sm sm:text-base text-white/65 m-0">
+              A clean <strong className="text-white font-bold">pixelated</strong> guide to scripting in Novelo.
+            </p>
+            <div className="flex items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => openDoc('overview')}
+                className="nov-rui-btn-white h-10 px-5 rounded-[4px] nov-rui-font text-xs font-bold cursor-pointer"
+              >
+                Get Started
+              </button>
+              <button
+                type="button"
+                onClick={() => openDoc('npcs-damage')}
+                className="nov-rui-btn h-10 px-5 rounded-[4px] nov-rui-font text-xs font-bold cursor-pointer"
+              >
+                Engine API
+              </button>
+            </div>
+            <PixelSparkle className="size-7 self-start ml-8 -mt-1" />
+          </div>
+        </main>
+      ) : (
+        /* DOCS READER VIEW (RetroUI grid-paper + sharp hard-shadow dark cards) */
+        <div className="flex-1 flex min-h-0 overflow-hidden px-4 md:px-8 pb-6 gap-6 max-w-[1400px] w-full mx-auto">
+          {/* Left Sidebar */}
+          <aside className="hidden md:flex w-60 flex-col gap-4 shrink-0 overflow-y-auto no-scrollbar pt-2">
             <div className="relative">
-              <Search className="size-3.5 text-[#494d5c] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="size-3.5 text-white/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="SEARCH..."
-                className="nov-px-inset w-full h-8 pl-8 pr-2.5 rounded-[4px] text-[11px] font-bold text-[#1c1a24] placeholder:text-[#5c6273] outline-none nov-px-font"
+                placeholder="Search docs..."
+                className="w-full h-9 pl-8 pr-3 bg-[#141414] border-2 border-[#2e2e34] shadow-[3px_3px_0_#000] text-xs text-white placeholder:text-white/45 outline-none focus:border-white/45 transition-colors"
               />
             </div>
 
-            {/* Guide List Slots */}
-            <div className="nov-px-inset flex-1 min-h-[100px] md:min-h-0 rounded-[4px] p-2 overflow-y-auto flex flex-col gap-1.5">
+            <nav className="flex flex-col gap-4">
               {CATEGORIES.map((cat) => {
                 const items = filteredDocs.filter((d) => d.category === cat)
                 if (items.length === 0) return null
                 return (
-                  <div key={cat} className="flex flex-col gap-1 mb-1.5">
-                    <span className="nov-px-font text-[9px] font-bold uppercase tracking-wider text-[#4d5366] px-1">
+                  <div key={cat} className="flex flex-col gap-1.5">
+                    <span className="nov-rui-font text-[10px] font-bold uppercase tracking-wider text-white/45 px-1">
                       {cat}
                     </span>
                     {items.map((doc) => {
@@ -313,8 +402,8 @@ export function DocumentationView({ onBack }: DocumentationViewProps) {
                           key={doc.id}
                           type="button"
                           onClick={() => setActiveId(doc.id)}
-                          className={`w-full text-left px-2.5 py-2 rounded-[4px] text-[11px] font-bold cursor-pointer leading-tight ${
-                            isActive ? 'nov-px-btn-active' : 'nov-px-btn'
+                          className={`w-full text-left px-3 py-2 text-xs font-semibold cursor-pointer ${
+                            isActive ? 'nov-rui-btn-white font-bold' : 'nov-rui-btn'
                           }`}
                         >
                           {doc.title}
@@ -324,127 +413,101 @@ export function DocumentationView({ onBack }: DocumentationViewProps) {
                   </div>
                 )
               })}
-
-              {filteredDocs.length === 0 && (
-                <div className="text-[11px] text-[#4d5366] text-center py-6 font-bold">
-                  NO MATCH
-                </div>
-              )}
-            </div>
-
-            {/* Small Retro Status Strip */}
-            <div className="hidden md:flex items-center justify-between px-2 py-1.5 nov-px-inset rounded-[4px] text-[9px] font-bold nov-px-font text-[#3a3f4f]">
-              <span>LUA 5.4</span>
-              <span>{DOCS.length} PAGES</span>
-            </div>
+            </nav>
           </aside>
 
-          {/* Right Reading Sheet */}
-          <main className="flex-1 min-w-0 min-h-0 nov-px-inset rounded-[4px] p-4 sm:p-5 overflow-y-auto flex flex-col gap-4 select-text">
-            {/* Title Banner & Meta Chips */}
-            <div className="flex flex-col gap-2 pb-3 border-b-2 border-[#8c93a5]">
-              <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold nov-px-font">
-                <span className="px-2 py-0.5 rounded-[3px] bg-[#2b2636] text-[#e8ecf4]">
-                  {activeDoc.category}
-                </span>
-                <span className="px-2 py-0.5 rounded-[3px] bg-[#9ea6b8] text-[#1c1a24]">
-                  {activeDoc.readTime}
-                </span>
-              </div>
-              <h1 className="nov-px-font text-lg sm:text-2xl font-bold text-[#1c1a24] m-0 leading-snug">
-                {activeDoc.title}
-              </h1>
-              <p className="text-xs sm:text-[13px] font-medium text-[#353947] m-0 leading-relaxed">
-                {activeDoc.summary}
-              </p>
-            </div>
-
-            {/* Paragraphs */}
-            <div className="flex flex-col gap-2.5">
-              {activeDoc.content.map((para, idx) => (
-                <p
-                  key={idx}
-                  className="text-xs sm:text-[13px] text-[#222530] leading-relaxed m-0"
-                >
-                  {para}
-                </p>
-              ))}
-            </div>
-
-            {/* Dark Retro Terminal Code Block */}
-            {activeDoc.code && (
-              <div className="rounded-[4px] border-[3px] border-[#1c1a24] bg-[#1e1b29] overflow-hidden shadow-[0_3px_0_#1c1a24]">
-                <div className="px-3 py-1.5 bg-[#2d283b] border-b-2 border-[#1c1a24] flex items-center justify-between">
-                  <span className="nov-px-font text-[10px] text-[#d7dcf0] tracking-wide">
-                    {activeDoc.codeTitle || 'script.lua'}
+          {/* Main Reading Article */}
+          <main className="flex-1 min-w-0 overflow-y-auto no-scrollbar pt-2 pr-1">
+            <article className="max-w-3xl flex flex-col gap-6 pb-8">
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-[10px] font-bold nov-rui-font">
+                  <span className="px-2 py-0.5 bg-[#1c1c1c] border border-[#383840] text-white/80">
+                    {activeDoc.category}
                   </span>
+                  <span className="text-white/40">{activeDoc.readTime}</span>
+                </div>
+                <h1 className="nov-rui-font text-2xl sm:text-3xl font-bold text-white m-0 leading-snug">
+                  {activeDoc.title}
+                </h1>
+                <p className="text-sm text-white/65 leading-relaxed m-0">{activeDoc.summary}</p>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                {activeDoc.content.map((para, idx) => (
+                  <p key={idx} className="text-[13.5px] text-white/85 leading-relaxed m-0">
+                    {para}
+                  </p>
+                ))}
+              </div>
+
+              {activeDoc.code && (
+                <div className="nov-rui-card overflow-hidden">
+                  <div className="px-4 py-2 bg-[#1c1c1c] border-b-2 border-[#2e2e34] flex items-center justify-between">
+                    <span className="nov-rui-font text-[10px] text-white/80">
+                      {activeDoc.codeTitle || 'script.lua'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      className="nov-rui-btn h-6 px-2.5 text-[10px] font-bold nov-rui-font inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="size-3 text-[#02b070]" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="size-3" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                  <pre className="p-4 m-0 overflow-x-auto text-xs leading-relaxed text-white/90 font-mono">
+                    <code>{activeDoc.code}</code>
+                  </pre>
+                </div>
+              )}
+
+              {activeDoc.tip && (
+                <div className="nov-rui-card p-4 bg-[#1c1c1c] flex flex-col gap-1">
+                  <span className="nov-rui-font text-[10px] font-bold text-[#02b070]">TIP</span>
+                  <p className="text-xs text-white/75 leading-relaxed m-0">{activeDoc.tip}</p>
+                </div>
+              )}
+
+              <div className="flex items-center justify-between gap-3 pt-2">
+                {prevDoc ? (
                   <button
                     type="button"
-                    onClick={handleCopy}
-                    className="nov-px-btn px-2 py-0.5 rounded-[3px] text-[10px] font-bold nov-px-font inline-flex items-center gap-1 cursor-pointer"
+                    onClick={() => setActiveId(prevDoc.id)}
+                    className="nov-rui-btn h-9 px-4 text-[11px] font-bold nov-rui-font inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    {copied ? (
-                      <>
-                        <Check className="size-3 text-emerald-700" />
-                        <span>OK!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="size-3" />
-                        <span>COPY</span>
-                      </>
-                    )}
+                    <ChevronLeft className="size-3.5" />
+                    <span>Prev</span>
                   </button>
-                </div>
-                <pre className="p-3.5 m-0 overflow-x-auto text-xs leading-relaxed text-[#e6edf7] font-mono">
-                  <code>{activeDoc.code}</code>
-                </pre>
+                ) : (
+                  <div />
+                )}
+
+                {nextDoc ? (
+                  <button
+                    type="button"
+                    onClick={() => setActiveId(nextDoc.id)}
+                    className="nov-rui-btn-white h-9 px-4 text-[11px] font-bold nov-rui-font inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <span>Next</span>
+                    <ChevronRight className="size-3.5" />
+                  </button>
+                ) : (
+                  <div />
+                )}
               </div>
-            )}
-
-            {/* RPG-Style Hint Box (matching amber corner accents in reference) */}
-            {activeDoc.tip && (
-              <div className="relative rounded-[4px] bg-[#9ea6b8] border-2 border-[#1c1a24] p-3 shadow-[inset_2px_2px_0_#c6ccd9,inset_-2px_-2px_0_#767e91]">
-                <span className="absolute -top-1.5 left-2 px-1.5 bg-[#d97706] border-2 border-[#1c1a24] nov-px-font text-[9px] font-bold text-[#fff7ed]">
-                  TIP
-                </span>
-                <p className="text-xs font-medium text-[#1c1a24] m-0 pt-1 leading-relaxed">
-                  {activeDoc.tip}
-                </p>
-              </div>
-            )}
-
-            {/* Prev / Next Pixel Buttons */}
-            <div className="flex items-center justify-between gap-3 pt-2 mt-auto">
-              {prevDoc ? (
-                <button
-                  type="button"
-                  onClick={() => setActiveId(prevDoc.id)}
-                  className="nov-px-btn px-3 py-2 rounded-[4px] text-[11px] font-bold nov-px-font inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <ChevronLeft className="size-3.5" />
-                  <span>PREV</span>
-                </button>
-              ) : (
-                <div />
-              )}
-
-              {nextDoc ? (
-                <button
-                  type="button"
-                  onClick={() => setActiveId(nextDoc.id)}
-                  className="nov-px-btn px-3 py-2 rounded-[4px] text-[11px] font-bold nov-px-font inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <span>NEXT</span>
-                  <ChevronRight className="size-3.5" />
-                </button>
-              ) : (
-                <div />
-              )}
-            </div>
+            </article>
           </main>
         </div>
-      </div>
+      )}
     </div>
   )
 }
