@@ -63,19 +63,39 @@ export function GameCard({ game, aspect, className, onClick }: GameCardProps) {
           cardAspect === '16/9' ? "aspect-[16/9]" : "aspect-square"
         )}
       >
-        {game.thumbnail && !imageError ? (
-          <img
-            src={game.thumbnail}
-            alt={game.name}
-            onError={() => setImageError(true)}
-            className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-          />
-        ) : (
-          /* Sparkle placeholder */
-          <div className="size-full flex items-center justify-center bg-[#141414]">
-            <Sparkles className="size-7 text-white/30 group-hover:text-white/50 transition-colors" />
-          </div>
-        )}
+        {(() => {
+          const defaultSrc = game.icon || game.thumbnail
+          const hoverSrc = game.thumbnail || game.icon
+          if (!defaultSrc || imageError) {
+            return (
+              /* Sparkle placeholder */
+              <div className="size-full flex items-center justify-center bg-[#141414]">
+                <Sparkles className="size-7 text-white/30 group-hover:text-white/50 transition-colors" />
+              </div>
+            )
+          }
+          const hasSeparateBanner = Boolean(game.icon && game.thumbnail && game.icon !== game.thumbnail)
+          return (
+            <>
+              <img
+                src={defaultSrc}
+                alt={game.name}
+                onError={() => setImageError(true)}
+                className={cn(
+                  "size-full object-cover transition-all duration-300 group-hover:scale-[1.03]",
+                  hasSeparateBanner && "group-hover:opacity-0"
+                )}
+              />
+              {hasSeparateBanner && (
+                <img
+                  src={hoverSrc}
+                  alt={game.name}
+                  className="absolute inset-0 size-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-300"
+                />
+              )}
+            </>
+          )
+        })()}
       </div>
 
       {/* Title & Metadata Row */}

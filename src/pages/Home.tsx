@@ -27,6 +27,7 @@ export function Home() {
           name: p.name || 'Untitled Experience',
           creator: p.owner_username || 'Creator',
           thumbnail: p.thumbnail || '',
+          icon: p.icon || '',
           likePercent: 100,
           players: '0',
           visitsCount: '0',

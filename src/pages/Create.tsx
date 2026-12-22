@@ -364,6 +364,7 @@ export function Create({ onClose }: CreateProps) {
             subgenre: p.subgenre || 'None',
             privacy: p.privacy || 'Playtesters',
             thumbnail: p.thumbnail || '',
+            icon: p.icon || '',
             fallbackType: 'baseplate' as const,
             updatedDate: dateStr,
             visits: '0',

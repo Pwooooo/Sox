@@ -120,6 +120,7 @@ export function Profile({ profileId }: { profileId?: number | null }) {
           id: String(p.id),
           name: p.name || 'Untitled Experience',
           thumbnail: p.thumbnail || '',
+          icon: p.icon || '',
           likePercent: 0,
           players: '0',
           aspect: '16/9' as const,

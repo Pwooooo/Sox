@@ -4,6 +4,7 @@ export interface GameDetailData {
   creator: string
   isVerified?: boolean
   thumbnail: string
+  icon?: string
   aspect?: '16/9' | '1/1'
   likePercent: number
   players: string
