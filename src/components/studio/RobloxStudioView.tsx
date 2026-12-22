@@ -1579,8 +1579,8 @@ export function RobloxStudioView({
             }}
             className={`h-7 px-2.5 rounded-[5px] text-[11px] font-medium border-none cursor-pointer transition-colors ${
               showFileMenu
-                ? 'bg-white/10 text-white font-semibold'
-                : 'bg-transparent text-[#9ca3af] hover:text-white hover:bg-white/[0.08]'
+                ? 'bg-white/[0.05] text-white font-semibold'
+                : 'bg-transparent text-[#9ca3af] hover:text-white hover:bg-white/[0.03]'
             }`}
           >
             File
@@ -1592,8 +1592,8 @@ export function RobloxStudioView({
             }}
             className={`h-7 px-2.5 rounded-[5px] text-[11px] font-medium border-none cursor-pointer transition-colors ${
               activeRibbonTab === 'Home'
-                ? 'bg-white/10 text-white font-semibold'
-                : 'bg-transparent text-[#9ca3af] hover:text-white hover:bg-white/[0.08]'
+                ? 'bg-white/[0.05] text-white font-semibold'
+                : 'bg-transparent text-[#9ca3af] hover:text-white hover:bg-white/[0.03]'
             }`}
           >
             Home
@@ -1642,8 +1642,8 @@ export function RobloxStudioView({
               disabled={!isPlaying}
               className={`size-6.5 flex items-center justify-center rounded-[5px] border-none cursor-pointer transition-colors ${
                 isPaused
-                  ? 'bg-white/15 text-white'
-                  : 'bg-transparent text-white/60 hover:text-white hover:bg-white/[0.08] disabled:opacity-30 disabled:cursor-not-allowed'
+                  ? 'bg-white/[0.08] text-white'
+                  : 'bg-transparent text-white/60 hover:text-white hover:bg-white/[0.04] disabled:opacity-30 disabled:cursor-not-allowed'
               }`}
               title={isPaused ? 'Resume Simulation' : 'Pause Simulation'}
             >

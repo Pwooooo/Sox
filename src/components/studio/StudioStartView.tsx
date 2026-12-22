@@ -261,10 +261,10 @@ export function StudioStartView({
                       key={item.id}
                       type="button"
                       onClick={() => setActiveTab(item.id)}
-                      className={`w-full h-8 px-2.5 rounded-[6px] flex items-center gap-2.5 text-[12px] border-none cursor-pointer transition-colors text-left ${
+                      className={`w-full h-8 px-2.5 rounded-[5px] flex items-center gap-2.5 text-[12px] border-none cursor-pointer transition-colors text-left ${
                         isActive
-                          ? 'bg-white/12 text-white font-semibold'
-                          : 'bg-transparent text-white/65 hover:text-white hover:bg-white/[0.05]'
+                          ? 'bg-white/[0.05] text-white font-semibold'
+                          : 'bg-transparent text-white/60 hover:text-white hover:bg-white/[0.03]'
                       }`}
                     >
                       <Icon className="size-4 shrink-0" />
@@ -317,12 +317,12 @@ export function StudioStartView({
             </div>
 
             {/* Grid/List Toggle */}
-            <div className="flex items-center gap-1 bg-white/[0.04] p-0.5 rounded-[6px] border border-white/[0.08]">
+            <div className="flex items-center gap-1 bg-white/[0.04] p-0.5 rounded-[6px]">
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
                 className={`size-6 rounded-[4px] flex items-center justify-center border-none cursor-pointer transition-colors ${
-                  viewMode === 'grid' ? 'bg-white/15 text-white' : 'bg-transparent text-white/45 hover:text-white'
+                  viewMode === 'grid' ? 'bg-white/[0.08] text-white' : 'bg-transparent text-white/45 hover:text-white'
                 }`}
                 title="Grid View"
               >
@@ -332,7 +332,7 @@ export function StudioStartView({
                 type="button"
                 onClick={() => setViewMode('list')}
                 className={`size-6 rounded-[4px] flex items-center justify-center border-none cursor-pointer transition-colors ${
-                  viewMode === 'list' ? 'bg-white/15 text-white' : 'bg-transparent text-white/45 hover:text-white'
+                  viewMode === 'list' ? 'bg-white/[0.08] text-white' : 'bg-transparent text-white/45 hover:text-white'
                 }`}
                 title="List View"
               >
@@ -364,14 +364,14 @@ export function StudioStartView({
                           'BrightDay',
                         )
                       }
-                      className="h-8 px-4 rounded-[6px] bg-white text-[#0c0d10] hover:bg-white/90 text-[12px] font-semibold border-none cursor-pointer transition-colors"
+                      className="novelo-btn-white h-8 px-4 text-[12px] cursor-pointer transition-colors"
                     >
                       Create a new Experience
                     </button>
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="h-8 px-3 rounded-[6px] bg-white/[0.08] hover:bg-white/[0.14] text-white text-[12px] font-medium border border-white/10 cursor-pointer flex items-center gap-1.5 transition-colors"
+                      className="h-8 px-3 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] text-white text-[12px] font-medium border-none cursor-pointer flex items-center gap-1.5 transition-colors"
                     >
                       <Upload className="size-3.5" />
                       <span>Open .nvlo</span>
@@ -385,9 +385,9 @@ export function StudioStartView({
                   <div
                     key={proj.id}
                     onClick={() => onOpenProject(proj)}
-                    className="group p-2.5 pb-5 rounded-[10px] bg-[#141414]/90 hover:bg-[#1c1c1c]/95 backdrop-blur-md border-none shadow-lg flex flex-col gap-3 cursor-pointer transition-all relative"
+                    className="group p-2.5 pb-5 rounded-[6px] bg-[#141414] hover:bg-[#1c1c1c] border-none flex flex-col gap-3 cursor-pointer transition-colors relative"
                   >
-                    <div className="aspect-square w-full rounded-[7px] bg-black/50 border-none flex items-center justify-center relative overflow-hidden">
+                    <div className="aspect-square w-full rounded-[5px] bg-black/50 border-none flex items-center justify-center relative overflow-hidden">
                       {proj.thumbnail ? (
                         <img
                           src={proj.thumbnail}
