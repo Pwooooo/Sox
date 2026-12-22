@@ -39,6 +39,7 @@ export interface RemoteExperience {
   subgenre: string
   privacy: 'Public' | 'Private' | 'Playtesters'
   thumbnail: string
+  icon?: string
   doc: unknown
   archived: boolean
   updated_at: number
@@ -79,6 +80,15 @@ export async function searchProfilesByUsername(query: string): Promise<UserProfi
   return data as UserProfile[]
 }
 
+function hydrateRemoteExperience(row: any): RemoteExperience {
+  const docObj = row?.doc && typeof row.doc === 'object' ? row.doc : null
+  const iconFromDoc = typeof docObj?.__icon === 'string' ? docObj.__icon : ''
+  return {
+    ...(row as RemoteExperience),
+    icon: row?.icon || iconFromDoc || '',
+  }
+}
+
 export async function fetchPublicExperiences(): Promise<RemoteExperience[]> {
   if (!supabase) return []
   const { data, error } = await supabase
@@ -87,7 +97,7 @@ export async function fetchPublicExperiences(): Promise<RemoteExperience[]> {
     .eq('privacy', 'Public')
     .eq('archived', false)
     .order('updated_at', { ascending: false })
-  if (!error && data) return data as RemoteExperience[]
+  if (!error && data) return data.map(hydrateRemoteExperience)
 
   // Fallback to anonymous REST fetch in case the user session token is invalid/oversized
   try {
@@ -102,7 +112,7 @@ export async function fetchPublicExperiences(): Promise<RemoteExperience[]> {
     )
     if (res.ok) {
       const rows = await res.json()
-      return Array.isArray(rows) ? (rows as RemoteExperience[]) : []
+      return Array.isArray(rows) ? rows.map(hydrateRemoteExperience) : []
     }
   } catch {
     // ignore fallback error
@@ -141,7 +151,7 @@ export async function fetchMyExperiences(ownerUid: string): Promise<RemoteExperi
     .eq('owner_uid', ownerUid)
     .order('updated_at', { ascending: false })
   if (error || !data) return []
-  return data as RemoteExperience[]
+  return data.map(hydrateRemoteExperience)
 }
 
 export async function upsertRemoteExperience(
@@ -154,6 +164,7 @@ export async function upsertRemoteExperience(
     subgenre?: string
     privacy?: 'Public' | 'Private' | 'Playtesters'
     thumbnail?: string
+    icon?: string
     doc?: unknown
     archived?: boolean
     updatedAt?: number
@@ -165,6 +176,7 @@ export async function upsertRemoteExperience(
   if (
     exp.privacy === undefined ||
     exp.doc === undefined ||
+    exp.icon !== undefined ||
     exp.promo === undefined ||
     exp.description === undefined ||
     exp.genre === undefined ||
@@ -179,6 +191,16 @@ export async function upsertRemoteExperience(
     if (data) existing = data as Partial<RemoteExperience>
   }
 
+  // Persist custom icon inside doc.__icon so it syncs across devices without requiring a schema migration
+  const baseDoc = exp.doc !== undefined ? exp.doc : (existing?.doc ?? null)
+  const mergedDoc =
+    exp.icon !== undefined
+      ? {
+          ...(baseDoc && typeof baseDoc === 'object' ? (baseDoc as Record<string, unknown>) : {}),
+          __icon: exp.icon,
+        }
+      : baseDoc
+
   const { error } = await supabase.from('experiences').upsert(
     {
       id: exp.id,
@@ -192,7 +214,7 @@ export async function upsertRemoteExperience(
       subgenre: exp.subgenre !== undefined ? exp.subgenre : (existing?.subgenre ?? 'None'),
       privacy: exp.privacy !== undefined ? exp.privacy : (existing?.privacy ?? 'Playtesters'),
       thumbnail: exp.thumbnail !== undefined ? exp.thumbnail : (existing?.thumbnail ?? ''),
-      doc: exp.doc !== undefined ? exp.doc : (existing?.doc ?? null),
+      doc: mergedDoc,
       archived: exp.archived !== undefined ? Boolean(exp.archived) : Boolean(existing?.archived),
       updated_at: exp.updatedAt || Date.now(),
     },

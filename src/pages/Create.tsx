@@ -502,6 +502,7 @@ export function Create({ onClose }: CreateProps) {
               genre: formGenre,
               subgenre: formSubgenre,
               privacy: formPrivacy,
+              icon: formIcon,
               thumbnail: formThumbnail || undefined,
               updatedAt: Date.now(),
             },
