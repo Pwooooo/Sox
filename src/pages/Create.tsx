@@ -1172,49 +1172,49 @@ export function Create({ onClose }: CreateProps) {
 
               <button
                 onClick={() => setPrimarySidebarTab('Games')}
-                className={`flex items-center gap-3 px-2.5 h-8.5 rounded-[8px] transition-colors cursor-pointer border-none text-left ${
+                className={`flex items-center gap-3 px-2.5 h-8.5 rounded-[5px] transition-colors cursor-pointer border-none text-left ${
                   primarySidebarTab === 'Games'
-                    ? 'bg-white/[0.1] text-white font-bold'
-                    : 'text-white/60 hover:text-white hover:bg-white/[0.04] bg-transparent'
+                    ? 'bg-white/[0.05] text-white font-semibold'
+                    : 'text-white/60 hover:text-white hover:bg-white/[0.03] bg-transparent'
                 }`}
               >
-                <Gamepad2 className={`size-4 shrink-0 transition-transform ${primarySidebarTab === 'Games' ? 'fill-current text-white scale-105' : 'fill-none text-white/60'}`} />
+                <Gamepad2 className={`size-4 shrink-0 fill-none ${primarySidebarTab === 'Games' ? 'text-white' : 'text-white/60'}`} />
                 <span className="hidden md:inline text-xs font-semibold">Games</span>
               </button>
 
               <button
                 onClick={() => setPrimarySidebarTab('Transfers')}
-                className={`flex items-center gap-3 px-2.5 h-8.5 rounded-[8px] transition-colors cursor-pointer border-none text-left ${
+                className={`flex items-center gap-3 px-2.5 h-8.5 rounded-[5px] transition-colors cursor-pointer border-none text-left ${
                   primarySidebarTab === 'Transfers'
-                    ? 'bg-white/[0.1] text-white font-bold'
-                    : 'text-white/60 hover:text-white hover:bg-white/[0.04] bg-transparent'
+                    ? 'bg-white/[0.05] text-white font-semibold'
+                    : 'text-white/60 hover:text-white hover:bg-white/[0.03] bg-transparent'
                 }`}
               >
-                <ArrowLeftRight className={`size-4 shrink-0 transition-transform ${primarySidebarTab === 'Transfers' ? 'fill-current text-white scale-105' : 'fill-none text-white/60'}`} />
+                <ArrowLeftRight className={`size-4 shrink-0 fill-none ${primarySidebarTab === 'Transfers' ? 'text-white' : 'text-white/60'}`} />
                 <span className="hidden md:inline text-xs font-semibold">Transfers</span>
               </button>
 
               <button
                 onClick={() => setPrimarySidebarTab('Payouts')}
-                className={`flex items-center gap-3 px-2.5 h-8.5 rounded-[8px] transition-colors cursor-pointer border-none text-left ${
+                className={`flex items-center gap-3 px-2.5 h-8.5 rounded-[5px] transition-colors cursor-pointer border-none text-left ${
                   primarySidebarTab === 'Payouts'
-                    ? 'bg-white/[0.1] text-white font-bold'
-                    : 'text-white/60 hover:text-white hover:bg-white/[0.04] bg-transparent'
+                    ? 'bg-white/[0.05] text-white font-semibold'
+                    : 'text-white/60 hover:text-white hover:bg-white/[0.03] bg-transparent'
                 }`}
               >
-                <Coins className={`size-4 shrink-0 transition-transform ${primarySidebarTab === 'Payouts' ? 'fill-current text-white scale-105' : 'fill-none text-white/60'}`} />
+                <Coins className={`size-4 shrink-0 fill-none ${primarySidebarTab === 'Payouts' ? 'text-white' : 'text-white/60'}`} />
                 <span className="hidden md:inline text-xs font-semibold">Payouts</span>
               </button>
 
               <button
                 onClick={() => setPrimarySidebarTab('Marketplace')}
-                className={`flex items-center gap-3 px-2.5 h-8.5 rounded-[8px] transition-colors cursor-pointer border-none text-left ${
+                className={`flex items-center gap-3 px-2.5 h-8.5 rounded-[5px] transition-colors cursor-pointer border-none text-left ${
                   primarySidebarTab === 'Marketplace'
-                    ? 'bg-white/[0.1] text-white font-bold'
-                    : 'text-white/60 hover:text-white hover:bg-white/[0.04] bg-transparent'
+                    ? 'bg-white/[0.05] text-white font-semibold'
+                    : 'text-white/60 hover:text-white hover:bg-white/[0.03] bg-transparent'
                 }`}
               >
-                <Store className={`size-4 shrink-0 transition-transform ${primarySidebarTab === 'Marketplace' ? 'fill-current text-white scale-105' : 'fill-none text-white/60'}`} />
+                <Store className={`size-4 shrink-0 fill-none ${primarySidebarTab === 'Marketplace' ? 'text-white' : 'text-white/60'}`} />
                 <span className="hidden md:inline text-xs font-semibold">Items</span>
               </button>
             </div>
@@ -1227,38 +1227,38 @@ export function Create({ onClose }: CreateProps) {
 
               <button
                 onClick={() => setPrimarySidebarTab('Documentation')}
-                className={`flex items-center gap-3 px-2.5 h-8.5 rounded-[8px] transition-colors cursor-pointer border-none text-left ${
+                className={`flex items-center gap-3 px-2.5 h-8.5 rounded-[5px] transition-colors cursor-pointer border-none text-left ${
                   primarySidebarTab === 'Documentation'
-                    ? 'bg-white/[0.1] text-white font-bold'
-                    : 'text-white/60 hover:text-white hover:bg-white/[0.04] bg-transparent'
+                    ? 'bg-white/[0.05] text-white font-semibold'
+                    : 'text-white/60 hover:text-white hover:bg-white/[0.03] bg-transparent'
                 }`}
               >
-                <FileText className={`size-4 shrink-0 transition-transform ${primarySidebarTab === 'Documentation' ? 'fill-current text-white scale-105' : 'fill-none text-white/60'}`} />
+                <FileText className={`size-4 shrink-0 fill-none ${primarySidebarTab === 'Documentation' ? 'text-white' : 'text-white/60'}`} />
                 <span className="hidden md:inline text-xs font-semibold">Documentation</span>
               </button>
 
               <button
                 onClick={() => setPrimarySidebarTab('Store')}
-                className={`flex items-center gap-3 px-2.5 h-8.5 rounded-[8px] transition-colors cursor-pointer border-none text-left ${
+                className={`flex items-center gap-3 px-2.5 h-8.5 rounded-[5px] transition-colors cursor-pointer border-none text-left ${
                   primarySidebarTab === 'Store'
-                    ? 'bg-white/[0.1] text-white font-bold'
-                    : 'text-white/60 hover:text-white hover:bg-white/[0.04] bg-transparent'
+                    ? 'bg-white/[0.05] text-white font-semibold'
+                    : 'text-white/60 hover:text-white hover:bg-white/[0.03] bg-transparent'
                 }`}
               >
-                <ShoppingBag className={`size-4 shrink-0 transition-transform ${primarySidebarTab === 'Store' ? 'fill-current text-white scale-105' : 'fill-none text-white/60'}`} />
+                <ShoppingBag className={`size-4 shrink-0 fill-none ${primarySidebarTab === 'Store' ? 'text-white' : 'text-white/60'}`} />
                 <span className="hidden md:inline text-xs font-semibold">Store</span>
               </button>
             </div>
           </div>
 
           <div className="px-2.5 pt-8 pb-2 mt-auto flex flex-col gap-1.5">
-            {/* Account Selector (Thinner, no background - matching Image 2) */}
+            {/* Account Selector */}
             <div
               className="flex items-center justify-between px-2 py-0.5 rounded-[4px] hover:bg-white/[0.04] cursor-pointer transition-colors"
               title={profile?.username || (user?.user_metadata?.username as string) || 'Player'}
             >
               <div className="flex items-center gap-2 min-w-0">
-                <div className="size-5 rounded-full bg-[#1a1a1f] border border-white/10 overflow-hidden shrink-0">
+                <div className="size-5 rounded-full bg-[#1a1a1f] overflow-hidden shrink-0">
                   <PlayerModel3D mode="headshot" className="w-full h-full" />
                 </div>
                 <span className="hidden md:inline text-xs font-semibold truncate text-white">
@@ -1270,10 +1270,10 @@ export function Create({ onClose }: CreateProps) {
 
             <button
               onClick={() => setPrimarySidebarTab('All tools')}
-              className={`w-full flex items-center gap-3 px-2.5 h-8.5 rounded-[8px] transition-colors cursor-pointer border-none text-left ${
+              className={`w-full flex items-center gap-3 px-2.5 h-8.5 rounded-[5px] transition-colors cursor-pointer border-none text-left ${
                 primarySidebarTab === 'All tools'
-                  ? 'bg-white/[0.1] text-white font-bold'
-                  : 'text-white/60 hover:text-white hover:bg-white/[0.04] bg-transparent'
+                  ? 'bg-white/[0.05] text-white font-semibold'
+                  : 'text-white/60 hover:text-white hover:bg-white/[0.03] bg-transparent'
               }`}
             >
               <Grid className="size-4 shrink-0" />
@@ -1292,9 +1292,9 @@ export function Create({ onClose }: CreateProps) {
             <div className="flex flex-col gap-1">
               <button
                 onClick={() => setSubSidebarTab('Experiences')}
-                className={`w-full text-left px-3.5 py-2 rounded-[8px] text-xs transition-colors cursor-pointer border-none ${
+                className={`w-full text-left px-3 py-2 rounded-[5px] text-xs transition-colors cursor-pointer border-none ${
                   subSidebarTab === 'Experiences'
-                    ? 'bg-white/[0.08] text-white font-bold'
+                    ? 'bg-white/[0.05] text-white font-semibold'
                     : 'bg-transparent text-white/60 hover:text-white hover:bg-white/[0.03]'
                 }`}
               >
@@ -1303,9 +1303,9 @@ export function Create({ onClose }: CreateProps) {
 
               <button
                 onClick={() => setSubSidebarTab('Share links')}
-                className={`w-full text-left px-3.5 py-2 rounded-[8px] text-xs transition-colors cursor-pointer border-none ${
+                className={`w-full text-left px-3 py-2 rounded-[5px] text-xs transition-colors cursor-pointer border-none ${
                   subSidebarTab === 'Share links'
-                    ? 'bg-white/[0.08] text-white font-bold'
+                    ? 'bg-white/[0.05] text-white font-semibold'
                     : 'bg-transparent text-white/60 hover:text-white hover:bg-white/[0.03]'
                 }`}
               >
@@ -1314,9 +1314,9 @@ export function Create({ onClose }: CreateProps) {
 
               <button
                 onClick={() => setSubSidebarTab('Avatar items')}
-                className={`w-full text-left px-3.5 py-2 rounded-[8px] text-xs transition-colors cursor-pointer border-none ${
+                className={`w-full text-left px-3 py-2 rounded-[5px] text-xs transition-colors cursor-pointer border-none ${
                   subSidebarTab === 'Avatar items'
-                    ? 'bg-white/[0.08] text-white font-bold'
+                    ? 'bg-white/[0.05] text-white font-semibold'
                     : 'bg-transparent text-white/60 hover:text-white hover:bg-white/[0.03]'
                 }`}
               >
@@ -1325,9 +1325,9 @@ export function Create({ onClose }: CreateProps) {
 
               <button
                 onClick={() => setSubSidebarTab('Development items')}
-                className={`w-full text-left px-3.5 py-2 rounded-[8px] text-xs transition-colors cursor-pointer border-none ${
+                className={`w-full text-left px-3 py-2 rounded-[5px] text-xs transition-colors cursor-pointer border-none ${
                   subSidebarTab === 'Development items'
-                    ? 'bg-white/[0.08] text-white font-bold'
+                    ? 'bg-white/[0.05] text-white font-semibold'
                     : 'bg-transparent text-white/60 hover:text-white hover:bg-white/[0.03]'
                 }`}
               >
@@ -1343,7 +1343,7 @@ export function Create({ onClose }: CreateProps) {
             <CreatorMarketplaceView title="Items" />
           ) : primarySidebarTab !== 'Games' ? (
             <>
-              <div className="h-14 px-6 md:px-8 border-b border-white/[0.04] flex items-center justify-between shrink-0">
+              <div className="h-14 px-6 md:px-8 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-3">
                   <Menu className="size-4 text-white/70" />
                   <h1 className="text-lg md:text-xl font-black text-white tracking-tight">
@@ -1360,7 +1360,7 @@ export function Create({ onClose }: CreateProps) {
             <CreatorMarketplaceView title="Avatar items" />
           ) : subSidebarTab !== 'Experiences' ? (
             <>
-              <div className="h-14 px-6 md:px-8 border-b border-white/[0.04] flex items-center justify-between shrink-0">
+              <div className="h-14 px-6 md:px-8 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-3">
                   <Menu className="size-4 text-white/70" />
                   <h1 className="text-lg md:text-xl font-black text-white tracking-tight">
@@ -1376,7 +1376,7 @@ export function Create({ onClose }: CreateProps) {
           ) : (
             <>
               {/* Header Bar */}
-              <div className="h-14 px-6 md:px-8 border-b border-white/[0.04] flex items-center justify-between shrink-0">
+              <div className="h-14 px-6 md:px-8 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-3">
                   <Menu className="size-4 text-white/70" />
                   <h1 className="text-lg md:text-xl font-black text-white tracking-tight">
@@ -1393,20 +1393,20 @@ export function Create({ onClose }: CreateProps) {
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => setDashboardTab('My Experiences')}
-                      className={`px-3.5 h-8.5 rounded-[10px] text-xs font-semibold tracking-tight transition-all duration-150 cursor-pointer border-none outline-none select-none active:scale-[0.97] flex items-center justify-center shrink-0 ${
+                      className={`px-3.5 h-8 rounded-[5px] text-xs font-semibold tracking-tight transition-colors duration-150 cursor-pointer border-none outline-none select-none flex items-center justify-center shrink-0 ${
                         dashboardTab === 'My Experiences'
-                          ? 'bg-white/[0.08] backdrop-blur-xs text-white font-bold shadow-xs'
-                          : 'bg-transparent text-white/50 hover:text-white hover:bg-white/[0.04]'
+                          ? 'bg-white/[0.06] text-white'
+                          : 'bg-transparent text-white/50 hover:text-white hover:bg-white/[0.03]'
                       }`}
                     >
                       My Experiences
                     </button>
                     <button
                       onClick={() => setDashboardTab('Shared With Me')}
-                      className={`px-3.5 h-8.5 rounded-[10px] text-xs font-semibold tracking-tight transition-all duration-150 cursor-pointer border-none outline-none select-none active:scale-[0.97] flex items-center justify-center shrink-0 ${
+                      className={`px-3.5 h-8 rounded-[5px] text-xs font-semibold tracking-tight transition-colors duration-150 cursor-pointer border-none outline-none select-none flex items-center justify-center shrink-0 ${
                         dashboardTab === 'Shared With Me'
-                          ? 'bg-white/[0.08] backdrop-blur-xs text-white font-bold shadow-xs'
-                          : 'bg-transparent text-white/50 hover:text-white hover:bg-white/[0.04]'
+                          ? 'bg-white/[0.06] text-white'
+                          : 'bg-transparent text-white/50 hover:text-white hover:bg-white/[0.03]'
                       }`}
                     >
                       Shared With Me
@@ -1474,7 +1474,7 @@ export function Create({ onClose }: CreateProps) {
                       value={sortBy}
                       onChange={setSortBy}
                       options={sortOptions}
-                      buttonClassName="h-8 px-3 bg-white/[0.04] hover:bg-white/[0.08] border-none text-xs"
+                      buttonClassName="h-8 px-3 bg-[#1c1c1c] hover:bg-[#222222] border-none text-xs"
                     />
                   </div>
                 </div>
@@ -1490,7 +1490,7 @@ export function Create({ onClose }: CreateProps) {
                     onGoHome={onClose}
                   />
                 ) : filteredExperiences.length === 0 ? (
-                  <div className="rounded-2xl bg-[#141414]/90 border border-white/[0.06] p-12 text-center">
+                  <div className="rounded-[6px] bg-[#141414] p-12 text-center">
                     <p className="text-sm font-bold text-white/80 m-0">No experiences yet</p>
                     <p className="text-xs text-white/45 m-0 mt-1">
                       Open Novelo Studio and save a game to sync it here.
@@ -1533,19 +1533,19 @@ export function Create({ onClose }: CreateProps) {
                           {/* Banner + Overlapping Thumbnail Container */}
                           <div className="relative">
                             {/* Landscape Banner */}
-                            <div className="aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#1c1c1c] relative shadow-md group-hover:ring-2 group-hover:ring-white/20 transition-all">
+                            <div className="aspect-[16/9] w-full rounded-[6px] overflow-hidden bg-[#1c1c1c] relative transition-all">
                               <ExperienceCardThumbnail exp={exp} />
 
                               {/* Hover Overlay with Game Details Button */}
                               <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 z-10">
-                                <span className="px-3 py-1.5 rounded-[6px] bg-white text-black font-semibold text-xs shadow-lg">
+                                <span className="novelo-btn-white px-3 py-1.5 text-xs">
                                   Game Details
                                 </span>
                               </div>
                             </div>
 
-                            {/* Overlapping Square Thumbnail (matching Image 1) */}
-                            <div className="absolute -bottom-4 left-3 size-12 md:size-13 rounded-xl overflow-hidden border-2 border-[#0b0b0e] bg-[#1c1c1c] shadow-lg z-20 group-hover:scale-105 transition-transform">
+                            {/* Overlapping Square Thumbnail */}
+                            <div className="absolute -bottom-4 left-3 size-12 md:size-13 rounded-[6px] overflow-hidden border-2 border-[#0b0b0e] bg-[#1c1c1c] z-20 group-hover:scale-105 transition-transform">
                               <ExperienceCardThumbnail exp={exp} />
                             </div>
                           </div>
@@ -1565,7 +1565,7 @@ export function Create({ onClose }: CreateProps) {
                                 <Users className="size-3 text-white/40" />
                                 <span>0</span>
                               </div>
-                              <div className="ml-auto flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white/[0.06] text-[10px] font-semibold text-white/70">
+                              <div className="ml-auto flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] bg-white/[0.06] text-[10px] font-semibold text-white/70">
                                 {exp.privacy === 'Public' ? (
                                   <Globe className="size-2 text-white/50" />
                                 ) : exp.privacy === 'Playtesters' ? (
