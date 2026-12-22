@@ -5,12 +5,14 @@ import {
   Check,
   ChevronRight,
   ChevronLeft,
+  ArrowLeft,
   BookOpen,
   Code2,
   Cpu,
   Zap,
   Sparkles,
 } from 'lucide-react'
+import { WaveBackground } from '@/components/WaveBackground'
 
 interface DocSection {
   id: string
@@ -154,7 +156,11 @@ function categoryIcon(category: DocSection['category']) {
   return <Cpu className="size-3.5 shrink-0" />
 }
 
-export function DocumentationView() {
+interface DocumentationViewProps {
+  onBack?: () => void
+}
+
+export function DocumentationView({ onBack }: DocumentationViewProps) {
   const [activeId, setActiveId] = useState<string>(DOCS[0].id)
   const [search, setSearch] = useState('')
   const [copied, setCopied] = useState(false)
@@ -183,21 +189,47 @@ export function DocumentationView() {
   }
 
   return (
-    <div className="flex-1 flex min-h-0 overflow-hidden">
-      {/* Left Docs Sub-Sidebar */}
-      <aside className="hidden md:flex w-60 flex-col gap-4 py-6 px-3.5 shrink-0 overflow-y-auto no-scrollbar">
-        <div className="relative">
+    <div className="fixed inset-0 h-screen w-screen z-[60] bg-[#0a0a0a] text-white flex flex-col overflow-hidden font-sans isolate">
+      <WaveBackground />
+
+      {/* Standalone Novelo Documentation Top Bar */}
+      <header className="relative z-10 h-12 px-4 md:px-6 bg-[#0a0a0a]/60 backdrop-blur-md flex items-center justify-between gap-4 shrink-0">
+        <div className="flex items-center gap-3 min-w-0">
+          {onBack && (
+            <button
+              type="button"
+              onClick={onBack}
+              className="h-7 px-2.5 rounded-[6px] bg-white/[0.08] hover:bg-white/[0.14] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border-none shrink-0"
+            >
+              <ArrowLeft className="size-3.5" />
+              <span>Creator</span>
+            </button>
+          )}
+          <div className="flex items-center gap-2 min-w-0">
+            <img src="/logo.png" alt="Novelo" className="h-5 w-auto object-contain shrink-0" />
+            <span className="text-sm font-black tracking-tight text-white">Novelo</span>
+            <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-[4px] bg-white/[0.08] text-white/80 shrink-0">
+              Documentation
+            </span>
+          </div>
+        </div>
+
+        <div className="relative w-44 sm:w-64 shrink-0">
           <Search className="size-3.5 text-white/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             placeholder="Search docs..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full h-9 pl-8 pr-3 rounded-[6px] bg-[#141414] hover:bg-[#1c1c1c] focus:bg-[#1c1c1c] border-none text-xs text-white placeholder:text-white/45 focus:outline-none transition-colors"
+            className="w-full h-8 pl-8 pr-3 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] focus:bg-[#222222] border-none text-xs text-white placeholder:text-white/45 focus:outline-none transition-colors"
           />
         </div>
+      </header>
 
-        <nav className="flex flex-col gap-4">
+      <div className="relative z-10 flex-1 flex min-h-0 overflow-hidden">
+        {/* Left Docs Sidebar */}
+        <aside className="hidden md:flex w-64 flex-col gap-4 py-6 px-4 shrink-0 overflow-y-auto no-scrollbar bg-[#0a0a0a]/30 backdrop-blur-md">
+          <nav className="flex flex-col gap-5">
           {CATEGORIES.map((cat) => {
             const items = filteredDocs.filter((d) => d.category === cat)
             if (items.length === 0) return null
@@ -391,6 +423,7 @@ export function DocumentationView() {
             )}
           </div>
         </article>
+      </div>
       </div>
     </div>
   )

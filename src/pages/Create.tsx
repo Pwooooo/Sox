@@ -1500,7 +1500,7 @@ export function Create({ onClose }: CreateProps) {
           {primarySidebarTab === 'Marketplace' ? (
             <CreatorMarketplaceView title="Items" />
           ) : primarySidebarTab === 'Documentation' ? (
-            <DocumentationView />
+            <DocumentationView onBack={() => setPrimarySidebarTab('Games')} />
           ) : primarySidebarTab !== 'Games' ? (
             <>
               <div className="h-14 px-6 md:px-8 flex items-center justify-between shrink-0">
