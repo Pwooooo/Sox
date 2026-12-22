@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { Eye, EyeOff, Check, User, Mail, Lock, Calendar } from 'lucide-react'
 import { useAuth, validateUsername } from '@/lib/auth'
+import { RetroDitherBg } from '@/components/RetroDitherBg'
 
 interface AuthModalProps {
   mode?: 'both' | 'login-only'
@@ -133,8 +134,9 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
   return (
     <div className="min-h-screen w-full bg-[#0a0a0a] text-white flex items-stretch justify-center relative overflow-hidden">
       {/* Form Side (centered on mobile, left side on desktop) */}
-      <div className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-8 lg:max-w-[54%]">
-        <div className="w-full max-w-[420px] rounded-[6px] bg-[#141414] p-6 sm:p-7 flex flex-col gap-5 shadow-[0_24px_64px_rgba(0,0,0,0.65)]">
+      <div className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-8 lg:max-w-[54%] overflow-hidden">
+        <RetroDitherBg />
+        <div className="relative z-10 w-full max-w-[420px] rounded-[6px] bg-[#141414]/95 backdrop-blur-xs p-6 sm:p-7 flex flex-col gap-5 shadow-[0_24px_64px_rgba(0,0,0,0.65)]">
         {/* Header */}
         <div className="flex flex-col items-center gap-2 text-center">
           <img src="/logo.png" alt="Novelo" className="size-10 object-contain" />
