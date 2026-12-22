@@ -1247,6 +1247,13 @@ export function Create({ onClose }: CreateProps) {
   }
 
   // -------------------------------------------------------------
+  // VIEW 2.5: NOVELO DOCUMENTATION (STANDALONE FULLSCREEN SEPARATE UI)
+  // -------------------------------------------------------------
+  if (primarySidebarTab === 'Documentation') {
+    return <DocumentationView onBack={() => setPrimarySidebarTab('Games')} />
+  }
+
+  // -------------------------------------------------------------
   // VIEW 3: NOVELO CREATOR DASHBOARD (STANDALONE FULLSCREEN SEPARATE UI)
   // -------------------------------------------------------------
   return (
@@ -1499,8 +1506,6 @@ export function Create({ onClose }: CreateProps) {
         <div className="flex-1 flex flex-col overflow-y-auto no-scrollbar bg-transparent">
           {primarySidebarTab === 'Marketplace' ? (
             <CreatorMarketplaceView title="Items" />
-          ) : primarySidebarTab === 'Documentation' ? (
-            <DocumentationView onBack={() => setPrimarySidebarTab('Games')} />
           ) : primarySidebarTab !== 'Games' ? (
             <>
               <div className="h-14 px-6 md:px-8 flex items-center justify-between shrink-0">
