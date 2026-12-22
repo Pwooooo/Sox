@@ -954,9 +954,11 @@ export function Create({ onClose }: CreateProps) {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <svg viewBox="0 0 100 100" className="size-14 text-white/20" fill="currentColor">
-                    <path d="M 28 16 L 86 28 L 72 86 L 14 74 Z M 44 45 L 59 48 L 55 63 L 40 60 Z" fillRule="evenodd" />
-                  </svg>
+                  <img
+                    src="/vacant-novelo.png"
+                    alt="Vacant icon"
+                    className="w-full h-full object-cover"
+                  />
                 )}
                 <div className="absolute top-2 right-2 flex items-center gap-1 z-10">
                   {formIcon && (
