@@ -118,12 +118,15 @@ export function NovelianDeskScene({ zoomed, children }: NovelianDeskSceneProps) 
 
     const loader = new GLTFLoader()
 
-    // Dynamic screen plane bounds computed directly from gamer.glb's "Display" mesh
+    // Dynamic screen plane bounds computed directly from gamer.glb's "Display" mesh front face
     const screenBounds = {
       ready: false,
       centerX: 0,
       centerY: 1.22,
-      z: -0.2,
+      centerZ: -0.2,
+      normalX: 0,
+      normalZ: 1,
+      yaw: 0,
       width: 2.34,
       height: 1.38,
     }
@@ -171,30 +174,104 @@ export function NovelianDeskScene({ zoomed, children }: NovelianDeskSceneProps) 
         alignedBox.getSize(aSize)
         alignedBox.getCenter(aCenter)
 
-        // Darken original Display panel slightly so there is no color bleed behind CSS3D
+        // Compute the true front-face plane normal & exact corner span of gamer.glb's Display mesh
         const meshRef = displayMesh as THREE.Mesh
+        const posAttr = meshRef.geometry.getAttribute('position')
+        const normAttr = meshRef.geometry.getAttribute('normal')
+        const normalMat = new THREE.Matrix3().getNormalMatrix(meshRef.matrixWorld)
+        const vTmp = new THREE.Vector3()
+        const nTmp = new THREE.Vector3()
+        const avgNormal = new THREE.Vector3()
+        const frontVerts: THREE.Vector3[] = []
+
+        if (posAttr && normAttr) {
+          for (let i = 0; i < posAttr.count; i++) {
+            nTmp.fromBufferAttribute(normAttr, i).applyMatrix3(normalMat).normalize()
+            if (nTmp.z > 0.5) {
+              avgNormal.add(nTmp)
+              vTmp.fromBufferAttribute(posAttr, i).applyMatrix4(meshRef.matrixWorld)
+              frontVerts.push(vTmp.clone())
+            }
+          }
+        }
+
+        if (frontVerts.length >= 4 && avgNormal.lengthSq() > 0.0001) {
+          avgNormal.normalize()
+          // Project front vertices onto the horizontal tangent right vector so width matches the tilted bezel
+          const up = new THREE.Vector3(0, 1, 0)
+          const right = new THREE.Vector3().crossVectors(up, avgNormal).normalize()
+          const faceCenter = new THREE.Vector3()
+          let minU = Infinity
+          let maxU = -Infinity
+          let minY = Infinity
+          let maxY = -Infinity
+          let maxD = -Infinity
+
+          for (const p of frontVerts) {
+            faceCenter.add(p)
+            const u = p.dot(right)
+            if (u < minU) minU = u
+            if (u > maxU) maxU = u
+            if (p.y < minY) minY = p.y
+            if (p.y > maxY) maxY = p.y
+          }
+          faceCenter.divideScalar(frontVerts.length)
+          for (const p of frontVerts) {
+            const d = p.clone().sub(faceCenter).dot(avgNormal)
+            if (d > maxD) maxD = d
+          }
+
+          const planeCenter = faceCenter.clone().addScaledVector(avgNormal, maxD + 0.003)
+          const targetW = (maxU - minU) * 1.0
+          const targetH = (maxY - minY) * 1.0
+          const virtualH = Math.round((VIRTUAL_W * targetH) / Math.max(targetW, 0.001))
+
+          screenBounds.centerX = planeCenter.x
+          screenBounds.centerY = planeCenter.y
+          screenBounds.centerZ = planeCenter.z
+          screenBounds.normalX = avgNormal.x
+          screenBounds.normalZ = avgNormal.z
+          screenBounds.yaw = Math.atan2(avgNormal.x, avgNormal.z)
+          screenBounds.width = targetW
+          screenBounds.height = targetH
+          screenBounds.ready = true
+
+          screenEl.style.width = `${VIRTUAL_W}px`
+          screenEl.style.height = `${virtualH}px`
+          cssObject.position.copy(planeCenter)
+          cssObject.rotation.set(0, screenBounds.yaw, 0)
+          cssObject.scale.set(targetW / VIRTUAL_W, targetH / virtualH, 1)
+          cssObject.visible = true
+
+          screenLight.position.copy(planeCenter).addScaledVector(avgNormal, 0.65)
+        } else {
+          // Fallback to AABB alignment
+          const targetW = aSize.x
+          const targetH = aSize.y
+          const virtualH = Math.round((VIRTUAL_W * targetH) / Math.max(targetW, 0.001))
+
+          screenBounds.centerX = aCenter.x
+          screenBounds.centerY = aCenter.y
+          screenBounds.centerZ = alignedBox.max.z + 0.003
+          screenBounds.normalX = 0
+          screenBounds.normalZ = 1
+          screenBounds.yaw = 0
+          screenBounds.width = targetW
+          screenBounds.height = targetH
+          screenBounds.ready = true
+
+          screenEl.style.width = `${VIRTUAL_W}px`
+          screenEl.style.height = `${virtualH}px`
+          cssObject.position.set(screenBounds.centerX, screenBounds.centerY, screenBounds.centerZ)
+          cssObject.rotation.set(0, 0, 0)
+          cssObject.scale.set(targetW / VIRTUAL_W, targetH / virtualH, 1)
+          cssObject.visible = true
+
+          screenLight.position.set(aCenter.x, aCenter.y, alignedBox.max.z + 0.65)
+        }
+
+        // Darken original Display panel so there is no color bleed behind CSS3D
         meshRef.material = new THREE.MeshBasicMaterial({ color: '#05070a' })
-
-        const targetW = aSize.x * 0.996
-        const targetH = aSize.y * 0.996
-        const virtualH = Math.round((VIRTUAL_W * targetH) / Math.max(targetW, 0.001))
-
-        screenBounds.centerX = aCenter.x
-        screenBounds.centerY = aCenter.y
-        screenBounds.z = alignedBox.max.z + 0.003
-        screenBounds.width = targetW
-        screenBounds.height = targetH
-        screenBounds.ready = true
-
-        // Lock CSS3DObject directly onto the Display mesh's front plane
-        screenEl.style.width = `${VIRTUAL_W}px`
-        screenEl.style.height = `${virtualH}px`
-        cssObject.position.set(screenBounds.centerX, screenBounds.centerY, screenBounds.z)
-        cssObject.rotation.set(0, 0, 0)
-        cssObject.scale.set(targetW / VIRTUAL_W, targetH / virtualH, 1)
-        cssObject.visible = true
-
-        screenLight.position.set(aCenter.x, aCenter.y, alignedBox.max.z + 0.65)
       }
 
       scene.add(root)
@@ -292,25 +369,27 @@ export function NovelianDeskScene({ zoomed, children }: NovelianDeskSceneProps) 
       typingBoostRef.current = Math.max(0, typingBoostRef.current - dt * 2.4)
       const speed = 10.5 + typingBoostRef.current * 8
 
-      // Smoothly zoom camera toward gamer.glb's Display mesh (with subtle organic sway when zoomed out)
+      // Smoothly zoom camera along the Display mesh's exact normal so edges align dead-square
       const cy = screenBounds.centerY
-      const sz = screenBounds.z
+      const cz = screenBounds.centerZ
       const distOut = Math.max(screenBounds.height * 1.95, 2.7)
       const distIn = Math.max(screenBounds.height * 1.24, 1.65)
-      const targetZ = sz + (zoomedRef.current ? distIn : distOut)
+      const dist = zoomedRef.current ? distIn : distOut
+      const swayX = zoomedRef.current ? 0 : Math.sin(t * 0.45) * 0.045
+      const targetX = screenBounds.centerX + screenBounds.normalX * dist + swayX
+      const targetZ = cz + screenBounds.normalZ * dist
       const targetY = cy + (zoomedRef.current ? 0 : screenBounds.height * 0.14)
       const targetLookY = cy - (zoomedRef.current ? 0 : screenBounds.height * 0.12)
-      const swayX = zoomedRef.current ? 0 : Math.sin(t * 0.45) * 0.045
 
       camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 6.5)
       camera.position.y += (targetY - camera.position.y) * Math.min(1, dt * 6.5)
-      camera.position.x += (screenBounds.centerX + swayX - camera.position.x) * Math.min(1, dt * 4)
-      camera.lookAt(screenBounds.centerX, targetLookY, sz)
+      camera.position.x += (targetX - camera.position.x) * Math.min(1, dt * 4)
+      camera.lookAt(screenBounds.centerX, targetLookY, cz)
       camera.updateMatrixWorld()
 
       // Energetic player-model hand mashing positioned over the keyboard below the monitor
       const armBaseY = cy - screenBounds.height * 0.66
-      const armBaseZ = sz + screenBounds.height * 1.1
+      const armBaseZ = cz + screenBounds.height * 1.1
       const leftMash = Math.max(0, Math.sin(t * speed))
       const rightMash = Math.max(0, Math.sin(t * speed + Math.PI * 0.85))
       const wobbleL = Math.sin(t * 4.3) * 0.07
