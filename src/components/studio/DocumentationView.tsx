@@ -1,129 +1,316 @@
 import { useState, useMemo } from 'react'
 import { Copy, Check, Search, ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react'
 
+interface ApiEntry {
+  signature: string
+  description: string
+}
+
 interface DocSection {
   id: string
-  category: 'Getting Started' | 'Language Guide' | 'Engine API'
+  category: 'Getting Started' | 'Language Guide' | 'Engine API' | 'Gameplay'
   title: string
   summary: string
   readTime: string
   content: string[]
+  api?: ApiEntry[]
   codeTitle?: string
   code?: string
   tip?: string
 }
 
 const DOCS: DocSection[] = [
+  // ── GETTING STARTED ───────────────────────────────────────────────
   {
     id: 'overview',
     category: 'Getting Started',
-    title: 'Novelo Scripting Overview',
-    summary: 'Learn how Lua scripting powers experiences, physics, NPCs, and UI inside Novelo Studio.',
+    title: 'Overview',
+    summary: 'How Lua scripting brings parts, NPCs, physics, and UI to life inside Novelo Studio.',
     readTime: '2 min',
     content: [
-      'Every experience in Novelo is powered by lightweight Lua scripts attached to objects in the Workspace, StarterGui, or ServerScriptService.',
-      'Scripts let you react to player touches, move parts smoothly, spawn NPCs, customize walkspeed, and build interactive menus.',
+      'Every experience in Novelo is powered by lightweight Lua scripts attached to objects in the Explorer tree — such as Parts in Workspace, NPC rigs, or Buttons in StarterGui.',
+      'When you press Play, Novelo compiles and runs each enabled script using the built-in ScriptRuntime. Use scripts to react to touches, animate objects, control NPCs, damage players, and toggle UI menus.',
+    ],
+    api: [
+      { signature: 'game', description: 'Root container for all services and objects in your experience.' },
+      { signature: 'workspace', description: 'The 3D world containing all parts, models, and NPCs.' },
+      { signature: 'script.Parent', description: 'The object that directly holds the current script.' },
     ],
     codeTitle: 'hello_novelo.lua',
-    code: `-- Welcome to Novelo Scripting
+    code: `-- Welcome to Novelo Scripting!
 local part = script.Parent
 
+print("Script started on:", part.Name)
+
 part.Touched:Connect(function(hit)
-  local character = hit.Parent
-  local humanoid = character:FindFirstChild("Humanoid")
-  if humanoid then
-    print("Hello, " .. character.Name .. "!")
-    part.BrickColor = BrickColor.new("Bright green")
-  end
+  print(hit.Name .. " touched the part!")
 end)`,
-    tip: 'Press Ctrl+S inside Novelo Studio to save your script and keep it synced with your experience.',
+    tip: 'Press Ctrl+S inside Novelo Studio to save your changes and keep your scripts synced with your experience.',
   },
   {
     id: 'first-script',
     category: 'Getting Started',
     title: 'Your First Script',
-    summary: 'Create a simple script that changes a part color and waits inside a loop.',
+    summary: 'Attach a script to a Part, change its color, and repeat actions with a loop.',
     readTime: '3 min',
     content: [
-      'Insert a Part into the Workspace, then add a Script inside it from the Explorer panel. Use script.Parent to reference the Part.',
-      'task.wait(seconds) pauses the current script without freezing the rest of your game.',
+      'Select any Part in the Explorer panel, insert a Script inside it, and open the Script Editor. Use script.Parent to control that Part directly.',
+      'To repeat an action over time without freezing the engine, always pause each iteration with task.wait(seconds).',
     ],
     codeTitle: 'color_cycle.lua',
     code: `local part = script.Parent
-local colors = { "Bright red", "Bright blue", "Bright yellow" }
+local palette = {
+  Color3.fromRGB(255, 90, 90),
+  Color3.fromRGB(80, 200, 120),
+  Color3.fromRGB(90, 160, 255),
+}
 
 while true do
-  for _, color in ipairs(colors) do
-    part.BrickColor = BrickColor.new(color)
+  for _, color in ipairs(palette) do
+    part.Color = color
     task.wait(1)
   end
 end`,
-    tip: 'Avoid tight while loops without task.wait() — always yield so your experience stays smooth.',
+    tip: 'Never write an empty while true loop without task.wait() — always yield so your game stays responsive.',
   },
+  {
+    id: 'debugging',
+    category: 'Getting Started',
+    title: 'Output & Debugging',
+    summary: 'Print values, surface warnings, and track down script bugs quickly.',
+    readTime: '2 min',
+    content: [
+      'The Output panel shows logs from your running scripts in real time. Use print() to inspect variables and confirm events are firing.',
+      'Use warn() to highlight missing objects or unexpected states in yellow without stopping your script.',
+    ],
+    api: [
+      { signature: 'print(...)', description: 'Logs one or more values to the Studio Output panel.' },
+      { signature: 'warn(...)', description: 'Logs a warning message to highlight potential issues.' },
+    ],
+    codeTitle: 'debug_check.lua',
+    code: `local npc = workspace:FindFirstChild("Guard")
+
+if not npc then
+  warn("Guard NPC was not found in Workspace!")
+  return
+end
+
+print("Found NPC:", npc.Name, "Children:", #npc:GetChildren())`,
+  },
+
+  // ── LANGUAGE GUIDE ────────────────────────────────────────────────
   {
     id: 'variables-types',
     category: 'Language Guide',
     title: 'Variables & Types',
-    summary: 'Store numbers, strings, booleans, tables, and Vector3 positions with local variables.',
+    summary: 'Store numbers, text, booleans, tables, vectors, and colors using local variables.',
     readTime: '3 min',
     content: [
-      'Always declare variables with the local keyword so they stay scoped to your script and run faster.',
-      'Tables act as both arrays and dictionaries, making them ideal for inventories, scores, and configuration.',
+      'Declare variables with the local keyword so they stay scoped to the current file or block and run cleanly without leaking globals.',
+      'Lua supports numbers, strings, booleans (true/false), nil (empty), tables, and functions. Novelo adds Vector3 and Color3 for 3D games.',
     ],
     codeTitle: 'variables.lua',
     code: `local playerName = "Novelian"
 local health = 100
+local walkSpeed = 16
 local isAlive = true
 local spawnPos = Vector3.new(0, 5, 0)
+local accent = Color3.fromRGB(2, 176, 112)
 
+print(playerName, "HP:", health, "Alive:", isAlive)`,
+    tip: 'Use ".." to join strings together: "Hello, " .. playerName.',
+  },
+  {
+    id: 'conditionals-loops',
+    category: 'Language Guide',
+    title: 'Conditionals & Loops',
+    summary: 'Control script flow with if / elseif / else, for loops, and while loops.',
+    readTime: '4 min',
+    content: [
+      'Use if / elseif / else to make decisions based on health, distance, or player actions.',
+      'Use numeric for loops for fixed counts, ipairs() for ordered lists, and while loops for ongoing behavior.',
+    ],
+    codeTitle: 'flow_control.lua',
+    code: `local score = 75
+
+if score >= 100 then
+  print("Gold rank!")
+elseif score >= 50 then
+  print("Silver rank!")
+else
+  print("Keep playing!")
+end
+
+-- Numeric loop
+for i = 1, 5 do
+  print("Countdown:", i)
+  task.wait(0.5)
+end`,
+  },
+  {
+    id: 'functions-tables',
+    category: 'Language Guide',
+    title: 'Functions & Tables',
+    summary: 'Organize reusable logic with functions and store structured data inside tables.',
+    readTime: '4 min',
+    content: [
+      'Functions let you write logic once and call it anywhere with different arguments. They can also return values.',
+      'Tables act as both arrays (ordered lists starting at index 1) and dictionaries (key-value maps).',
+    ],
+    codeTitle: 'functions_tables.lua',
+    code: `local function doubleDamage(base)
+  return base * 2
+end
+
+local inventory = { "Sword", "Shield", "Potion" }
 local stats = {
-  coins = 250,
-  level = 4,
+  coins = 120,
+  level = 3,
 }
 
-print(playerName, "level:", stats.level)`,
+for index, item in ipairs(inventory) do
+  print(index, item)
+end
+
+print("Crit damage:", doubleDamage(15))
+print("Coins:", stats.coins)`,
+    tip: 'Remember: Lua arrays start at index 1, not 0.',
+  },
+
+  // ── ENGINE API ────────────────────────────────────────────────────
+  {
+    id: 'instances-hierarchy',
+    category: 'Engine API',
+    title: 'Instances & Hierarchy',
+    summary: 'Find, wait for, clone, and destroy objects inside the experience tree.',
+    readTime: '4 min',
+    content: [
+      'Every Part, Model, NPC, Script, and UI element is an Instance with properties, children, and helper methods.',
+      'Use FindFirstChild() to look up objects safely without crashing if they do not exist yet, and Clone()/Destroy() to spawn or remove copies at runtime.',
+    ],
+    api: [
+      { signature: 'obj:FindFirstChild(name, recursive?)', description: 'Returns the matching child (or descendant if recursive is true), or nil.' },
+      { signature: 'obj:FindFirstChildOfClass(className)', description: 'Returns the first child matching a class such as "Humanoid".' },
+      { signature: 'obj:WaitForChild(name, timeout?)', description: 'Yields until a child exists (defaults to 5s timeout).' },
+      { signature: 'obj:GetChildren()', description: 'Returns an array of all direct children.' },
+      { signature: 'obj:Clone()', description: 'Creates a deep copy with fresh IDs.' },
+      { signature: 'obj:Destroy()', description: 'Removes the instance and cleans it up from the world.' },
+    ],
+    codeTitle: 'hierarchy.lua',
+    code: `local template = workspace:FindFirstChild("Coin")
+if template then
+  local copy = template:Clone()
+  copy.Position = Vector3.new(0, 8, 0)
+  copy.Parent = workspace
+
+  task.wait(5)
+  copy:Destroy()
+end`,
+  },
+  {
+    id: 'vector3-color3',
+    category: 'Engine API',
+    title: 'Vector3 & Color3',
+    summary: 'Work with 3D positions, directions, sizes, and RGB colors.',
+    readTime: '3 min',
+    content: [
+      'Vector3 represents a 3D point or size (X, Y, Z). Use it for part Position, Size, and NPC MoveTo targets.',
+      'Color3 represents an RGB color. Use Color3.fromRGB(0–255) for standard color values or Color3.new(0–1) for normalized values.',
+    ],
+    api: [
+      { signature: 'Vector3.new(x, y, z)', description: 'Creates a new 3D vector.' },
+      { signature: 'Vector3.zero / Vector3.one', description: 'Shorthand for (0,0,0) and (1,1,1).' },
+      { signature: 'v:Add(other) / v:Sub(other) / v:Mul(s)', description: 'Performs vector math and returns a new Vector3.' },
+      { signature: 'Color3.fromRGB(r, g, b)', description: 'Creates a color using 0–255 RGB integers.' },
+      { signature: 'Color3.new(r, g, b)', description: 'Creates a color using 0–1 floating-point channels.' },
+    ],
+    codeTitle: 'vectors_colors.lua',
+    code: `local basePos = Vector3.new(0, 2, 0)
+local raised = basePos:Add(Vector3.new(0, 6, 0))
+
+local part = script.Parent
+part.Position = raised
+part.Color = Color3.fromRGB(2, 176, 112)`,
   },
   {
     id: 'events-signals',
-    category: 'Language Guide',
+    category: 'Engine API',
     title: 'Events & Signals',
-    summary: 'Connect functions to events like Touched and MouseButton1Click.',
+    summary: 'React to player touches, button clicks, and disconnect listeners cleanly.',
     readTime: '3 min',
     content: [
-      'Events fire automatically when something happens in the world. Use :Connect() to listen for them.',
-      'Disconnect signals you no longer need to keep memory usage clean.',
+      'Events fire automatically when something happens in the experience. Call :Connect(function(...) end) to attach a listener.',
+      'Store the returned connection if you plan to call :Disconnect() later so the listener stops running.',
     ],
-    codeTitle: 'button_click.lua',
-    code: `local button = game.StarterGui.ScreenGui.Frame.TextButton
-local menu = game.StarterGui.ScreenGui.Frame
+    api: [
+      { signature: 'signal:Connect(fn)', description: 'Subscribes a function and returns a connection object.' },
+      { signature: 'connection:Disconnect()', description: 'Unsubscribes the listener so it stops firing.' },
+      { signature: 'part.Touched', description: 'Fires when another part or character touches this part.' },
+      { signature: 'button.MouseButton1Click / Activated', description: 'Fires when a player clicks a UI button.' },
+    ],
+    codeTitle: 'events.lua',
+    code: `local pad = script.Parent
+local conn
 
-button.MouseButton1Click:Connect(function()
-  menu.Visible = false
-  print("Menu closed!")
+conn = pad.Touched:Connect(function(hit)
+  print("Triggered once by:", hit.Name)
+  conn:Disconnect()
 end)`,
   },
   {
-    id: 'npcs-damage',
+    id: 'timing-runservice',
     category: 'Engine API',
-    title: 'NPCs & Damage',
-    summary: 'Control NPC walkspeed and deal touch damage to players.',
+    title: 'Timing & RunService',
+    summary: 'Delay code with task.wait and run smooth frame updates using Heartbeat.',
+    readTime: '3 min',
+    content: [
+      'Use task.wait(seconds) or wait(seconds) to pause execution for a duration without stalling other scripts.',
+      'For continuous motion or smooth animation every frame, connect to RunService.Heartbeat and multiply speeds by delta time (dt).',
+    ],
+    api: [
+      { signature: 'task.wait(seconds)', description: 'Pauses the current script for the given duration (in seconds).' },
+      { signature: 'wait(seconds)', description: 'Legacy alias for task.wait(seconds).' },
+      { signature: 'RunService.Heartbeat:Connect(fn)', description: 'Calls fn(dt) every frame with elapsed delta time.' },
+    ],
+    codeTitle: 'heartbeat.lua',
+    code: `local part = script.Parent
+local elapsed = 0
+
+RunService.Heartbeat:Connect(function(dt)
+  elapsed = elapsed + dt
+  part.Position = Vector3.new(0, 4 + math.sin(elapsed * 2) * 2, 0)
+end)`,
+  },
+
+  // ── GAMEPLAY GUIDES ───────────────────────────────────────────────
+  {
+    id: 'npcs-damage',
+    category: 'Gameplay',
+    title: 'NPCs, WalkSpeed & Damage',
+    summary: 'Move NPC dummies, customize walkspeed, and apply fair touch damage.',
     readTime: '4 min',
     content: [
-      'NPC dummies have a Humanoid object inside them. You can tweak WalkSpeed directly from scripts to make slower or faster enemies.',
-      'Combine Touched events with a simple debounce flag so damage applies fairly instead of every single frame.',
+      'Every NPC dummy contains a Humanoid object. Adjust humanoid.WalkSpeed from scripts to make slow zombies, guards, or fast chasers.',
+      'Call humanoid:MoveTo(target) to walk an NPC toward a Vector3 position, and target:TakeDamage(amount) with a debounce cooldown when touching players.',
     ],
-    codeTitle: 'npc_damage.lua',
+    api: [
+      { signature: 'humanoid.WalkSpeed', description: 'Number controlling how fast the NPC or player walks (default 16).' },
+      { signature: 'humanoid:MoveTo(target)', description: 'Directs the NPC rig to walk toward a Vector3 position.' },
+      { signature: 'humanoid:TakeDamage(amount)', description: 'Reduces health by the given amount.' },
+    ],
+    codeTitle: 'npc_patrol_damage.lua',
     code: `local npc = script.Parent
-local humanoid = npc:FindFirstChild("Humanoid")
+local humanoid = npc:FindFirstChildOfClass("Humanoid")
 local debounce = false
 
 if humanoid then
   humanoid.WalkSpeed = 8
+  humanoid:MoveTo(Vector3.new(10, 0, 10))
 end
 
-npc.Torso.Touched:Connect(function(hit)
+npc.Touched:Connect(function(hit)
   if debounce then return end
-  local target = hit.Parent:FindFirstChild("Humanoid")
+  local target = hit.Parent and hit.Parent:FindFirstChildOfClass("Humanoid")
   if target and target ~= humanoid then
     debounce = true
     target:TakeDamage(15)
@@ -131,11 +318,36 @@ npc.Torso.Touched:Connect(function(hit)
     debounce = false
   end
 end)`,
-    tip: 'Use debounce cooldowns on every Touched damage script to prevent instant KOs.',
+    tip: 'Always add a debounce flag on Touched damage listeners so a single bump does not drain health instantly.',
+  },
+  {
+    id: 'ui-menus',
+    category: 'Gameplay',
+    title: 'Interactive UI & Menus',
+    summary: 'Wire StarterGui buttons to open, close, and customize menus in-game.',
+    readTime: '3 min',
+    content: [
+      'UI screens live under game.StarterGui. Reference elements by chaining their names down the Explorer hierarchy.',
+      'Connect a TextButton’s MouseButton1Click event to toggle Frame.Visible when players click it.',
+    ],
+    codeTitle: 'close_menu.lua',
+    code: `local frame = game.StarterGui.ScreenGui.Frame
+local playBtn = game.StarterGui.ScreenGui.Frame.TextButton
+
+playBtn.MouseButton1Click:Connect(function()
+  frame.Visible = false
+  print("Start menu hidden!")
+end)`,
+    tip: 'Keep UI button names clear in the Explorer (like PlayButton or CloseButton) so scripts stay easy to read.',
   },
 ]
 
-const CATEGORIES: DocSection['category'][] = ['Getting Started', 'Language Guide', 'Engine API']
+const CATEGORIES: DocSection['category'][] = [
+  'Getting Started',
+  'Language Guide',
+  'Engine API',
+  'Gameplay',
+]
 
 const RETRO_UI_CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
@@ -180,12 +392,7 @@ const RETRO_UI_CSS = `
 
 function PixelSparkle({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 11 11"
-      className={className}
-      shapeRendering="crispEdges"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 11 11" className={className} shapeRendering="crispEdges" aria-hidden="true">
       <rect x="5" y="0" width="1" height="2" fill="#e4e4e7" />
       <rect x="5" y="9" width="1" height="2" fill="#e4e4e7" />
       <rect x="0" y="5" width="2" height="1" fill="#e4e4e7" />
@@ -216,7 +423,11 @@ export function DocumentationView({ onBack }: DocumentationViewProps) {
       (d) =>
         d.title.toLowerCase().includes(q) ||
         d.summary.toLowerCase().includes(q) ||
-        d.category.toLowerCase().includes(q),
+        d.category.toLowerCase().includes(q) ||
+        d.api?.some(
+          (a) =>
+            a.signature.toLowerCase().includes(q) || a.description.toLowerCase().includes(q),
+        ),
     )
   }, [search])
 
@@ -241,7 +452,7 @@ export function DocumentationView({ onBack }: DocumentationViewProps) {
     <div className="fixed inset-0 h-screen w-screen z-[60] nov-rui-grid text-white flex flex-col overflow-hidden font-mono">
       <style>{RETRO_UI_CSS}</style>
 
-      {/* Top RetroUI-style Nav Bar */}
+      {/* Top Nav Bar */}
       <header className="relative z-20 h-14 px-5 md:px-8 flex items-center justify-between gap-4 shrink-0">
         <button
           type="button"
@@ -262,7 +473,7 @@ export function DocumentationView({ onBack }: DocumentationViewProps) {
           </button>
           <button
             type="button"
-            onClick={() => openDoc('npcs-damage')}
+            onClick={() => openDoc('instances-hierarchy')}
             className="bg-transparent border-none p-0 cursor-pointer text-white/75 hover:text-white transition-colors"
           >
             API
@@ -280,7 +491,7 @@ export function DocumentationView({ onBack }: DocumentationViewProps) {
         </nav>
       </header>
 
-      {/* HOME / LANDING VIEW (RetroUI Hero with floating tilted cards in Novelo palette) */}
+      {/* HOME / LANDING VIEW */}
       {mode === 'home' ? (
         <main className="relative flex-1 flex items-center justify-center overflow-hidden px-6">
           {/* Left Floating Tilted Snippets */}
@@ -299,7 +510,7 @@ export function DocumentationView({ onBack }: DocumentationViewProps) {
 
             <div className="w-56 rotate-[-8deg] flex flex-col gap-1">
               <div className="flex justify-between text-[10px] text-white/60">
-                <span>Scripting mastery</span>
+                <span>{DOCS.length} guides ready</span>
                 <span>100%</span>
               </div>
               <div className="h-3.5 bg-[#141414] p-0.5 shadow-[3px_3px_0_#000]">
@@ -361,7 +572,7 @@ end)`}
               </button>
               <button
                 type="button"
-                onClick={() => openDoc('npcs-damage')}
+                onClick={() => openDoc('instances-hierarchy')}
                 className="nov-rui-btn h-10 px-5 rounded-[4px] nov-rui-font text-xs font-bold cursor-pointer"
               >
                 Engine API
@@ -371,17 +582,17 @@ end)`}
           </div>
         </main>
       ) : (
-        /* DOCS READER VIEW (RetroUI grid-paper + sharp hard-shadow dark cards) */
+        /* DOCS READER VIEW */
         <div className="flex-1 flex min-h-0 overflow-hidden px-4 md:px-8 pb-6 gap-6 max-w-[1400px] w-full mx-auto">
           {/* Left Sidebar */}
-          <aside className="hidden md:flex w-60 flex-col gap-4 shrink-0 overflow-y-auto no-scrollbar pt-2">
+          <aside className="hidden md:flex w-64 flex-col gap-4 shrink-0 overflow-y-auto no-scrollbar pt-2 pb-6">
             <div className="relative">
               <Search className="size-3.5 text-white/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search docs..."
+                placeholder="Search docs & API..."
                 className="w-full h-9 pl-8 pr-3 bg-[#141414] border-none shadow-[3px_3px_0_#000] text-xs text-white placeholder:text-white/45 outline-none transition-colors focus:bg-[#1c1c1c]"
               />
             </div>
@@ -413,12 +624,16 @@ end)`}
                   </div>
                 )
               })}
+
+              {filteredDocs.length === 0 && (
+                <span className="text-xs text-white/40 px-1">No docs match "{search}".</span>
+              )}
             </nav>
           </aside>
 
           {/* Main Reading Article */}
           <main className="flex-1 min-w-0 overflow-y-auto no-scrollbar pt-2 pr-1">
-            <article className="max-w-3xl flex flex-col gap-6 pb-8">
+            <article className="max-w-3xl flex flex-col gap-6 pb-10">
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-2 text-[10px] font-bold nov-rui-font">
                   <span className="px-2 py-0.5 bg-[#1c1c1c] text-white/80">
@@ -439,6 +654,30 @@ end)`}
                   </p>
                 ))}
               </div>
+
+              {/* Function / API Reference List */}
+              {activeDoc.api && activeDoc.api.length > 0 && (
+                <div className="flex flex-col gap-2">
+                  <span className="nov-rui-font text-[11px] font-bold text-white/70 uppercase tracking-wider">
+                    Reference
+                  </span>
+                  <div className="flex flex-col gap-2">
+                    {activeDoc.api.map((entry) => (
+                      <div
+                        key={entry.signature}
+                        className="nov-rui-card px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
+                      >
+                        <code className="text-xs font-mono font-bold text-[#02b070] shrink-0">
+                          {entry.signature}
+                        </code>
+                        <span className="text-xs text-white/65 sm:text-right">
+                          {entry.description}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {activeDoc.code && (
                 <div className="nov-rui-card overflow-hidden">
