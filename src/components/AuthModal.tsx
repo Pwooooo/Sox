@@ -410,20 +410,20 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
       </div>
 
       {/* Mascot 2 Artwork Panel (fills right side on desktop, softly blended into #0a0a0a) */}
-      <div className="hidden lg:block relative w-[46%] min-h-screen overflow-hidden pointer-events-none select-none bg-[#0a0a0a]">
+      <div className="hidden lg:flex items-center justify-end relative w-[46%] min-h-screen overflow-hidden pointer-events-none select-none bg-[#0a0a0a] pr-4">
         <img
           src="/maskot-2.png"
           alt="Novelo mascot"
           style={{
             maskImage:
-              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.75) 22%, black 55%, black 100%)',
+              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.8) 18%, black 42%, black 100%)',
             WebkitMaskImage:
-              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.75) 22%, black 55%, black 100%)',
+              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.8) 18%, black 42%, black 100%)',
           }}
-          className="absolute inset-0 w-full h-full object-cover object-top brightness-[0.82] contrast-[1.05]"
+          className="h-screen w-auto max-w-full object-contain brightness-[0.84] contrast-[1.05]"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-transparent to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/75 via-transparent to-[#0a0a0a]/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/60 via-transparent to-[#0a0a0a]/20" />
       </div>
     </div>
   )
