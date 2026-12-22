@@ -458,8 +458,8 @@ export function Create({ onClose }: CreateProps) {
               genre: formGenre,
               subgenre: formSubgenre,
               privacy: formPrivacy,
-              icon: formIcon || undefined,
-              thumbnail: formThumbnail || undefined,
+              icon: formIcon,
+              thumbnail: formThumbnail,
               updatedDate: 'Today',
             }
           : e
@@ -475,8 +475,8 @@ export function Create({ onClose }: CreateProps) {
             genre: formGenre,
             subgenre: formSubgenre,
             privacy: formPrivacy,
-            icon: formIcon || undefined,
-            thumbnail: formThumbnail || undefined,
+            icon: formIcon,
+            thumbnail: formThumbnail,
           }
         : null,
     )
@@ -509,7 +509,7 @@ export function Create({ onClose }: CreateProps) {
               subgenre: formSubgenre,
               privacy: formPrivacy,
               icon: formIcon,
-              thumbnail: formThumbnail || undefined,
+              thumbnail: formThumbnail,
               updatedAt: Date.now(),
             },
             syncProfile,
@@ -529,8 +529,8 @@ export function Create({ onClose }: CreateProps) {
                 genre: formGenre,
                 subgenre: formSubgenre,
                 privacy: formPrivacy,
-                icon: formIcon || undefined,
-                thumbnail: formThumbnail || undefined,
+                icon: formIcon,
+                thumbnail: formThumbnail,
                 updatedAt: Date.now(),
               }
             : p,
