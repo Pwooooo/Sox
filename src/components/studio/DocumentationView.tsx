@@ -149,13 +149,13 @@ const RETRO_UI_CSS = `
 }
 .nov-rui-card {
   background: #141414;
-  border: 2px solid #2e2e34;
+  border: none;
   box-shadow: 4px 4px 0 #000000;
 }
 .nov-rui-btn {
   background: #1c1c1c;
   color: #ffffff;
-  border: 2px solid #383840;
+  border: none;
   box-shadow: 3px 3px 0 #000000;
   transition: transform 80ms ease, box-shadow 80ms ease, background 120ms ease;
 }
@@ -167,7 +167,7 @@ const RETRO_UI_CSS = `
 .nov-rui-btn-white {
   background: #ffffff;
   color: #0a0a0a;
-  border: 2px solid #d4d4d8;
+  border: none;
   box-shadow: 3px 3px 0 #000000;
   transition: transform 80ms ease, box-shadow 80ms ease, opacity 120ms ease;
 }
@@ -302,7 +302,7 @@ export function DocumentationView({ onBack }: DocumentationViewProps) {
                 <span>Scripting mastery</span>
                 <span>100%</span>
               </div>
-              <div className="h-3.5 bg-[#141414] border-2 border-[#2e2e34] p-0.5">
+              <div className="h-3.5 bg-[#141414] p-0.5 shadow-[3px_3px_0_#000]">
                 <div className="h-full w-full bg-[#02b070]" />
               </div>
             </div>
@@ -328,7 +328,7 @@ end)`}
             </div>
 
             <div className="nov-rui-card w-60 p-3.5 rotate-[6deg] flex flex-col gap-2.5">
-              <div className="h-7 px-2.5 bg-[#1c1c1c] border-2 border-[#2e2e34] text-[10px] text-white/45 flex items-center">
+              <div className="h-7 px-2.5 bg-[#1c1c1c] text-[10px] text-white/45 flex items-center">
                 Search docs...
               </div>
               <div className="flex items-center gap-2">
@@ -382,7 +382,7 @@ end)`}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search docs..."
-                className="w-full h-9 pl-8 pr-3 bg-[#141414] border-2 border-[#2e2e34] shadow-[3px_3px_0_#000] text-xs text-white placeholder:text-white/45 outline-none focus:border-white/45 transition-colors"
+                className="w-full h-9 pl-8 pr-3 bg-[#141414] border-none shadow-[3px_3px_0_#000] text-xs text-white placeholder:text-white/45 outline-none transition-colors focus:bg-[#1c1c1c]"
               />
             </div>
 
@@ -421,7 +421,7 @@ end)`}
             <article className="max-w-3xl flex flex-col gap-6 pb-8">
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-2 text-[10px] font-bold nov-rui-font">
-                  <span className="px-2 py-0.5 bg-[#1c1c1c] border border-[#383840] text-white/80">
+                  <span className="px-2 py-0.5 bg-[#1c1c1c] text-white/80">
                     {activeDoc.category}
                   </span>
                   <span className="text-white/40">{activeDoc.readTime}</span>
@@ -442,7 +442,7 @@ end)`}
 
               {activeDoc.code && (
                 <div className="nov-rui-card overflow-hidden">
-                  <div className="px-4 py-2 bg-[#1c1c1c] border-b-2 border-[#2e2e34] flex items-center justify-between">
+                  <div className="px-4 py-2 bg-[#1c1c1c] flex items-center justify-between">
                     <span className="nov-rui-font text-[10px] text-white/80">
                       {activeDoc.codeTitle || 'script.lua'}
                     </span>
