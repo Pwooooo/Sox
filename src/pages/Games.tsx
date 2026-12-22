@@ -149,11 +149,8 @@ export function Games() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight">
-            Discover Experiences
+            Discover
           </h1>
-          <p className="text-xs md:text-sm text-white/50 mt-0.5">
-            Explore millions of immersive community-built games on Novelo
-          </p>
         </div>
 
         {/* Search & Filter Controls */}
