@@ -1,18 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import {
-  Eye,
-  EyeOff,
-  Check,
-  User,
-  Mail,
-  Lock,
-  Calendar,
-  ZoomOut,
-  Wifi,
-  Volume2,
-} from 'lucide-react'
+import { Eye, EyeOff, Check, User, Mail, Lock, Calendar } from 'lucide-react'
 import { useAuth, validateUsername } from '@/lib/auth'
-import { NovelianDeskScene } from '@/components/NovelianDeskScene'
 
 interface AuthModalProps {
   mode?: 'both' | 'login-only'
@@ -57,7 +45,6 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
   const [resending, setResending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [info, setInfo] = useState<string | null>(null)
-  const [monitorZoomed, setMonitorZoomed] = useState(false)
 
   const resendEmailTarget = email.trim() || (identifier.includes('@') ? identifier.trim() : '')
   const handleResend = async () => {
@@ -144,71 +131,28 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
   ]
 
   return (
-    <div
-      onClick={(e) => {
-        if (e.target === e.currentTarget && monitorZoomed) setMonitorZoomed(false)
-      }}
-      className="min-h-screen w-full bg-[#090b0f] text-white select-none flex items-center justify-center p-4 md:p-6 relative overflow-hidden isolate"
-    >
-      {/* Live 3D POV Novelian Desk with CSS3DRenderer screen locked directly onto gamer.glb Display */}
-      <NovelianDeskScene zoomed={monitorZoomed}>
-        <div
-          onClick={() => {
-            if (!monitorZoomed) setMonitorZoomed(true)
-          }}
-          className={`w-full h-full relative overflow-hidden bg-[#0c0f14] flex flex-col ${
-            monitorZoomed ? 'cursor-default' : 'cursor-pointer'
-          }`}
-        >
-        {/* Nov OS Wallpaper */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(circle at 22% 18%, rgba(56,189,248,0.14), transparent 45%), radial-gradient(circle at 82% 78%, rgba(2,176,112,0.12), transparent 45%), linear-gradient(160deg, #11151d 0%, #090c11 100%)',
-          }}
-        />
-
-        {/* Nov OS Top Menu Bar */}
-        <div className="relative z-20 h-6 px-3 bg-black/55 backdrop-blur-md flex items-center justify-between text-[10px] font-medium text-white/80 shrink-0">
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5 font-bold text-white">
-              <img src="/logo.png" alt="Nov OS" className="size-3.5 object-contain" />
-              <span>Nov OS</span>
-            </span>
-            <span className="text-white/50 hidden sm:inline">File</span>
-            <span className="text-white/50 hidden sm:inline">Account</span>
-            <span className="text-white/50 hidden sm:inline">Help</span>
-          </div>
-          <div className="flex items-center gap-2 text-white/65 tabular-numbers">
-            <Wifi className="size-3" />
-            <Volume2 className="size-3" />
-            <span>
-              {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-            </span>
-          </div>
+    <div className="min-h-screen w-full bg-[#0a0a0a] text-white flex items-center justify-center p-4">
+      <div className="w-full max-w-[420px] rounded-[6px] bg-[#141414] p-6 sm:p-7 flex flex-col gap-5 shadow-[0_24px_64px_rgba(0,0,0,0.65)]">
+        {/* Header */}
+        <div className="flex flex-col items-center gap-2 text-center">
+          <img src="/logo.png" alt="Novelo" className="size-10 object-contain" />
+          <h1 className="text-xl font-black tracking-tight text-white m-0">
+            {activeTab === 'register'
+              ? 'Create a Novelo account'
+              : mode === 'login-only'
+                ? 'Log in to Novelo Studio'
+                : 'Log in to Novelo'}
+          </h1>
+          <p className="text-xs text-white/50 m-0">
+            {activeTab === 'register'
+              ? 'Fill in your details to get started.'
+              : 'Welcome back. Sign in to continue.'}
+          </p>
         </div>
 
-        {/* Desktop Area — Nov OS Lock / Setup Screen directly on the monitor panel */}
-        <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center p-3 sm:p-5 overflow-hidden">
-          <div className="w-full max-w-[500px] max-h-full overflow-y-auto no-scrollbar flex flex-col justify-center">
-            <div className="flex flex-col items-center gap-1 mb-3">
-              <img src="/logo.png" alt="Novelo" className="size-8 object-contain" />
-              <h1 className="text-base sm:text-lg font-black tracking-tight text-white m-0">
-                {activeTab === 'register'
-                  ? 'Set up your Novelo account'
-                  : mode === 'login-only'
-                    ? 'Sign in to Novelo Studio'
-                    : 'Sign in to Novelo'}
-              </h1>
-              <span className="text-[10px] text-white/45">
-                {activeTab === 'register' ? 'Nov OS · New User Setup' : 'Nov OS · User Session'}
-              </span>
-            </div>
-
-            <form onSubmit={handleSubmit} className="relative z-10 flex flex-col gap-2">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
           {(error || authUrlError) && (
-            <div className="text-xs text-rose-300 text-center leading-snug flex flex-col items-center gap-1">
+            <div className="text-xs text-rose-300 text-center leading-snug flex flex-col items-center gap-1 rounded-[5px] bg-rose-500/10 px-3 py-2">
               <span>{error || authUrlError}</span>
               {authUrlError && resendEmailTarget && (
                 <button
@@ -224,7 +168,7 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
           )}
 
           {info && (
-            <div className="text-xs text-emerald-300 text-center leading-snug flex flex-col items-center gap-1">
+            <div className="text-xs text-emerald-300 text-center leading-snug flex flex-col items-center gap-1 rounded-[5px] bg-emerald-500/10 px-3 py-2">
               <span>{info}</span>
               {resendEmailTarget && (
                 <button
@@ -241,193 +185,190 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
 
           {activeTab === 'register' ? (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div className="flex flex-col gap-1">
-                  <label className="text-[11px] font-semibold text-white/80">Birthday</label>
-                  <div className="relative">
-                    <Calendar className="size-3.5 text-white/45 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      type="date"
-                      required
-                      value={birthday}
-                      max={new Date().toISOString().split('T')[0]}
-                      onChange={(e) => setBirthday(e.target.value)}
-                      className="w-full h-8 pl-8 pr-2.5 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-[11px] text-white focus:outline-none transition-colors [color-scheme:dark]"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-1">
-                  <label className="text-[11px] font-semibold text-white/80">Username</label>
-                  <div className="relative">
-                    <User className="size-3.5 text-white/45 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      type="text"
-                      required
-                      minLength={3}
-                      maxLength={20}
-                      value={username}
-                      onChange={(e) => setUsername(e.target.value)}
-                      placeholder="Preferred username"
-                      className="w-full h-8 pl-8 pr-2.5 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-[11px] text-white placeholder:text-white/45 focus:outline-none transition-colors"
-                    />
-                  </div>
-                  {username.length > 0 && validateUsername(username) && (
-                    <span className="text-[10px] text-rose-300 leading-tight">
-                      {validateUsername(username)}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div className="flex flex-col gap-1">
-                  <label className="text-[11px] font-semibold text-white/80">Email</label>
-                  <div className="relative">
-                    <Mail className="size-3.5 text-white/45 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@example.com"
-                      className="w-full h-8 pl-8 pr-2.5 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-[11px] text-white placeholder:text-white/45 focus:outline-none transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-1">
-                  <label className="text-[11px] font-semibold text-white/80">Password</label>
-                  <div className="relative">
-                    <Lock className="size-3.5 text-white/45 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      required
-                      minLength={8}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Min 8 characters"
-                      className="w-full h-8 pl-8 pr-8 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-[11px] text-white placeholder:text-white/45 focus:outline-none transition-colors"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword((v) => !v)}
-                      className="size-6 rounded flex items-center justify-center text-white/45 hover:text-white bg-transparent border-none cursor-pointer absolute right-1 top-1/2 -translate-y-1/2 transition-colors"
-                      title={showPassword ? 'Hide password' : 'Show password'}
-                    >
-                      {showPassword ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-4 gap-1">
-                {[1, 2, 3, 4].map((seg) => (
-                  <div
-                    key={seg}
-                    className={`h-[2px] rounded-full transition-colors duration-200 ${
-                      strength >= seg ? strengthColors[strength] : 'bg-white/[0.12]'
-                    }`}
+              <div className="flex flex-col gap-1.5">
+                <label className="text-xs font-semibold text-white/80">Birthday</label>
+                <div className="relative">
+                  <Calendar className="size-3.5 text-white/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="date"
+                    required
+                    value={birthday}
+                    max={new Date().toISOString().split('T')[0]}
+                    onChange={(e) => setBirthday(e.target.value)}
+                    className="w-full h-10 pl-9 pr-3 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-xs text-white focus:outline-none transition-colors [color-scheme:dark]"
                   />
-                ))}
+                </div>
+                <span className="text-[11px] text-white/45">
+                  You must be at least 13 years old.
+                </span>
               </div>
 
-              <div className="flex flex-col gap-1.5 pt-0.5">
-                <label className="flex items-start gap-2 cursor-pointer">
-                  <button
-                    type="button"
-                    role="checkbox"
-                    aria-checked={agreedTerms}
-                    onClick={() => setAgreedTerms((v) => !v)}
-                    className={`size-3.5 rounded-[4px] mt-0.5 shrink-0 flex items-center justify-center border transition-all cursor-pointer ${
-                      agreedTerms
-                        ? 'bg-white border-white text-[#0c0d10]'
-                        : 'bg-white/[0.04] border-white/20 hover:border-white/40 text-transparent'
-                    }`}
-                  >
-                    <Check className="size-2.5 stroke-[3]" />
-                  </button>
-                  <span className="text-[10px] text-white/55 leading-snug">
-                    I agree to the{' '}
-                    <span className="text-white/85 underline">Terms</span>,{' '}
-                    <span className="text-white/85 underline">Privacy Policy</span>, and{' '}
-                    <span className="text-white/85 underline">Guidelines</span>. (13+)
+              <div className="flex flex-col gap-1.5">
+                <label className="text-xs font-semibold text-white/80">Username</label>
+                <div className="relative">
+                  <User className="size-3.5 text-white/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    required
+                    minLength={3}
+                    maxLength={20}
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="Preferred username"
+                    className="w-full h-10 pl-9 pr-3 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-xs text-white placeholder:text-white/45 focus:outline-none transition-colors"
+                  />
+                </div>
+                {username.length > 0 && validateUsername(username) && (
+                  <span className="text-[11px] text-rose-300 leading-tight">
+                    {validateUsername(username)}
                   </span>
-                </label>
+                )}
+              </div>
 
-                <label className="flex items-center gap-2 cursor-pointer">
+              <div className="flex flex-col gap-1.5">
+                <label className="text-xs font-semibold text-white/80">Email</label>
+                <div className="relative">
+                  <Mail className="size-3.5 text-white/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full h-10 pl-9 pr-3 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-xs text-white placeholder:text-white/45 focus:outline-none transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label className="text-xs font-semibold text-white/80">Password</label>
+                <div className="relative">
+                  <Lock className="size-3.5 text-white/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    minLength={8}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Min 8 characters"
+                    className="w-full h-10 pl-9 pr-10 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-xs text-white placeholder:text-white/45 focus:outline-none transition-colors"
+                  />
                   <button
                     type="button"
-                    role="checkbox"
-                    aria-checked={keepLoggedIn}
-                    onClick={() => setKeepLoggedIn((v) => !v)}
-                    className={`size-3.5 rounded-[4px] shrink-0 flex items-center justify-center border transition-all cursor-pointer ${
-                      keepLoggedIn
-                        ? 'bg-white border-white text-[#0c0d10]'
-                        : 'bg-white/[0.04] border-white/20 hover:border-white/40 text-transparent'
-                    }`}
+                    onClick={() => setShowPassword((v) => !v)}
+                    className="size-8 rounded flex items-center justify-center text-white/45 hover:text-white bg-transparent border-none cursor-pointer absolute right-1 top-1/2 -translate-y-1/2 transition-colors"
+                    title={showPassword ? 'Hide password' : 'Show password'}
                   >
-                    <Check className="size-2.5 stroke-[3]" />
+                    {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                   </button>
-                  <span className="text-[10px] text-white/70">Keep me logged in</span>
-                </label>
+                </div>
+
+                <div className="grid grid-cols-4 gap-1.5 pt-0.5">
+                  {[1, 2, 3, 4].map((seg) => (
+                    <div
+                      key={seg}
+                      className={`h-[3px] rounded-full transition-colors duration-200 ${
+                        strength >= seg ? strengthColors[strength] : 'bg-white/[0.12]'
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
+
+              <label className="flex items-start gap-2.5 cursor-pointer pt-0.5">
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={agreedTerms}
+                  onClick={() => setAgreedTerms((v) => !v)}
+                  className={`size-4 rounded-[4px] mt-0.5 shrink-0 flex items-center justify-center border transition-all cursor-pointer ${
+                    agreedTerms
+                      ? 'bg-white border-white text-[#0c0d10]'
+                      : 'bg-[#1c1c1c] border-white/20 hover:border-white/40 text-transparent'
+                  }`}
+                >
+                  <Check className="size-3 stroke-[3]" />
+                </button>
+                <span className="text-[11px] text-white/55 leading-relaxed">
+                  I agree to the{' '}
+                  <span className="text-white/85 underline">Terms of Service</span>,{' '}
+                  <span className="text-white/85 underline">Privacy Policy</span>, and{' '}
+                  <span className="text-white/85 underline">Community Guidelines</span>.
+                </span>
+              </label>
+
+              <label className="flex items-center gap-2.5 cursor-pointer">
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={keepLoggedIn}
+                  onClick={() => setKeepLoggedIn((v) => !v)}
+                  className={`size-4 rounded-[4px] shrink-0 flex items-center justify-center border transition-all cursor-pointer ${
+                    keepLoggedIn
+                      ? 'bg-white border-white text-[#0c0d10]'
+                      : 'bg-[#1c1c1c] border-white/20 hover:border-white/40 text-transparent'
+                  }`}
+                >
+                  <Check className="size-3 stroke-[3]" />
+                </button>
+                <span className="text-[11px] text-white/70">Keep me logged in</span>
+              </label>
             </>
           ) : (
             <>
-              <div className="flex flex-col gap-1">
-                <label className="text-[11px] font-semibold text-white/80">Username or Email</label>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-xs font-semibold text-white/80">Username or Email</label>
                 <div className="relative">
-                  <User className="size-3.5 text-white/45 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <User className="size-3.5 text-white/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     required
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                     placeholder="Enter your username or email"
-                    className="w-full h-8 pl-8 pr-2.5 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-[11px] text-white placeholder:text-white/45 focus:outline-none transition-colors"
+                    className="w-full h-10 pl-9 pr-3 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-xs text-white placeholder:text-white/45 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1">
-                <label className="text-[11px] font-semibold text-white/80">Password</label>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-xs font-semibold text-white/80">Password</label>
                 <div className="relative">
-                  <Lock className="size-3.5 text-white/45 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Lock className="size-3.5 text-white/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="w-full h-8 pl-8 pr-8 rounded-[5px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-[11px] text-white placeholder:text-white/45 focus:outline-none transition-colors"
+                    className="w-full h-10 pl-9 pr-10 rounded-[6px] bg-[#1c1c1c] hover:bg-[#222222] border-none text-xs text-white placeholder:text-white/45 focus:outline-none transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    className="size-6 rounded flex items-center justify-center text-white/45 hover:text-white bg-transparent border-none cursor-pointer absolute right-1 top-1/2 -translate-y-1/2 transition-colors"
+                    className="size-8 rounded flex items-center justify-center text-white/45 hover:text-white bg-transparent border-none cursor-pointer absolute right-1 top-1/2 -translate-y-1/2 transition-colors"
                     title={showPassword ? 'Hide password' : 'Show password'}
                   >
-                    {showPassword ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+                    {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                   </button>
                 </div>
               </div>
 
-              <label className="flex items-center gap-2 cursor-pointer pt-0.5">
+              <label className="flex items-center gap-2.5 cursor-pointer pt-0.5">
                 <button
                   type="button"
                   role="checkbox"
                   aria-checked={keepLoggedIn}
                   onClick={() => setKeepLoggedIn((v) => !v)}
-                  className={`size-3.5 rounded-[4px] shrink-0 flex items-center justify-center border transition-all cursor-pointer ${
+                  className={`size-4 rounded-[4px] shrink-0 flex items-center justify-center border transition-all cursor-pointer ${
                     keepLoggedIn
                       ? 'bg-white border-white text-[#0c0d10]'
-                      : 'bg-white/[0.04] border-white/20 hover:border-white/40 text-transparent'
+                      : 'bg-[#1c1c1c] border-white/20 hover:border-white/40 text-transparent'
                   }`}
                 >
-                  <Check className="size-2.5 stroke-[3]" />
+                  <Check className="size-3 stroke-[3]" />
                 </button>
-                <span className="text-[10px] text-white/70">Keep me logged in</span>
+                <span className="text-[11px] text-white/70">Keep me logged in</span>
               </label>
             </>
           )}
@@ -435,7 +376,7 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="novelo-btn-white mt-1 h-8 w-full disabled:opacity-50 font-semibold text-xs cursor-pointer transition-all active:scale-[0.99]"
+            className="novelo-btn-white mt-1 h-10 w-full disabled:opacity-50 font-semibold text-xs cursor-pointer transition-all active:scale-[0.99]"
           >
             {submitting
               ? 'Please wait...'
@@ -445,7 +386,7 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
           </button>
 
           {mode === 'both' && (
-            <p className="text-[11px] text-white/50 text-center m-0 pt-0.5">
+            <p className="text-xs text-white/50 text-center m-0 pt-1">
               {activeTab === 'register' ? 'Already have an account? ' : "Don't have an account? "}
               <button
                 type="button"
@@ -462,46 +403,8 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
               Registration is only available on playnovelo.vercel.app or Novelo Player.
             </p>
           )}
-            </form>
-          </div>
-        </div>
-
-        {/* Clean subtle glass sheen (no harsh side vignetting) */}
-        <div
-          className="absolute inset-0 pointer-events-none z-30"
-          style={{
-            background:
-              'linear-gradient(125deg, rgba(255,255,255,0.025) 0%, transparent 30%, transparent 100%)',
-          }}
-        />
-        {!monitorZoomed && (
-          <div className="absolute bottom-2 right-2.5 z-30 pointer-events-none px-2 py-0.5 rounded-[4px] bg-black/60 text-[9px] font-medium text-white/70">
-            Click screen to zoom in
-          </div>
-        )}
-        </div>
-      </NovelianDeskScene>
-
-      {/* Soft Room Vignette */}
-      <div
-        className="fixed inset-0 z-[1] pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(circle at center, rgba(9,11,15,0.0) 40%, rgba(9,11,15,0.5) 100%)',
-        }}
-      />
-
-      {/* Zoom-out pill when focused on the monitor */}
-      {monitorZoomed && (
-        <button
-          type="button"
-          onClick={() => setMonitorZoomed(false)}
-          className="fixed top-4 right-4 z-30 h-8 px-3 rounded-[5px] bg-[#141414]/85 hover:bg-[#1c1c1c] text-xs font-medium text-white/80 hover:text-white flex items-center gap-1.5 cursor-pointer border-none backdrop-blur-sm transition-colors"
-        >
-          <ZoomOut className="size-3.5" />
-          <span>Zoom out</span>
-        </button>
-      )}
+        </form>
+      </div>
     </div>
   )
 }
