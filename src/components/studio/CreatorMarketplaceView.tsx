@@ -114,7 +114,7 @@ export function CreatorMarketplaceView({ title = 'Marketplace' }: CreatorMarketp
   return (
     <div className="relative flex-1 flex flex-col min-h-0">
       {/* Header Bar */}
-      <div className="h-14 px-6 md:px-8 border-b border-white/[0.04] flex items-center justify-between shrink-0">
+      <div className="h-14 px-6 md:px-8 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3">
           <Menu className="size-4 text-white/70" />
           <h1 className="text-lg md:text-xl font-black text-white tracking-tight">
@@ -175,9 +175,9 @@ export function CreatorMarketplaceView({ title = 'Marketplace' }: CreatorMarketp
             {filteredItems.map((item) => (
               <div
                 key={item.id}
-                className="group relative flex flex-col gap-2 rounded-2xl bg-[#141414] border border-white/[0.05] hover:border-white/[0.14] p-2.5 transition-all"
+                className="group relative flex flex-col gap-2 rounded-[6px] bg-[#141414] hover:bg-[#1c1c1c] p-2.5 transition-colors"
               >
-                <div className="relative aspect-square w-full rounded-xl overflow-hidden">
+                <div className="relative aspect-square w-full rounded-[5px] overflow-hidden">
                   <PlayerModel3D
                     mode="full"
                     useSavedColors={false}
@@ -187,13 +187,13 @@ export function CreatorMarketplaceView({ title = 'Marketplace' }: CreatorMarketp
                     clothing={toClothingSelection(item.type, item.textureDataUrl)}
                     className="w-full h-full"
                   />
-                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded-[6px] bg-black/60 backdrop-blur-xs text-[10px] font-bold text-white/80 border border-white/10">
+                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded-[4px] bg-black/60 backdrop-blur-xs text-[10px] font-bold text-white/80">
                     {item.type}
                   </span>
                   <button
                     onClick={() => deleteCreatedClothing(item.id)}
                     title="Delete item"
-                    className="absolute top-2 right-2 size-6 rounded-[7px] bg-black/70 hover:bg-red-500/90 text-white/70 hover:text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all cursor-pointer border border-white/10"
+                    className="absolute top-2 right-2 size-6 rounded-[5px] bg-black/70 hover:bg-red-500/90 text-white/70 hover:text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all cursor-pointer border-none"
                   >
                     <Trash2 className="size-3.5" />
                   </button>
