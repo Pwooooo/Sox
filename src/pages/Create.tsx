@@ -216,7 +216,13 @@ function ExperienceCardThumbnail({ exp, srcOverride }: { exp: Experience; srcOve
   }, [src])
 
   if (imgError || !src) {
-    return <ThumbnailCanvas type={exp.fallbackType} />
+    return (
+      <img
+        src="/vacant-novelo.png"
+        alt="Vacant Novelo"
+        className="w-full h-full object-cover"
+      />
+    )
   }
 
   return (
