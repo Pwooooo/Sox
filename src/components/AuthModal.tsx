@@ -131,8 +131,10 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
   ]
 
   return (
-    <div className="min-h-screen w-full bg-[#0a0a0a] text-white flex items-center justify-center p-4">
-      <div className="w-full max-w-[420px] rounded-[6px] bg-[#141414] p-6 sm:p-7 flex flex-col gap-5 shadow-[0_24px_64px_rgba(0,0,0,0.65)]">
+    <div className="min-h-screen w-full bg-[#0a0a0a] text-white flex items-stretch justify-center relative overflow-hidden">
+      {/* Form Side (centered on mobile, left side on desktop) */}
+      <div className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-8 lg:max-w-[54%]">
+        <div className="w-full max-w-[420px] rounded-[6px] bg-[#141414] p-6 sm:p-7 flex flex-col gap-5 shadow-[0_24px_64px_rgba(0,0,0,0.65)]">
         {/* Header */}
         <div className="flex flex-col items-center gap-2 text-center">
           <img src="/logo.png" alt="Novelo" className="size-10 object-contain" />
@@ -404,6 +406,24 @@ export function AuthModal({ mode = 'both', onClose }: AuthModalProps) {
             </p>
           )}
         </form>
+        </div>
+      </div>
+
+      {/* Mascot 2 Artwork Panel (fills right side on desktop, softly blended into #0a0a0a) */}
+      <div className="hidden lg:block relative w-[46%] min-h-screen overflow-hidden pointer-events-none select-none bg-[#0a0a0a]">
+        <img
+          src="/maskot-2.png"
+          alt="Novelo mascot"
+          style={{
+            maskImage:
+              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.75) 22%, black 55%, black 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.75) 22%, black 55%, black 100%)',
+          }}
+          className="absolute inset-0 w-full h-full object-cover object-top brightness-[0.82] contrast-[1.05]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/75 via-transparent to-[#0a0a0a]/25" />
       </div>
     </div>
   )
