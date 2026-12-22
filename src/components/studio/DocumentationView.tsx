@@ -234,13 +234,13 @@ export function DocumentationView({ onBack }: DocumentationViewProps) {
   }
 
   return (
-    <div className="fixed inset-0 h-screen w-screen z-[60] nov-px-checker text-[#1c1a24] flex flex-col items-center justify-center p-3 sm:p-5 md:p-7 overflow-hidden font-mono select-none">
+    <div className="fixed inset-0 h-screen w-screen z-[60] bg-[#1c1a24] text-[#1c1a24] flex flex-col overflow-hidden font-mono select-none">
       <style>{PIXEL_FONT_CSS}</style>
 
-      {/* Main Centered Retro Console / Manual Frame */}
-      <div className="w-full max-w-[1180px] h-full max-h-[820px] flex flex-col">
-        {/* Top Folder-Tab Bar (matching reference silhouette) */}
-        <div className="flex items-end justify-between gap-2 px-1 sm:px-2 shrink-0 flex-wrap">
+      {/* Main Fullscreen Retro Console / Manual Frame */}
+      <div className="w-full h-full flex flex-col">
+        {/* Top Folder-Tab Bar */}
+        <div className="flex items-end justify-between gap-2 px-2 pt-2 bg-[#2b2636] shrink-0 flex-wrap">
           <div className="flex items-end gap-1.5 flex-wrap">
             {/* Active Title Folder Tab */}
             <div className="nov-px-tab-active px-4 sm:px-6 py-2 rounded-t-[6px] flex items-center gap-2">
@@ -281,7 +281,7 @@ export function DocumentationView({ onBack }: DocumentationViewProps) {
         </div>
 
         {/* Main Beveled Pixel Window Panel */}
-        <div className="nov-px-panel flex-1 min-h-0 rounded-[6px] rounded-tl-none p-3 sm:p-4 flex flex-col md:flex-row gap-3 sm:gap-4 overflow-hidden">
+        <div className="nov-px-panel flex-1 min-h-0 rounded-none p-3 sm:p-4 flex flex-col md:flex-row gap-3 sm:gap-4 overflow-hidden">
           {/* Left Index / Inventory-Style List */}
           <aside className="md:w-64 shrink-0 flex flex-col gap-2.5 min-h-0">
             {/* Search Input */}
